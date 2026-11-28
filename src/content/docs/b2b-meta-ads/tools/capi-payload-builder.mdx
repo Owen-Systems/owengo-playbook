@@ -1,0 +1,21 @@
+---
+title: CAPI QualifiedLead 与飞书/企微群卡片 JSON 生成器
+description: 本地生成 Meta Conversions API（CRM）QualifiedLead 请求体与飞书/企业微信业务群通知卡片合法 JSON，可直接粘贴进 Make HTTP 模块。
+---
+
+import CapiPayloadBuilder from '../../../../components/tools/CapiPayloadBuilder.astro';
+
+> 关联正文：[第 5 章（Make + 飞书 + CAPI 双栈闭环）](/b2b-meta-ads/chapters/05-nocode-capi-loop/) ｜ [模板 10（Make + CAPI 与群卡片蓝图）](/b2b-meta-ads/templates/10-make-capi-webhook-blueprint/) ｜ [模板 09（询盘状态表与 CSV 下载）](/b2b-meta-ads/templates/09-lead-tracker-capi-sheet/)
+
+手写 Meta Conversions API（CRM）的 JSON 请求体或飞书/企业微信群自定义机器人卡片时，经常因为少一个引号、漏掉 `action_source: "system_generated"` 或换行符转义报错而导致 Make HTTP 模块返回 `400 Bad Request`。下方工具在本地纯前端组装合法 JSON（默认使用 Make 变量占位符），复制后可直接粘贴进 Make `HTTP - Make a request` 模块或先用测试码联调。
+
+<CapiPayloadBuilder />
+
+---
+
+## 粘贴进 Make / n8n 与安全避坑要点
+
+1. **严禁将真实 Access Token 硬编码或公开提交**：在 Make HTTP 模块中使用独立 Connection 或 `Header: Authorization: Bearer <TOKEN>` 保管系统用户令牌，不要把 Token 放进 URL Query 参数，也不要截图贴进公开文档。
+2. **CRM 回传必须保持 `action_source: "system_generated"`**：这是 Meta 识别 Instant Form 后端 CRM 合格事件（`QualifiedLead`）与网站像素事件的核心区分标识，切勿错填为 `website`。
+3. **15~16 位 `Meta Lead ID` 在整条链路必须保持文本态**：在 Google Sheets 或飞书多维表格里务必预先设为文本列/字段（参见 [第 5 章排错决策树](/b2b-meta-ads/chapters/05-nocode-capi-loop/)），防止末尾数字被转为 `000` 导致回传匹配失败。
+4. **上线前先在 Lead Ads Testing Tool 与 Events Manager 联调**：测试时可填入 Events Manager 分配的 `Test Event Code` 验证 `HTTP 200 (events_received: 1)`，确认通路无误后**务必清空 `test_event_code`** 再正式运行。

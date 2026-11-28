@@ -3,7 +3,7 @@ title: 10 Make + CAPI 正反向配置蓝图与群机器人卡片
 description: 对应第 5 章：正向 3 秒群通知蓝图、反向 QualifiedLead CAPI 回传参数规范及飞书/企微群机器人卡片 JSON 模板。
 ---
 
-> 对应章节：[第 5 章：零代码数据闭环——秒级推送与 CAPI 回传驯化算法](/b2b-meta-ads/chapters/05-nocode-capi-loop/) ｜ 状态：SOP 已就绪（参数源自附件草稿 D，JSON 为占位结构）
+> 对应章节：[第 5 章：零代码数据闭环——秒级推送与 CAPI 回传驯化算法](/b2b-meta-ads/chapters/05-nocode-capi-loop/) ｜ 在线工具：[**CAPI 与飞书/企微群卡片 JSON 生成器**](/b2b-meta-ads/tools/capi-payload-builder/) ｜ 状态：SOP 已就绪（参数源自附件草稿 D，JSON 为占位结构）
 
 ## 1. 正向管道：3 秒入库与业务群秒级推送
 

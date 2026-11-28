@@ -123,7 +123,7 @@ export default defineConfig({
             {
               label: '版本更新日志（Changelog）',
               slug: 'b2b-meta-ads/changelog',
-              badge: { text: 'V0.1.4', variant: 'note' },
+              badge: { text: 'V0.1.5', variant: 'note' },
             },
             {
               label: '核心实战（7 章）',
@@ -214,7 +214,7 @@ export default defineConfig({
               ],
             },
             {
-              label: '在线实战工具（2 款）',
+              label: '在线实战工具（4 款）',
               items: [
                 { label: '工具总览与隐私说明', slug: 'b2b-meta-ads/tools' },
                 {
@@ -224,6 +224,14 @@ export default defineConfig({
                 {
                   label: 'WhatsApp 预填链接生成器',
                   slug: 'b2b-meta-ads/tools/wa-link-generator',
+                },
+                {
+                  label: '三层级广告命名生成器',
+                  slug: 'b2b-meta-ads/tools/naming-generator',
+                },
+                {
+                  label: 'CAPI 与群卡片 JSON 生成器',
+                  slug: 'b2b-meta-ads/tools/capi-payload-builder',
                 },
               ],
             },

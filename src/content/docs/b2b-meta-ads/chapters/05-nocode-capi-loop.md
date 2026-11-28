@@ -207,7 +207,8 @@ Module 4: HTTP -> PUT 飞书多维表格记录接口（将对应 record_id 的�
 
 ---
 
-### 配套模板与下一章
+### 配套工具、模板与下一章
+- 在线 JSON 生成器（CAPI 请求体 + 飞书/企微群卡片）：[CAPI QualifiedLead 与飞书/企微群卡片 JSON 生成器](/b2b-meta-ads/tools/capi-payload-builder/)
 - 标准表格字段与公式（含 `.csv` 表头下载）：[09 Meta 询盘管理与 CAPI 状态表（含清洗公式）](/b2b-meta-ads/templates/09-lead-tracker-capi-sheet/)
 - Make 与群机器人卡片配置参考：[10 Make + CAPI 正反向配置蓝图与群机器人卡片](/b2b-meta-ads/templates/10-make-capi-webhook-blueprint/)
 - 下一章：[第 6 章：科学放量与夜间风控——从 ABO 测试到 CBO 常青池](/b2b-meta-ads/chapters/06-scaling-and-risk-rules/)

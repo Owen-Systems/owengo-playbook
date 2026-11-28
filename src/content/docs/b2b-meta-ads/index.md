@@ -1,9 +1,9 @@
 ---
 title: 第一册总览：《外贸 B2B Meta 广告实战指南》
-description: OwenGo Playbook 第一册（V0.1.4）：聚焦 Meta Andromeda 算法下的 B2B 精准获客闭环（Broad + Conditional Logic + CAPI），含 7 章实战、12 份模板、2 款在线工具与脱敏实验区。
+description: OwenGo Playbook 第一册（V0.1.5）：聚焦 Meta Andromeda 算法下的 B2B 精准获客闭环（Broad + Conditional Logic + CAPI），含 7 章实战、12 份模板、4 款在线工具与脱敏实验区。
 ---
 
-:::note[所属系列：OwenGo Playbook 第一册 · 当前版本 V0.1.4 · 2026-11-28 更新]
+:::note[所属系列：OwenGo Playbook 第一册 · 当前版本 V0.1.5 · 2026-11-28 更新]
 本手册独立挂载于 `/b2b-meta-ads/`，为 **Owen 的出海实战活文档（Living Playbook）** 的第一册主推实战指南。站点预留了独立路由结构，后续同域名 `https://playbook.owengo.space` 下新增其他出海专题手册时，本手册所有 URL 均可长期保持稳定不变。
 :::
 
@@ -31,7 +31,7 @@ description: OwenGo Playbook 第一册（V0.1.4）：聚焦 Meta Andromeda 算�
 
 ### 二、在线工具、配套模板、实验区与版本日志
 
-- **在线实战工具（零后端纯静态）**：前往 [在线工具总览](/b2b-meta-ads/tools/)（含 [CPQL 与自动化规则阈值计算器](/b2b-meta-ads/tools/cpql-rule-calculator/)、[WhatsApp 预填链接生成器](/b2b-meta-ads/tools/wa-link-generator/)）
+- **在线实战工具（零后端纯静态，共 4 款）**：前往 [在线工具总览](/b2b-meta-ads/tools/)（含 [CPQL 与自动化规则阈值计算器](/b2b-meta-ads/tools/cpql-rule-calculator/)、[WhatsApp 预填链接生成器](/b2b-meta-ads/tools/wa-link-generator/)、[三层级广告命名生成器](/b2b-meta-ads/tools/naming-generator/)、[CAPI 与飞书/企微群卡片 JSON 生成器](/b2b-meta-ads/tools/capi-payload-builder/)）
 - **直接取用可复制模板**：前往 [配套模板库总览（12 份）](/b2b-meta-ads/templates/)
 - **追踪实盘 A/B 实验**：前往 [脱敏实战实验区](/b2b-meta-ads/experiments/) 与 [标准实验记录模板（EXP）](/b2b-meta-ads/experiments/exp-template/)
 - **追踪每周修订进度**：查看 [版本更新日志（Changelog）](/b2b-meta-ads/changelog/)

@@ -1,0 +1,21 @@
+---
+title: Meta 三层级广告命名生成器
+description: 对齐模板 03 命名规范与切角/格式/载体词典，一键生成并复制 Campaign、Ad Set、Ad 标准名称与电子表格行。
+---
+
+import NamingGenerator from '../../../../components/tools/NamingGenerator.astro';
+
+> 关联正文：[第 2 章（三层级命名规范）](/b2b-meta-ads/chapters/02-account-and-sandbox/) ｜ [模板 03（命名字典与表格公式）](/b2b-meta-ads/templates/03-naming-convention-generator/) ｜ [模板 04（上线 12 项自检表）](/b2b-meta-ads/templates/04-launch-preflight-checklist/)
+
+外贸 B2B 账号进入冷启动后，如果广告系列、广告组或素材命名不统一，在后续用 Google Sheets / 飞书多维表格跑归因分析（例如筛选“哪个切角 + 哪个前 3 秒 Hook 跑出了最多 `QualifiedLead`”）时就会直接失效。下方工具严格对齐模板 03 的缩写字典与分隔规范，浏览器本地实时拼接并自动过滤破坏表格拆分的下划线与非法字符。
+
+<NamingGenerator />
+
+---
+
+## Meta 后台命名与归因避坑要点
+
+1. **禁止在各字段内部使用下划线 `_`**：三层级名称本身用 `_` 作为一级分隔符；若你的产品代号或 Hook 短语里夹带了 `_`，后续表格用 `SPLIT` 拆分字段时会错位，本工具已自动剥离。
+2. **切角内部用短横杠 `-` 连接**：例如 `ANG1-Factory`、`ANG2-VID-01`，确保 `Ad Set` 与 `Ad` 的切角编号完全一致，方便按切角聚合统计合格率。
+3. **测试期固定 `NewPost`，放量期强制切为 `PostID-xxx`**：参考 [第 6 章（Post ID 提取与 CBO 常青池）](/b2b-meta-ads/chapters/06-scaling-and-risk-rules/)，胜出素材迁入 CBO 后务必在名称尾部明确标注已提取的真实 `PostID`，防止误新建贴丢失历史赞评权重。
+4. **不要在生产命名里留用示意占位值**：按钮里的 `Desk`、`FactoryMOQ50` 与 `982341234567890` 均为配置示范，上线前请替换为真实产品线与从 Meta 后台提取到的真实 Post ID。

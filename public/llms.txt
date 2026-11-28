@@ -1,6 +1,6 @@
 # OwenGo Playbook — Owen 的出海实战活文档（Living Playbook）
 
-> 当前版本：V0.1.4 | 语言：简体中文 (zh-CN) | 正式域名：https://playbook.owengo.space
+> 当前版本：V0.1.5 | 语言：简体中文 (zh-CN) | 正式域名：https://playbook.owengo.space
 > 出品：Owen Systems（Owen 主理） | 主站：https://owengo.space | 仓库：https://github.com/Owen-Systems/owengo-playbook
 > 定位：Owen 的出海实战活文档（Living Playbook）。当前第一册《外贸 B2B Meta 广告实战指南》独立挂载于 `/b2b-meta-ads/`，围绕 Meta 现行广告检索排序机制，提供“素材即定向（Broad）+ 表单加摩擦（Conditional Logic）+ 转化回传（CAPI）”全链路可执行 SOP 与可复制模板，并预留多册扩展空间。
 > 数据规范：所有真实投放实验记录均须严格脱敏并标注 `[Observed]`；SOP 默认参数与算术对照表标注为参考阈值/推演模型；未补充实测数据处标注 `[Pending]` 或 `[待补充实盘数据]`。
@@ -10,7 +10,7 @@
 - [Owen 主站 / 项目总览](https://owengo.space): Owen Systems 主理人主站与项目总索引
 - [首页 · OwenGo Playbook 总览](/): 站点定位、第一册主推入口、全链路架构图与核心三角方法论
 - [第一册总览：《外贸 B2B Meta 广告实战指南》](/b2b-meta-ads/): 第一册完整目录、核心三角与阅读路径
-- [版本更新日志（Changelog）](/b2b-meta-ads/changelog/): V0.1 / V0.1.1 / V0.1.2 / V0.1.3 / V0.1.4 更新记录与后续迭代计划
+- [版本更新日志（Changelog）](/b2b-meta-ads/changelog/): V0.1 / V0.1.1 / V0.1.2 / V0.1.3 / V0.1.4 / V0.1.5 更新记录与后续迭代计划
 
 ## 第一册核心实战（7 章）
 
@@ -27,6 +27,8 @@
 - [在线实战工具总览](/b2b-meta-ads/tools/): 纯浏览器本地运行、零数据上传的 B2B 投放小工具集合
 - [B2B CPQL 算账与自动化规则阈值计算器](/b2b-meta-ads/tools/cpql-rule-calculator/): 按单笔毛利、获客占比、成单率与有效率实时计算 Target CPQL/CPL 与 Meta 3 套风控规则参考阈值
 - [WhatsApp B2B 预填话术链接生成器](/b2b-meta-ads/tools/wa-link-generator/): 国际区号纯数字清洗与英文话术 URL 编码生成，支持 End Card A 与群卡片直链真机测试
+- [Meta 三层级广告命名生成器](/b2b-meta-ads/tools/naming-generator/): 对齐模板 03 命名规范与切角字典，实时拼接 Campaign / Ad Set / Ad 标准名称、转驼峰 Hook 并复制 TSV 表格行
+- [CAPI QualifiedLead 与飞书/企微群卡片 JSON 生成器](/b2b-meta-ads/tools/capi-payload-builder/): 本地组装 Meta CAPI（CRM）`QualifiedLead` 请求体与飞书互动卡片/企业微信 Markdown 合法 JSON
 
 ## 第一册配套模板库（12 份）
 

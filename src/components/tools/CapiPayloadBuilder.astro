@@ -1,0 +1,592 @@
+---
+// 纯前端 Meta CAPI QualifiedLead 与飞书/企业微信群通知卡片 JSON 生成器（零后端）
+---
+
+<div class="not-content owen-tool" data-owen-capi-tool>
+  <div class="owen-tool-header">
+    <span class="owen-tool-badge">本地生成合法 JSON · 切勿在公开仓库填写或提交真实 Token</span>
+  </div>
+
+  <div class="owen-tab-bar" role="tablist" aria-label="生成器模式切换">
+    <button
+      type="button"
+      class="owen-tab"
+      role="tab"
+      aria-selected="true"
+      data-capi-tab="capi"
+    >
+      1. Meta CAPI QualifiedLead 请求体
+    </button>
+    <button
+      type="button"
+      class="owen-tab"
+      role="tab"
+      aria-selected="false"
+      data-capi-tab="card"
+    >
+      2. 业务群通知卡片 JSON（飞书 / 企微）
+    </button>
+  </div>
+
+  <div data-capi-panel="capi">
+    <div class="owen-tool-presets" style="margin-bottom: 1rem;">
+      <span class="owen-tool-presets-label">快速填入示意配置：</span>
+      <button type="button" class="owen-btn" data-capi-preset="makeVars">Make 动态变量模板（推荐配置用）</button>
+      <button type="button" class="owen-btn" data-capi-preset="testPayload">联调测试载荷（配合 Events Manager 测试码）</button>
+    </div>
+
+    <div class="owen-tool-grid">
+      <div class="owen-field">
+        <label for="capi-dataset-id">CRM Dataset ID</label>
+        <input id="capi-dataset-id" class="owen-input" type="text" value="YOUR_DATASET_ID" placeholder="YOUR_DATASET_ID" data-capi-input="datasetId" />
+        <span class="owen-field-hint">源自 Events Manager → CRM Dataset；勿在文档中留存真实生产 ID</span>
+      </div>
+
+      <div class="owen-field">
+        <label for="capi-api-ver">Graph API 版本</label>
+        <select id="capi-api-ver" class="owen-select" data-capi-input="apiVersion">
+          <option value="v21.0" selected>v21.0</option>
+          <option value="v22.0">v22.0</option>
+          <option value="v20.0">v20.0</option>
+        </select>
+      </div>
+
+      <div class="owen-field">
+        <label for="capi-event-name">Event Name（回传事件名）</label>
+        <select id="capi-event-name" class="owen-select" data-capi-input="eventName">
+          <option value="QualifiedLead" selected>QualifiedLead（合格 B 端询盘 · 推荐）</option>
+          <option value="Lead">Lead（基础线索）</option>
+          <option value="QuotedLead">QuotedLead（已发正式报价）</option>
+        </select>
+      </div>
+
+      <div class="owen-field">
+        <label for="capi-lead-id">Lead ID（15~16 位文本或 Make 变量）</label>
+        <input id="capi-lead-id" class="owen-input" type="text" value="{{1.lead_id}}" placeholder="{{1.lead_id}} 或 15~16 位数字" data-capi-input="leadId" />
+        <span class="owen-field-hint">Action Source 已固定为 CRM 专属的 <code>system_generated</code></span>
+      </div>
+
+      <div class="owen-field">
+        <label for="capi-event-time">Event Time（Unix 秒或 Make 变量）</label>
+        <div style="display: flex; gap: 0.5rem;">
+          <input id="capi-event-time" class="owen-input" type="text" value="{{timestamp}}" placeholder="{{timestamp}}" data-capi-input="eventTime" />
+          <button type="button" class="owen-btn" style="white-space: nowrap;" data-capi-action="nowTs">填入当前 Unix 秒</button>
+        </div>
+        <span class="owen-field-hint">须在线索提交后 48 小时内（最长不超过 7 天黄金窗口）回传</span>
+      </div>
+
+      <div class="owen-field">
+        <label for="capi-event-source">CRM 来源标识（lead_event_source）</label>
+        <input id="capi-event-source" class="owen-input" type="text" value="OwenGo B2B Sheet" placeholder="OwenGo B2B Sheet" data-capi-input="eventSource" />
+      </div>
+
+      <div class="owen-field">
+        <label for="capi-test-code">Test Event Code（可选，联调测试用）</label>
+        <input id="capi-test-code" class="owen-input" type="text" value="" placeholder="例如 TEST12345，正式上线务必留空" data-capi-input="testEventCode" />
+      </div>
+    </div>
+
+    <label class="owen-check-row" for="capi-include-pii">
+      <input id="capi-include-pii" type="checkbox" checked data-capi-input="includeHashedPii" />
+      <span>在 <code>user_data</code> 中包含 SHA-256 哈希占位字段（<code>em</code> / <code>ph</code>，提高匹配率）</span>
+    </label>
+
+    <div class="owen-alert" data-capi-out="capiWarn" hidden></div>
+
+    <div class="owen-section-title">POST 请求地址与请求头安全说明</div>
+    <div class="owen-code-box" data-capi-out="endpoint"></div>
+    <div class="owen-field-hint" style="margin-top: 0.4rem;">
+      安全规范：在 Make HTTP 模块 Header 中单独配置 <code>Authorization: Bearer YOUR_SYSTEM_USER_ACCESS_TOKEN</code>，勿把 Access Token 拼接进 URL Query 或截图公开。若使用 Make 官方 <code>Facebook Conversions API (for CRM)</code> 模块，邮箱和电话字段由模块自动哈希；若走原生 HTTP JSON，须先执行 lowercase + trim + SHA-256。
+    </div>
+
+    <div class="owen-section-title">生成的 Meta CAPI 请求体 JSON</div>
+    <div class="owen-code-box" data-capi-out="capiJson"></div>
+
+    <div class="owen-tool-actions">
+      <button type="button" class="owen-btn owen-btn-primary" data-capi-copy="capiJson">复制 CAPI JSON 请求体</button>
+      <button type="button" class="owen-btn" data-capi-copy="endpoint">复制 POST 请求地址</button>
+      <span class="owen-copy-status" data-capi-out="capiCopyStatus" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <div data-capi-panel="card" hidden>
+    <div class="owen-tool-presets" style="margin-bottom: 0.75rem;">
+      <span class="owen-tool-presets-label">群机器人平台：</span>
+      <button type="button" class="owen-btn owen-btn-primary" data-card-platform="feishu">飞书自定义机器人（interactive）</button>
+      <button type="button" class="owen-btn" data-card-platform="wecom">企业微信群机器人（markdown）</button>
+    </div>
+
+    <div class="owen-tool-presets" style="margin-bottom: 1rem;">
+      <span class="owen-tool-presets-label">填入内容模板：</span>
+      <button type="button" class="owen-btn" data-card-preset="makeVars">Make 动态变量模板</button>
+      <button type="button" class="owen-btn" data-card-preset="sample">脱敏演示样本（预览卡片效果）</button>
+    </div>
+
+    <div class="owen-tool-grid">
+      <div class="owen-field">
+        <label for="card-title">卡片标题</label>
+        <input id="card-title" class="owen-input" type="text" value="新 B2B 询盘入库 | 请在 5 分钟内破冰" data-card-input="title" />
+      </div>
+
+      <div class="owen-field" data-card-wrap="tone">
+        <label for="card-tone">飞书卡片顶栏配色（header.template）</label>
+        <select id="card-tone" class="owen-select" data-card-input="tone">
+          <option value="blue" selected>blue（标准提醒）</option>
+          <option value="green">green（高潜直出）</option>
+          <option value="orange">orange（加急复核）</option>
+          <option value="red">red（最高优先级）</option>
+        </select>
+      </div>
+
+      <div class="owen-field">
+        <label for="card-company">公司名称（Company）</label>
+        <input id="card-company" class="owen-input" type="text" value="{{company_name}}" data-card-input="company" />
+      </div>
+
+      <div class="owen-field">
+        <label for="card-q1">买家身份（Q1）</label>
+        <input id="card-q1" class="owen-input" type="text" value="{{q1_role}}" data-card-input="q1" />
+      </div>
+
+      <div class="owen-field">
+        <label for="card-q2">预估规模 / 采购场景（Q2）</label>
+        <input id="card-q2" class="owen-input" type="text" value="{{q2_scope}}" data-card-input="q2" />
+      </div>
+
+      <div class="owen-field">
+        <label for="card-q4">背调入口（Q4 官网或企业邮箱）</label>
+        <input id="card-q4" class="owen-input" type="text" value="{{q4_website_or_work_email}}" data-card-input="q4" />
+      </div>
+
+      <div class="owen-field">
+        <label for="card-campaign">广告来源（Campaign / Ad）</label>
+        <input id="card-campaign" class="owen-input" type="text" value="{{campaign_ad_name}}" data-card-input="campaign" />
+      </div>
+
+      <div class="owen-field">
+        <label for="card-phone">WhatsApp 纯数字号码或变量</label>
+        <input id="card-phone" class="owen-input" type="text" value="{{cleaned_digits_only_phone}}" placeholder="{{cleaned_digits_only_phone}} 或 14155550199" data-card-input="phone" />
+        <span class="owen-field-hint">不含 <code>{"{{"}</code> 时自动清洗为纯数字并拼入 <code>https://wa.me/...</code></span>
+      </div>
+
+      <div class="owen-field">
+        <label for="card-btn">WhatsApp 按钮 / 链接文案</label>
+        <input id="card-btn" class="owen-input" type="text" value="一键在 WhatsApp 联系客户" data-card-input="btnText" />
+      </div>
+    </div>
+
+    <div class="owen-alert" data-card-out="cardWarn" hidden></div>
+
+    <div class="owen-section-title">群消息卡片视觉预览</div>
+    <div class="owen-card-preview">
+      <div class="owen-card-preview-head" data-card-out="previewHead" data-tone="blue"></div>
+      <div class="owen-card-preview-body">
+        <div data-card-out="previewBody"></div>
+        <span class="owen-card-preview-btn" data-card-out="previewBtn"></span>
+      </div>
+    </div>
+
+    <div class="owen-section-title">生成的合法群机器人 Webhook JSON</div>
+    <div class="owen-code-box" data-card-out="cardJson"></div>
+
+    <div class="owen-tool-actions">
+      <button type="button" class="owen-btn owen-btn-primary" data-capi-copy="cardJson">复制群机器人 JSON</button>
+      <span class="owen-copy-status" data-capi-out="cardCopyStatus" aria-live="polite"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+  function initCapiTools() {
+    document.querySelectorAll('[data-owen-capi-tool]').forEach((root) => {
+      if (root.getAttribute('data-bound') === 'true') return;
+      root.setAttribute('data-bound', 'true');
+
+      const tabBtns = root.querySelectorAll('[data-capi-tab]');
+      const panels = {
+        capi: root.querySelector('[data-capi-panel="capi"]'),
+        card: root.querySelector('[data-capi-panel="card"]'),
+      };
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-capi-tab');
+          tabBtns.forEach((b) => {
+            b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+          });
+          Object.entries(panels).forEach(([key, panel]) => {
+            panel.hidden = key !== target;
+          });
+        });
+      });
+
+      const capiEls = {};
+      root.querySelectorAll('[data-capi-input]').forEach((el) => {
+        capiEls[el.getAttribute('data-capi-input')] = el;
+      });
+
+      const cardEls = {};
+      root.querySelectorAll('[data-card-input]').forEach((el) => {
+        cardEls[el.getAttribute('data-card-input')] = el;
+      });
+
+      const endpointEl = root.querySelector('[data-capi-out="endpoint"]');
+      const capiJsonEl = root.querySelector('[data-capi-out="capiJson"]');
+      const capiWarnEl = root.querySelector('[data-capi-out="capiWarn"]');
+      const capiCopyStatusEl = root.querySelector('[data-capi-out="capiCopyStatus"]');
+
+      const toneWrap = root.querySelector('[data-card-wrap="tone"]');
+      const cardWarnEl = root.querySelector('[data-card-out="cardWarn"]');
+      const previewHeadEl = root.querySelector('[data-card-out="previewHead"]');
+      const previewBodyEl = root.querySelector('[data-card-out="previewBody"]');
+      const previewBtnEl = root.querySelector('[data-card-out="previewBtn"]');
+      const cardJsonEl = root.querySelector('[data-card-out="cardJson"]');
+      const cardCopyStatusEl = root.querySelector('[data-capi-out="cardCopyStatus"]');
+
+      const feishuBtn = root.querySelector('[data-card-platform="feishu"]');
+      const wecomBtn = root.querySelector('[data-card-platform="wecom"]');
+
+      let cardPlatform = 'feishu';
+      let outputs = {
+        endpoint: '',
+        capiJson: '',
+        cardJson: '',
+      };
+
+      const copyText = async (text, statusEl, label) => {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          statusEl.textContent = label;
+          setTimeout(() => {
+            statusEl.textContent = '';
+          }, 2500);
+        } catch {
+          statusEl.textContent = '复制失败，请手动复制上方代码块';
+        }
+      };
+
+      const updateCapi = () => {
+        const datasetId = String(capiEls.datasetId.value || '').trim() || 'YOUR_DATASET_ID';
+        const apiVersion = capiEls.apiVersion.value;
+        const eventName = capiEls.eventName.value;
+        const leadId = String(capiEls.leadId.value || '').trim() || '{{1.lead_id}}';
+        const rawTime = String(capiEls.eventTime.value || '').trim() || '{{timestamp}}';
+        const eventSource = String(capiEls.eventSource.value || '').trim() || 'OwenGo B2B Sheet';
+        const testEventCode = String(capiEls.testEventCode.value || '').trim();
+        const includeHashedPii = Boolean(capiEls.includeHashedPii.checked);
+
+        const warnings = [];
+        const tokenCheckStr = [datasetId, leadId, rawTime, eventSource, testEventCode].join(' ');
+        if (/EAA[A-Za-z0-9]{15,}/.test(tokenCheckStr)) {
+          warnings.push('检测到疑似真实 Meta Access Token（EAA 开头长字符串）：请勿粘贴真实密钥或将其提交至仓库。');
+        }
+
+        if (/^\d+$/.test(leadId)) {
+          if (leadId === '1234567890123456') {
+            warnings.push('当前 Lead ID（1234567890123456）为联调测试占位数字，正式上线须替换为 Make 动态变量 {{1.lead_id}} 或表格纯文本 Lead ID。');
+          } else if (leadId.length < 15 || leadId.length > 16) {
+            warnings.push(`当前数字 Lead ID 为 ${leadId.length} 位，Meta 标准 Lead ID 通常为 15~16 位文本，请核对是否被表格截断。`);
+          }
+        }
+
+        const isNumericTs = /^\d{9,12}$/.test(rawTime);
+        if (!isNumericTs && rawTime.includes('{{')) {
+          warnings.push('提示：若在 Make 原生 HTTP Raw Body 中发送，event_time 使用 {{timestamp}} 变量时请确保映射后为合法整数（Unix 秒）。');
+        }
+
+        if (testEventCode) {
+          warnings.push(`当前包含测试字段 test_event_code="${testEventCode}"，仅用于 Events Manager Test Events 联调，正式运行务必清空此栏。`);
+        }
+
+        if (warnings.length > 0) {
+          capiWarnEl.hidden = false;
+          capiWarnEl.textContent = warnings.join(' ');
+        } else {
+          capiWarnEl.hidden = true;
+        }
+
+        const userData = {
+          lead_id: leadId,
+        };
+        if (includeHashedPii) {
+          userData.em = ['<SHA256_LOWERCASE_TRIMMED_EMAIL>'];
+          userData.ph = ['<SHA256_DIGITS_ONLY_PHONE>'];
+        }
+
+        const payload = {
+          data: [
+            {
+              event_name: eventName,
+              event_time: isNumericTs ? Number(rawTime) : rawTime,
+              action_source: 'system_generated',
+              user_data: userData,
+              custom_data: {
+                event_source: 'crm',
+                lead_event_source: eventSource,
+              },
+            },
+          ],
+        };
+
+        if (testEventCode) {
+          payload.test_event_code = testEventCode;
+        }
+
+        const endpoint = `https://graph.facebook.com/${apiVersion}/${datasetId}/events`;
+        const jsonStr = JSON.stringify(payload, null, 2);
+
+        endpointEl.textContent = `POST ${endpoint}`;
+        capiJsonEl.textContent = jsonStr;
+        outputs.endpoint = endpoint;
+        outputs.capiJson = jsonStr;
+      };
+
+      const updateCard = () => {
+        const isFeishu = cardPlatform === 'feishu';
+        toneWrap.hidden = !isFeishu;
+
+        const title = String(cardEls.title.value || '').trim() || '新 B2B 询盘入库 | 请在 5 分钟内破冰';
+        const tone = cardEls.tone.value || 'blue';
+        const company = String(cardEls.company.value || '').trim() || '{{company_name}}';
+        const q1 = String(cardEls.q1.value || '').trim() || '{{q1_role}}';
+        const q2 = String(cardEls.q2.value || '').trim() || '{{q2_scope}}';
+        const q4 = String(cardEls.q4.value || '').trim() || '{{q4_website_or_work_email}}';
+        const campaign = String(cardEls.campaign.value || '').trim() || '{{campaign_ad_name}}';
+        const rawPhone = String(cardEls.phone.value || '').trim();
+        const btnText = String(cardEls.btnText.value || '').trim() || '一键在 WhatsApp 联系客户';
+
+        const cardWarnings = [];
+        let waUrl = 'https://wa.me/{{cleaned_digits_only_phone}}';
+        if (rawPhone.includes('{{')) {
+          waUrl = `https://wa.me/${rawPhone}`;
+        } else {
+          const digits = rawPhone.replace(/\D/g, '');
+          if (digits) {
+            waUrl = `https://wa.me/${digits}`;
+            if (digits === '14155550199') {
+              cardWarnings.push('当前展示的 14155550199 与 Acme Commercial Furniture LLC 为脱敏演示样本，配置 Make 时请切回动态变量或真实线索变量。');
+            }
+          } else {
+            waUrl = 'https://wa.me/';
+            cardWarnings.push('WhatsApp 号码为空：请填写含国际区号的纯数字或 Make 变量 {{cleaned_digits_only_phone}}。');
+          }
+        }
+
+        if (cardWarnings.length > 0) {
+          cardWarnEl.hidden = false;
+          cardWarnEl.textContent = cardWarnings.join(' ');
+        } else {
+          cardWarnEl.hidden = true;
+        }
+
+        const larkLines = [
+          `**公司名称：**${company}`,
+          `**买家身份 (Q1)：**${q1}`,
+          `**预估规模/场景 (Q2)：**${q2}`,
+          `**背调入口 (Q4)：**${q4}`,
+          `**广告来源：**${campaign}`,
+        ].join('\n');
+
+        let cardPayload;
+        if (isFeishu) {
+          cardPayload = {
+            msg_type: 'interactive',
+            card: {
+              header: {
+                template: tone,
+                title: {
+                  tag: 'plain_text',
+                  content: title,
+                },
+              },
+              elements: [
+                {
+                  tag: 'div',
+                  text: {
+                    tag: 'lark_md',
+                    content: larkLines,
+                  },
+                },
+                {
+                  tag: 'action',
+                  actions: [
+                    {
+                      tag: 'button',
+                      text: {
+                        tag: 'plain_text',
+                        content: btnText,
+                      },
+                      type: 'primary',
+                      url: waUrl,
+                    },
+                  ],
+                },
+              ],
+            },
+          };
+        } else {
+          const wecomLines = [
+            `### ${title}`,
+            `> 公司名称：${company}`,
+            `> 买家身份 (Q1)：${q1}`,
+            `> 预估规模/场景 (Q2)：${q2}`,
+            `> 背调入口 (Q4)：${q4}`,
+            `> 广告来源：${campaign}`,
+            `[${btnText}](${waUrl})`,
+          ].join('\n');
+          cardPayload = {
+            msgtype: 'markdown',
+            markdown: {
+              content: wecomLines,
+            },
+          };
+        }
+
+        previewHeadEl.setAttribute('data-tone', isFeishu ? tone : 'wecom');
+        previewHeadEl.textContent = isFeishu ? title : `${title}（企业微信 Markdown）`;
+        previewBodyEl.textContent = [
+          `公司名称：${company}`,
+          `买家身份 (Q1)：${q1}`,
+          `预估规模/场景 (Q2)：${q2}`,
+          `背调入口 (Q4)：${q4}`,
+          `广告来源：${campaign}`,
+          `跳转链接：${waUrl}`,
+        ].join('\n');
+        previewBtnEl.textContent = `${btnText} ↗`;
+
+        const cardJsonStr = JSON.stringify(cardPayload, null, 2);
+        cardJsonEl.textContent = cardJsonStr;
+        outputs.cardJson = cardJsonStr;
+      };
+
+      const capiPresets = {
+        makeVars: () => ({
+          datasetId: 'YOUR_DATASET_ID',
+          apiVersion: 'v21.0',
+          eventName: 'QualifiedLead',
+          leadId: '{{1.lead_id}}',
+          eventTime: '{{timestamp}}',
+          eventSource: 'OwenGo B2B Sheet',
+          testEventCode: '',
+          includeHashedPii: true,
+        }),
+        testPayload: () => ({
+          datasetId: 'YOUR_DATASET_ID',
+          apiVersion: 'v21.0',
+          eventName: 'QualifiedLead',
+          leadId: '1234567890123456',
+          eventTime: String(Math.floor(Date.now() / 1000)),
+          eventSource: 'OwenGo B2B Sheet',
+          testEventCode: 'TEST12345',
+          includeHashedPii: false,
+        }),
+      };
+
+      const cardPresets = {
+        makeVars: {
+          title: '新 B2B 询盘入库 | 请在 5 分钟内破冰',
+          tone: 'blue',
+          company: '{{company_name}}',
+          q1: '{{q1_role}}',
+          q2: '{{q2_scope}}',
+          q4: '{{q4_website_or_work_email}}',
+          campaign: '{{campaign_ad_name}}',
+          phone: '{{cleaned_digits_only_phone}}',
+          btnText: '一键在 WhatsApp 联系客户',
+        },
+        sample: {
+          title: '新 B2B 询盘入库 | 请在 5 分钟内破冰',
+          tone: 'blue',
+          company: 'Acme Commercial Furniture LLC（示意）',
+          q1: 'Distributor / Importer',
+          q2: '200 - 500 Units',
+          q4: 'https://example-buyer.com',
+          campaign: 'US_Broad_28-65_FeedReels_ANG1-Factory / ANG1-VID-01',
+          phone: '14155550199',
+          btnText: '一键在 WhatsApp 联系客户',
+        },
+      };
+
+      Object.values(capiEls).forEach((el) => {
+        el.addEventListener('input', updateCapi);
+        el.addEventListener('change', updateCapi);
+      });
+
+      Object.values(cardEls).forEach((el) => {
+        el.addEventListener('input', updateCard);
+        el.addEventListener('change', updateCard);
+      });
+
+      root.querySelector('[data-capi-action="nowTs"]').addEventListener('click', () => {
+        capiEls.eventTime.value = String(Math.floor(Date.now() / 1000));
+        updateCapi();
+      });
+
+      root.querySelectorAll('[data-capi-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const factory = capiPresets[btn.getAttribute('data-capi-preset')];
+          if (!factory) return;
+          const p = factory();
+          capiEls.datasetId.value = p.datasetId;
+          capiEls.apiVersion.value = p.apiVersion;
+          capiEls.eventName.value = p.eventName;
+          capiEls.leadId.value = p.leadId;
+          capiEls.eventTime.value = p.eventTime;
+          capiEls.eventSource.value = p.eventSource;
+          capiEls.testEventCode.value = p.testEventCode;
+          capiEls.includeHashedPii.checked = p.includeHashedPii;
+          updateCapi();
+        });
+      });
+
+      root.querySelectorAll('[data-card-platform]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          cardPlatform = btn.getAttribute('data-card-platform') || 'feishu';
+          feishuBtn.classList.toggle('owen-btn-primary', cardPlatform === 'feishu');
+          wecomBtn.classList.toggle('owen-btn-primary', cardPlatform === 'wecom');
+          updateCard();
+        });
+      });
+
+      root.querySelectorAll('[data-card-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const p = cardPresets[btn.getAttribute('data-card-preset')];
+          if (!p) return;
+          Object.entries(p).forEach(([k, v]) => {
+            if (cardEls[k]) cardEls[k].value = String(v);
+          });
+          updateCard();
+        });
+      });
+
+      root.querySelectorAll('[data-capi-copy]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-capi-copy');
+          if (key === 'capiJson') {
+            copyText(outputs.capiJson, capiCopyStatusEl, '已复制 CAPI JSON 请求体');
+          } else if (key === 'endpoint') {
+            copyText(outputs.endpoint, capiCopyStatusEl, '已复制 POST 请求地址');
+          } else if (key === 'cardJson') {
+            copyText(outputs.cardJson, cardCopyStatusEl, '已复制群机器人 JSON');
+          }
+        });
+      });
+
+      updateCapi();
+      updateCard();
+    });
+  }
+
+  initCapiTools();
+</script>

@@ -7,6 +7,17 @@ description: 记录《外贸 B2B Meta 广告实战指南》每个版本的章节
 
 ---
 
+## V0.1.5（2026-11-28）— 上线第 3、4 款零后端在线工具（三层级命名与 CAPI/群卡片 JSON）
+
+### 已完成内容
+1. **上线第 3、4 款零后端纯前端工具（对应 [Issue #2](https://github.com/Owen-Systems/owengo-playbook/issues/2)）**：
+   - **[Meta 三层级广告命名生成器](/b2b-meta-ads/tools/naming-generator/)**：严格对齐 [模板 03](/b2b-meta-ads/templates/03-naming-convention-generator/) 字典，支持 ABO/CBO 与 `PostID-xxx` 模式切换、英文 Hook 自动驼峰转换、自动剥离破坏拆分归因的下划线与非法字符，以及一键复制三层级名称或 TSV 表格行；
+   - **[CAPI QualifiedLead 与飞书/企微群卡片 JSON 生成器](/b2b-meta-ads/tools/capi-payload-builder/)**：本地组装严格合法的 Meta Conversions API（CRM `action_source: "system_generated"`）请求体 JSON 与飞书 `interactive` / 企业微信 `markdown` 群通知卡片 JSON（内置 Make 动态变量模板、脱敏演示预览与 Access Token 安全边界提示）。
+2. **全站交叉链接与索引同步**：
+   - 在 [第 2 章](/b2b-meta-ads/chapters/02-account-and-sandbox/)、[第 5 章](/b2b-meta-ads/chapters/05-nocode-capi-loop/)、[模板 03](/b2b-meta-ads/templates/03-naming-convention-generator/)、[模板 10](/b2b-meta-ads/templates/10-make-capi-webhook-blueprint/)、[工具总览](/b2b-meta-ads/tools/)、侧边栏配置及 `public/llms.txt` 同步挂载 4 款工具直达入口。
+
+---
+
 ## V0.1.4（2026-11-28）— 第 5 章样板章重构、模板 09 CSV 下载与页面级 JSON-LD
 
 ### 已完成内容

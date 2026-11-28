@@ -104,7 +104,7 @@ Meta 竞价系统天然偏向用最低成本（最低 CPM/CPL）花完你的预�
 | **素材格式** | `VID` / `IMG` / `CAR` | 视频（Video）/ 单图（Image）/ 轮播（Carousel） |
 | **落地载体** | `IF` / `LP` / `WA` | 即时表单（Instant Form）/ 独立站落地页 / WhatsApp |
 
-> 可用公式与上线前核对清单见：[模板 03：三层级命名生成器](/b2b-meta-ads/templates/03-naming-convention-generator/) 与 [模板 04：新账户上线 12 项自检 Checklist](/b2b-meta-ads/templates/04-launch-preflight-checklist/)。
+> 推荐直接使用交互版：[在线工具：Meta 三层级广告命名生成器](/b2b-meta-ads/tools/naming-generator/)；表格公式与核对清单见 [模板 03：三层级命名生成器](/b2b-meta-ads/templates/03-naming-convention-generator/) 与 [模板 04：新账户上线 12 项自检 Checklist](/b2b-meta-ads/templates/04-launch-preflight-checklist/)。
 
 ---
 
@@ -130,8 +130,9 @@ Meta 竞价系统天然偏向用最低成本（最低 CPM/CPL）花完你的预�
 
 ---
 
-## 本章配套模板与下一步
+## 本章配套工具与模板
 
+- 在线交互工具：[Meta 三层级广告命名生成器](/b2b-meta-ads/tools/naming-generator/)
 - 配套模板：
   - [02 国家梯队与必排黑名单清单](/b2b-meta-ads/templates/02-country-tiers-blacklist/)
   - [03 Meta 广告三层级命名生成器与字典](/b2b-meta-ads/templates/03-naming-convention-generator/)

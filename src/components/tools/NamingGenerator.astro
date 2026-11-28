@@ -1,0 +1,462 @@
+---
+// 纯前端 Meta 广告三层级命名生成器（严格对齐模板 03 词典与公式，零后端）
+---
+
+<div class="not-content owen-tool" data-owen-naming-tool>
+  <div class="owen-tool-header">
+    <span class="owen-tool-badge">本地即时拼接 · 严格对齐模板 03 词典</span>
+    <div class="owen-tool-presets">
+      <span class="owen-tool-presets-label">填入示意配置（非实盘基准）：</span>
+      <button type="button" class="owen-btn" data-naming-preset="cold">冷启动测试（ABO · Tier 1 工厂切角）</button>
+      <button type="button" class="owen-btn" data-naming-preset="scale">常青放量（CBO · ConvLeads 复用 PostID）</button>
+    </div>
+  </div>
+
+  <div class="owen-group-box">
+    <div class="owen-group-title">1. Campaign（广告系列）参数</div>
+    <div class="owen-tool-grid-3">
+      <div class="owen-field">
+        <label for="nm-product">产品代号</label>
+        <input id="nm-product" class="owen-input" type="text" value="Desk" placeholder="例如：Desk / Valve" data-naming-input="product" />
+        <span class="owen-field-hint">英文简写或代号，自动剥离空格与下划线</span>
+      </div>
+
+      <div class="owen-field">
+        <label for="nm-budget">预算模式</label>
+        <select id="nm-budget" class="owen-select" data-naming-input="budgetMode">
+          <option value="ABO" selected>ABO（广告组预算 · 测试期）</option>
+          <option value="CBO">CBO（系列预算 · 常青放量）</option>
+        </select>
+      </div>
+
+      <div class="owen-field">
+        <label for="nm-tier">地区梯队标签</label>
+        <input id="nm-tier" class="owen-input" type="text" value="T1-US" placeholder="T1-US / T1-Scale / T2-EU" data-naming-input="tierRegion" />
+        <span class="owen-field-hint">常用：T1-US、T1-Scale、T2-EU、T2-GCC、T3-SEA</span>
+      </div>
+
+      <div class="owen-field">
+        <label for="nm-objective">优化目标</label>
+        <select id="nm-objective" class="owen-select" data-naming-input="objective">
+          <option value="Leads" selected>Leads（普通线索目标）</option>
+          <option value="ConvLeads">ConvLeads（CAPI 转化线索）</option>
+        </select>
+      </div>
+
+      <div class="owen-field">
+        <label for="nm-ym">上线年月（YYYYMM）</label>
+        <input id="nm-ym" class="owen-input" type="text" value="202611" maxlength="6" placeholder="202611" data-naming-input="yearMonth" />
+      </div>
+    </div>
+  </div>
+
+  <div class="owen-group-box">
+    <div class="owen-group-title">2. Ad Set（广告组）参数</div>
+    <div class="owen-tool-grid-3">
+      <div class="owen-field">
+        <label for="nm-country">国家/市场代码</label>
+        <input id="nm-country" class="owen-input" type="text" value="US" placeholder="US / GB / DE / AE" data-naming-input="country" />
+        <span class="owen-field-hint">建议用 ISO 两字母国家码，如 US、GB、GCC</span>
+      </div>
+
+      <div class="owen-field">
+        <label for="nm-audience">受众类型</label>
+        <select id="nm-audience" class="owen-select" data-naming-input="audience">
+          <option value="Broad" selected>Broad（宽泛无兴趣词）</option>
+          <option value="LAL">LAL（类似受众）</option>
+          <option value="Retarget">Retarget（再营销）</option>
+        </select>
+      </div>
+
+      <div class="owen-field">
+        <label for="nm-age">年龄段</label>
+        <input id="nm-age" class="owen-input" type="text" value="28-65" placeholder="28-65" data-naming-input="age" />
+      </div>
+
+      <div class="owen-field">
+        <label for="nm-placement">版位</label>
+        <input id="nm-placement" class="owen-input" type="text" value="FeedReels" placeholder="FeedReels" data-naming-input="placement" />
+        <span class="owen-field-hint">默认仅选 Feed + Reels，排除 Audience Network</span>
+      </div>
+
+      <div class="owen-field">
+        <label for="nm-angle">切角代码</label>
+        <select id="nm-angle" class="owen-select" data-naming-input="angle">
+          <option value="ANG1-Factory" selected>ANG1-Factory（源头工厂 / OEM & ODM）</option>
+          <option value="ANG2-Feature">ANG2-Feature（产品微创新 / 差异化卖点）</option>
+          <option value="ANG3-Test">ANG3-Test（暴力测试 / 商业工程背书）</option>
+          <option value="CUSTOM">自定义切角代码</option>
+        </select>
+      </div>
+
+      <div class="owen-field" data-naming-wrap="customAngle" hidden>
+        <label for="nm-custom-angle">自定义切角代码</label>
+        <input id="nm-custom-angle" class="owen-input" type="text" value="ANG4-Project" placeholder="例如：ANG4-Project" data-naming-input="customAngle" />
+      </div>
+    </div>
+  </div>
+
+  <div class="owen-group-box">
+    <div class="owen-group-title">3. Ad（广告素材）参数</div>
+    <div class="owen-tool-grid-3">
+      <div class="owen-field">
+        <label for="nm-format">素材格式</label>
+        <select id="nm-format" class="owen-select" data-naming-input="format">
+          <option value="VID" selected>VID（短视频）</option>
+          <option value="IMG">IMG（单图）</option>
+          <option value="CAR">CAR（轮播图）</option>
+        </select>
+      </div>
+
+      <div class="owen-field">
+        <label for="nm-seq">素材编号</label>
+        <input id="nm-seq" class="owen-input" type="text" value="01" placeholder="01" data-naming-input="seq" />
+        <span class="owen-field-hint">两位数字编号，如 01、02</span>
+      </div>
+
+      <div class="owen-field">
+        <label for="nm-hook">前 3 秒 Hook 英文短语</label>
+        <input id="nm-hook" class="owen-input" type="text" value="FactoryMOQ50" placeholder="例如：Cordless Pneumatic" data-naming-input="hook" />
+        <span class="owen-field-hint">输入空格分隔英文词会自动转为驼峰拼接</span>
+      </div>
+
+      <div class="owen-field">
+        <label for="nm-landing">落地载体</label>
+        <select id="nm-landing" class="owen-select" data-naming-input="landing">
+          <option value="IF" selected>IF（Instant Form 即时表单）</option>
+          <option value="LP">LP（独立站落地页）</option>
+          <option value="WA">WA（直跳 WhatsApp）</option>
+        </select>
+      </div>
+
+      <div class="owen-field">
+        <label for="nm-post-mode">Post ID 状态</label>
+        <select id="nm-post-mode" class="owen-select" data-naming-input="postMode">
+          <option value="NewPost" selected>NewPost（冷启动新建贴）</option>
+          <option value="PostID">PostID-xxx（复用已验证 Post ID）</option>
+        </select>
+      </div>
+
+      <div class="owen-field" data-naming-wrap="postId" hidden>
+        <label for="nm-post-id">Post ID 纯数字编号</label>
+        <input id="nm-post-id" class="owen-input" type="text" inputmode="numeric" value="" placeholder="例如：982341234567890" data-naming-input="postId" />
+        <span class="owen-field-hint">填写 Meta 后台提取到的纯数字 Post ID（切勿填示例值）</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="owen-alert" data-naming-out="warn" hidden></div>
+
+  <div class="owen-section-title">实时生成的三层级规范名称（可直接复制进 Meta Ads Manager）</div>
+  <div class="owen-output-stack">
+    <div class="owen-output-item">
+      <div class="owen-output-head">
+        <span>Campaign（广告系列）</span>
+        <button type="button" class="owen-btn" data-naming-copy="campaign">复制 Campaign 名称</button>
+      </div>
+      <div class="owen-code-box" data-naming-out="campaign"></div>
+    </div>
+
+    <div class="owen-output-item">
+      <div class="owen-output-head">
+        <span>Ad Set（广告组）</span>
+        <button type="button" class="owen-btn" data-naming-copy="adset">复制 Ad Set 名称</button>
+      </div>
+      <div class="owen-code-box" data-naming-out="adset"></div>
+    </div>
+
+    <div class="owen-output-item">
+      <div class="owen-output-head">
+        <span>Ad（广告）</span>
+        <button type="button" class="owen-btn" data-naming-copy="ad">复制 Ad 名称</button>
+      </div>
+      <div class="owen-code-box" data-naming-out="ad"></div>
+    </div>
+  </div>
+
+  <div class="owen-tool-actions">
+    <button type="button" class="owen-btn owen-btn-primary" data-naming-copy="all">一键复制全部三层级名称</button>
+    <button type="button" class="owen-btn" data-naming-copy="tsv">复制 TSV 表格行（粘贴进 Excel / Sheets）</button>
+    <span class="owen-copy-status" data-naming-out="copyStatus" aria-live="polite"></span>
+  </div>
+</div>
+
+<script>
+  function initNamingTools() {
+    document.querySelectorAll('[data-owen-naming-tool]').forEach((root) => {
+      if (root.getAttribute('data-bound') === 'true') return;
+      root.setAttribute('data-bound', 'true');
+
+      const presets = {
+        cold: {
+          product: 'Desk',
+          budgetMode: 'ABO',
+          tierRegion: 'T1-US',
+          objective: 'Leads',
+          yearMonth: '202611',
+          country: 'US',
+          audience: 'Broad',
+          age: '28-65',
+          placement: 'FeedReels',
+          angle: 'ANG1-Factory',
+          customAngle: 'ANG4-Project',
+          format: 'VID',
+          seq: '01',
+          hook: 'FactoryMOQ50',
+          landing: 'IF',
+          postMode: 'NewPost',
+          postId: '',
+        },
+        scale: {
+          product: 'Desk',
+          budgetMode: 'CBO',
+          tierRegion: 'T1-Scale',
+          objective: 'ConvLeads',
+          yearMonth: '202612',
+          country: 'US',
+          audience: 'Broad',
+          age: '28-65',
+          placement: 'FeedReels',
+          angle: 'ANG2-Feature',
+          customAngle: 'ANG4-Project',
+          format: 'VID',
+          seq: '01',
+          hook: 'CordlessPneumatic',
+          landing: 'IF',
+          postMode: 'PostID',
+          postId: '982341234567890',
+        },
+      };
+
+      const elMap = {};
+      root.querySelectorAll('[data-naming-input]').forEach((el) => {
+        elMap[el.getAttribute('data-naming-input')] = el;
+      });
+
+      const customAngleWrap = root.querySelector('[data-naming-wrap="customAngle"]');
+      const postIdWrap = root.querySelector('[data-naming-wrap="postId"]');
+      const warnEl = root.querySelector('[data-naming-out="warn"]');
+      const copyStatusEl = root.querySelector('[data-naming-out="copyStatus"]');
+
+      const outEls = {
+        campaign: root.querySelector('[data-naming-out="campaign"]'),
+        adset: root.querySelector('[data-naming-out="adset"]'),
+        ad: root.querySelector('[data-naming-out="ad"]'),
+      };
+
+      let latestValues = {
+        campaign: '',
+        adset: '',
+        ad: '',
+        all: '',
+        tsv: '',
+      };
+
+      const sanitizeToken = (raw, fallback) => {
+        const cleaned = String(raw || '').replace(/[^A-Za-z0-9-]/g, '');
+        return {
+          value: cleaned || fallback,
+          stripped: String(raw || '').trim() !== cleaned,
+        };
+      };
+
+      const sanitizeHook = (raw, fallback) => {
+        const trimmed = String(raw || '').trim();
+        if (!trimmed) return { value: fallback, stripped: false };
+        const words = trimmed
+          .replace(/[^A-Za-z0-9]+/g, ' ')
+          .trim()
+          .split(/\s+/)
+          .filter(Boolean);
+        const camel = words
+          .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+          .join('');
+        const direct = trimmed.replace(/[^A-Za-z0-9]/g, '');
+        return {
+          value: camel || fallback,
+          stripped: trimmed !== direct && /[^A-Za-z0-9\s-]/.test(trimmed),
+        };
+      };
+
+      const copyText = async (text, label) => {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          copyStatusEl.textContent = label;
+          setTimeout(() => {
+            copyStatusEl.textContent = '';
+          }, 2500);
+        } catch {
+          copyStatusEl.textContent = '复制失败，请手动选中上方名称复制';
+        }
+      };
+
+      const update = () => {
+        const isCustomAngle = elMap.angle.value === 'CUSTOM';
+        customAngleWrap.hidden = !isCustomAngle;
+        const isPostId = elMap.postMode.value === 'PostID';
+        postIdWrap.hidden = !isPostId;
+
+        const warnings = [];
+        const strippedFields = [];
+
+        const prodRes = sanitizeToken(elMap.product.value, 'Product');
+        if (prodRes.stripped) strippedFields.push('产品代号');
+
+        const tierRes = sanitizeToken(elMap.tierRegion.value, 'T1-US');
+        if (tierRes.stripped) strippedFields.push('地区梯队标签');
+
+        const ymDigits = String(elMap.yearMonth.value || '').replace(/\D/g, '');
+        const ymVal = ymDigits || '202611';
+        if (!/^\d{6}$/.test(ymVal)) {
+          warnings.push('上线年月建议填写 6 位数字（YYYYMM，例如 202611）。');
+        }
+
+        const countryRes = sanitizeToken(elMap.country.value, 'US');
+        countryRes.value = countryRes.value.toUpperCase();
+        if (countryRes.stripped) strippedFields.push('国家代码');
+
+        const ageRes = sanitizeToken(elMap.age.value, '28-65');
+        if (ageRes.stripped) strippedFields.push('年龄段');
+
+        const placeRes = sanitizeToken(elMap.placement.value, 'FeedReels');
+        if (placeRes.stripped) strippedFields.push('版位');
+
+        const angleRes = isCustomAngle
+          ? sanitizeToken(elMap.customAngle.value, 'ANG4-Custom')
+          : { value: elMap.angle.value, stripped: false };
+        if (angleRes.stripped) strippedFields.push('自定义切角');
+
+        const seqClean = String(elMap.seq.value || '').replace(/[^A-Za-z0-9]/g, '');
+        const seqVal = /^\d$/.test(seqClean) ? `0${seqClean}` : seqClean || '01';
+
+        const hookRes = sanitizeHook(elMap.hook.value, 'HookSummary');
+        if (hookRes.stripped) strippedFields.push('前 3 秒 Hook 短语');
+
+        if (strippedFields.length > 0) {
+          warnings.push(
+            `已自动剥离 ${strippedFields.join('、')} 中的下划线 _、中文或特殊符号，避免破坏后续按“_”拆分的归因规则。`
+          );
+        }
+
+        let postStatusVal = 'NewPost';
+        if (isPostId) {
+          const postDigits = String(elMap.postId.value || '').replace(/\D/g, '');
+          if (!postDigits) {
+            postStatusVal = 'PostID-REPLACE_WITH_REAL_ID';
+            warnings.push('已选择复用 PostID 模式，请输入从 Meta 后台提取到的纯数字 Post ID。');
+          } else {
+            postStatusVal = `PostID-${postDigits}`;
+            if (postDigits === '982341234567890') {
+              warnings.push('当前 PostID（982341234567890）仅为示意占位值，上线 CBO 放量前请务必替换为实测胜出贴的真实 Post ID。');
+            } else if (postDigits.length < 9) {
+              warnings.push(`当前输入 Post ID 仅 ${postDigits.length} 位数字，常规 Meta Post ID 通常为 15~16 位，请核对是否完整。`);
+            }
+          }
+        }
+
+        if (warnings.length > 0) {
+          warnEl.hidden = false;
+          warnEl.textContent = warnings.join(' ');
+        } else {
+          warnEl.hidden = true;
+        }
+
+        const budgetMode = elMap.budgetMode.value;
+        const objective = elMap.objective.value;
+        const audience = elMap.audience.value;
+        const format = elMap.format.value;
+        const landing = elMap.landing.value;
+
+        const campaignName = [prodRes.value, budgetMode, tierRes.value, objective, ymVal].join('_');
+        const adSetName = [countryRes.value, audience, ageRes.value, placeRes.value, angleRes.value].join('_');
+        const adName = [
+          `${angleRes.value}-${format}-${seqVal}`,
+          hookRes.value,
+          landing,
+          postStatusVal,
+        ].join('_');
+
+        outEls.campaign.textContent = campaignName;
+        outEls.adset.textContent = adSetName;
+        outEls.ad.textContent = adName;
+
+        latestValues = {
+          campaign: campaignName,
+          adset: adSetName,
+          ad: adName,
+          all: [
+            `Campaign: ${campaignName}`,
+            `Ad Set:   ${adSetName}`,
+            `Ad:       ${adName}`,
+          ].join('\n'),
+          tsv: [
+            prodRes.value,
+            budgetMode,
+            tierRes.value,
+            objective,
+            ymVal,
+            countryRes.value,
+            audience,
+            ageRes.value,
+            placeRes.value,
+            angleRes.value,
+            format,
+            seqVal,
+            hookRes.value,
+            landing,
+            postStatusVal,
+            campaignName,
+            adSetName,
+            adName,
+          ].join('\t'),
+        };
+      };
+
+      Object.values(elMap).forEach((el) => {
+        el.addEventListener('input', update);
+        el.addEventListener('change', update);
+      });
+
+      root.querySelectorAll('[data-naming-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const p = presets[btn.getAttribute('data-naming-preset')];
+          if (!p) return;
+          Object.entries(p).forEach(([key, val]) => {
+            if (elMap[key]) elMap[key].value = String(val);
+          });
+          update();
+        });
+      });
+
+      const copyLabels = {
+        campaign: '已复制 Campaign 名称',
+        adset: '已复制 Ad Set 名称',
+        ad: '已复制 Ad 名称',
+        all: '已复制全部三层级名称',
+        tsv: '已复制 TSV 表格行（含模板 03 全部参数与生成名称）',
+      };
+
+      root.querySelectorAll('[data-naming-copy]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-naming-copy');
+          if (latestValues[key]) copyText(latestValues[key], copyLabels[key] || '已复制');
+        });
+      });
+
+      update();
+    });
+  }
+
+  initNamingTools();
+</script>

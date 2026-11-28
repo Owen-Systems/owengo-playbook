@@ -3,7 +3,7 @@ title: 03 Meta 广告三层级命名生成器与字典
 description: 对应第 2 章：Campaign / Ad Set / Ad 三层级标准命名公式、切角/格式/载体缩写字典及表格自动拼接公式。
 ---
 
-> 对应章节：[第 2 章：防跑偏基建与冷启动沙盒](/b2b-meta-ads/chapters/02-account-and-sandbox/) ｜ 状态：SOP 已就绪（源自附件草稿 A.3）
+> 对应章节：[第 2 章：防跑偏基建与冷启动沙盒](/b2b-meta-ads/chapters/02-account-and-sandbox/) ｜ 在线工具：[**Meta 三层级广告命名生成器（交互生成与一键复制）**](/b2b-meta-ads/tools/naming-generator/) ｜ 状态：SOP 已就绪（源自附件草稿 A.3）
 
 ## 1. 三层级命名公式与标准示例
 
