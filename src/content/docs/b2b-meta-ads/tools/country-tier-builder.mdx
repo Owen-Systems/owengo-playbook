@@ -1,0 +1,20 @@
+---
+title: 国家梯队与必排黑名单一键复制器
+description: 按 Tier 1、Tier 2 或 Tier 3 选择投放国家，核对排除黑名单、跨梯队冲突和 GCC 语言，复制 Meta 地区名单与 ISO 摘要。
+---
+
+import CountryTierBuilder from '../../../../components/tools/CountryTierBuilder.astro';
+
+按单个 Ad Set 选国家，分别复制投放与排除名单。工具在浏览器本地生成列表。
+
+<CountryTierBuilder />
+
+## 粘贴到 Meta Ads Manager
+
+1. 在广告组（Ad Set）的受众设置中打开地区（Locations）。如界面提供 `Add Locations in Bulk`，选择国家或地区类型，再粘贴逐行名单。
+2. 将 `Included Locations` 与 `Excluded Locations` 分别填入纳入和排除区域。确认 Meta 匹配到的国家或地区，遇到未匹配项可逐个搜索确认。
+3. 每个 Ad Set 仅保留一个梯队。若投 GCC，在语言设置中按 SOP 选 `English (All)` 与 `Arabic`，再核对预算与其余上线项。
+
+- [第 2 章（国家梯度与冷启动沙盒）](/b2b-meta-ads/chapters/02-account-and-sandbox/)
+- [模板 02（国家梯队与必排黑名单清单）](/b2b-meta-ads/templates/02-country-tiers-blacklist/)
+- [模板 04（上线 12 项自检表）](/b2b-meta-ads/templates/04-launch-preflight-checklist/)

@@ -1,5 +1,6 @@
 ---
 // 纯前端 Meta CAPI QualifiedLead 与飞书/企业微信群通知卡片 JSON 生成器（零后端）
+const makeEventTime = '{{formatDate(now; "X")}}';
 ---
 
 <div class="not-content owen-tool" data-owen-capi-tool>
@@ -12,7 +13,10 @@
       type="button"
       class="owen-tab"
       role="tab"
+      id="tab-capi"
+      aria-controls="panel-capi"
       aria-selected="true"
+      tabindex="0"
       data-capi-tab="capi"
     >
       1. Meta CAPI QualifiedLead 请求体
@@ -21,14 +25,17 @@
       type="button"
       class="owen-tab"
       role="tab"
+      id="tab-card"
+      aria-controls="panel-card"
       aria-selected="false"
+      tabindex="-1"
       data-capi-tab="card"
     >
       2. 业务群通知卡片 JSON（飞书 / 企微）
     </button>
   </div>
 
-  <div data-capi-panel="capi">
+  <div id="panel-capi" role="tabpanel" aria-labelledby="tab-capi" tabindex="0" data-capi-panel="capi">
     <div class="owen-tool-presets" style="margin-bottom: 1rem;">
       <span class="owen-tool-presets-label">快速填入示意配置：</span>
       <button type="button" class="owen-btn" data-capi-preset="makeVars">Make 动态变量模板（推荐配置用）</button>
@@ -69,7 +76,7 @@
       <div class="owen-field">
         <label for="capi-event-time">Event Time（Unix 秒或 Make 变量）</label>
         <div style="display: flex; gap: 0.5rem;">
-          <input id="capi-event-time" class="owen-input" type="text" value="{{timestamp}}" placeholder="{{timestamp}}" data-capi-input="eventTime" />
+          <input id="capi-event-time" class="owen-input" type="text" value={makeEventTime} placeholder={makeEventTime} data-capi-input="eventTime" />
           <button type="button" class="owen-btn" style="white-space: nowrap;" data-capi-action="nowTs">填入当前 Unix 秒</button>
         </div>
         <span class="owen-field-hint">须在线索提交后 48 小时内（最长不超过 7 天黄金窗口）回传</span>
@@ -88,15 +95,29 @@
 
     <label class="owen-check-row" for="capi-include-pii">
       <input id="capi-include-pii" type="checkbox" checked data-capi-input="includeHashedPii" />
-      <span>在 <code>user_data</code> 中包含 SHA-256 哈希占位字段（<code>em</code> / <code>ph</code>，提高匹配率）</span>
+      <span>在 <code>user_data</code> 中包含 SHA-256 哈希字段（<code>em</code> / <code>ph</code>）</span>
     </label>
+
+    <div data-capi-test-pii>
+      <p class="owen-field-hint" id="capi-test-pii-hint">可选。仅在浏览器本地计算 SHA-256，工具不会上传输入。仅用于 Events Manager 联调，生成 Make 模板时请留空。</p>
+      <div class="owen-tool-grid">
+        <div class="owen-field">
+          <label for="capi-raw-test-email">测试邮箱（本地哈希）</label>
+          <input id="capi-raw-test-email" class="owen-input" type="text" inputmode="email" autocomplete="off" spellcheck="false" aria-describedby="capi-test-pii-hint" data-capi-input="rawTestEmail" />
+        </div>
+        <div class="owen-field">
+          <label for="capi-raw-test-phone">测试电话（含国际区号，本地哈希）</label>
+          <input id="capi-raw-test-phone" class="owen-input" type="tel" autocomplete="off" aria-describedby="capi-test-pii-hint" data-capi-input="rawTestPhone" />
+        </div>
+      </div>
+    </div>
 
     <div class="owen-alert" data-capi-out="capiWarn" hidden></div>
 
     <div class="owen-section-title">POST 请求地址与请求头安全说明</div>
     <div class="owen-code-box" data-capi-out="endpoint"></div>
     <div class="owen-field-hint" style="margin-top: 0.4rem;">
-      安全规范：在 Make HTTP 模块 Header 中单独配置 <code>Authorization: Bearer YOUR_SYSTEM_USER_ACCESS_TOKEN</code>，勿把 Access Token 拼接进 URL Query 或截图公开。若使用 Make 官方 <code>Facebook Conversions API (for CRM)</code> 模块，邮箱和电话字段由模块自动哈希；若走原生 HTTP JSON，须先执行 lowercase + trim + SHA-256。
+      安全规范：在 Make HTTP 模块 Header 中单独配置 <code>Authorization: Bearer YOUR_SYSTEM_USER_ACCESS_TOKEN</code>，勿把 Access Token 拼接进 URL Query 或截图公开。若使用 Make 官方 <code>Facebook Conversions API (for CRM)</code> 模块，邮箱和电话字段由模块自动哈希；若走原生 HTTP JSON，先将邮箱去除首尾空白并转小写、电话清洗为含国际区号的纯数字，再分别计算 SHA-256。
     </div>
 
     <div class="owen-section-title">生成的 Meta CAPI 请求体 JSON</div>
@@ -109,11 +130,11 @@
     </div>
   </div>
 
-  <div data-capi-panel="card" hidden>
+  <div id="panel-card" role="tabpanel" aria-labelledby="tab-card" tabindex="0" data-capi-panel="card" hidden>
     <div class="owen-tool-presets" style="margin-bottom: 0.75rem;">
       <span class="owen-tool-presets-label">群机器人平台：</span>
-      <button type="button" class="owen-btn owen-btn-primary" data-card-platform="feishu">飞书自定义机器人（interactive）</button>
-      <button type="button" class="owen-btn" data-card-platform="wecom">企业微信群机器人（markdown）</button>
+      <button type="button" class="owen-btn owen-btn-primary" data-card-platform="feishu" aria-pressed="true">飞书自定义机器人（interactive）</button>
+      <button type="button" class="owen-btn" data-card-platform="wecom" aria-pressed="false">企业微信群机器人（markdown）</button>
     </div>
 
     <div class="owen-tool-presets" style="margin-bottom: 1rem;">
@@ -197,26 +218,36 @@
 </div>
 
 <script>
+  import { copyTextWithFeedback } from '../../scripts/clipboard';
+
   function initCapiTools() {
     document.querySelectorAll('[data-owen-capi-tool]').forEach((root) => {
       if (root.getAttribute('data-bound') === 'true') return;
       root.setAttribute('data-bound', 'true');
 
-      const tabBtns = root.querySelectorAll('[data-capi-tab]');
-      const panels = {
-        capi: root.querySelector('[data-capi-panel="capi"]'),
-        card: root.querySelector('[data-capi-panel="card"]'),
+      const tabBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-capi-tab]'));
+      const panels = root.querySelectorAll<HTMLElement>('[data-capi-panel]');
+
+      const selectTab = (tab: HTMLButtonElement) => {
+        tabBtns.forEach((button) => {
+          const selected = button === tab;
+          button.setAttribute('aria-selected', String(selected));
+          button.tabIndex = selected ? 0 : -1;
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.id !== tab.getAttribute('aria-controls');
+        });
       };
 
-      tabBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const target = btn.getAttribute('data-capi-tab');
-          tabBtns.forEach((b) => {
-            b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
-          });
-          Object.entries(panels).forEach(([key, panel]) => {
-            panel.hidden = key !== target;
-          });
+      tabBtns.forEach((btn, index) => {
+        btn.addEventListener('click', () => selectTab(btn));
+        btn.addEventListener('keydown', (event) => {
+          if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+          event.preventDefault();
+          const offset = event.key === 'ArrowLeft' ? -1 : 1;
+          const nextTab = tabBtns[(index + offset + tabBtns.length) % tabBtns.length];
+          selectTab(nextTab);
+          nextTab.focus();
         });
       });
 
@@ -234,6 +265,10 @@
       const capiJsonEl = root.querySelector('[data-capi-out="capiJson"]');
       const capiWarnEl = root.querySelector('[data-capi-out="capiWarn"]');
       const capiCopyStatusEl = root.querySelector('[data-capi-out="capiCopyStatus"]');
+      const testPiiFields = root.querySelector('[data-capi-test-pii]');
+      const capiCopyButton = root.querySelector('[data-capi-copy="capiJson"]');
+      const makeEventTime = capiEls.eventTime.placeholder;
+      let capiUpdateSequence = 0;
 
       const toneWrap = root.querySelector('[data-card-wrap="tone"]');
       const cardWarnEl = root.querySelector('[data-card-out="cardWarn"]');
@@ -243,8 +278,7 @@
       const cardJsonEl = root.querySelector('[data-card-out="cardJson"]');
       const cardCopyStatusEl = root.querySelector('[data-capi-out="cardCopyStatus"]');
 
-      const feishuBtn = root.querySelector('[data-card-platform="feishu"]');
-      const wecomBtn = root.querySelector('[data-card-platform="wecom"]');
+      const platformBtns = root.querySelectorAll('[data-card-platform]');
 
       let cardPlatform = 'feishu';
       let outputs = {
@@ -253,38 +287,23 @@
         cardJson: '',
       };
 
-      const copyText = async (text, statusEl, label) => {
-        try {
-          if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(text);
-          } else {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-          }
-          statusEl.textContent = label;
-          setTimeout(() => {
-            statusEl.textContent = '';
-          }, 2500);
-        } catch {
-          statusEl.textContent = '复制失败，请手动复制上方代码块';
-        }
+      const hashTestValue = async (value, placeholder) => {
+        if (!value) return placeholder;
+        const digest = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
+        return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
       };
 
-      const updateCapi = () => {
+      const updateCapi = async () => {
+        const updateSequence = ++capiUpdateSequence;
         const datasetId = String(capiEls.datasetId.value || '').trim() || 'YOUR_DATASET_ID';
         const apiVersion = capiEls.apiVersion.value;
         const eventName = capiEls.eventName.value;
         const leadId = String(capiEls.leadId.value || '').trim() || '{{1.lead_id}}';
-        const rawTime = String(capiEls.eventTime.value || '').trim() || '{{timestamp}}';
+        const rawTime = String(capiEls.eventTime.value || '').trim() || makeEventTime;
         const eventSource = String(capiEls.eventSource.value || '').trim() || 'OwenGo B2B Sheet';
         const testEventCode = String(capiEls.testEventCode.value || '').trim();
         const includeHashedPii = Boolean(capiEls.includeHashedPii.checked);
+        testPiiFields.hidden = !includeHashedPii;
 
         const warnings = [];
         const tokenCheckStr = [datasetId, leadId, rawTime, eventSource, testEventCode].join(' ');
@@ -302,27 +321,44 @@
 
         const isNumericTs = /^\d{9,12}$/.test(rawTime);
         if (!isNumericTs && rawTime.includes('{{')) {
-          warnings.push('提示：若在 Make 原生 HTTP Raw Body 中发送，event_time 使用 {{timestamp}} 变量时请确保映射后为合法整数（Unix 秒）。');
+          warnings.push(`Meta Graph API 要求 event_time 为整数 Unix 秒。在 Make HTTP Raw Body 中，将 event_time 的整个带引号值替换为不带外层双引号的表达式（例如 ${makeEventTime}）。表达式中 "X" 的双引号保留，无需 JSON 转义。`);
         }
 
         if (testEventCode) {
           warnings.push(`当前包含测试字段 test_event_code="${testEventCode}"，仅用于 Events Manager Test Events 联调，正式运行务必清空此栏。`);
         }
 
-        if (warnings.length > 0) {
-          capiWarnEl.hidden = false;
-          capiWarnEl.textContent = warnings.join(' ');
-        } else {
-          capiWarnEl.hidden = true;
-        }
-
         const userData = {
           lead_id: leadId,
         };
         if (includeHashedPii) {
-          userData.em = ['<SHA256_LOWERCASE_TRIMMED_EMAIL>'];
-          userData.ph = ['<SHA256_DIGITS_ONLY_PHONE>'];
+          const emailPlaceholder = '<SHA256_LOWERCASE_TRIMMED_EMAIL>';
+          const phonePlaceholder = '<SHA256_DIGITS_ONLY_PHONE>';
+          const email = capiEls.rawTestEmail.value.trim().toLowerCase();
+          const phone = capiEls.rawTestPhone.value.replace(/\D/g, '');
+          let emailHash = emailPlaceholder;
+          let phoneHash = phonePlaceholder;
+
+          if (email || phone) {
+            capiCopyButton.disabled = true;
+            capiJsonEl.textContent = '正在本地计算 SHA-256…';
+            try {
+              [emailHash, phoneHash] = await Promise.all([
+                hashTestValue(email, emailPlaceholder),
+                hashTestValue(phone, phonePlaceholder),
+              ]);
+            } catch {
+              warnings.push('本地 SHA-256 计算失败，已保留占位字段。请使用支持 Web Crypto 的浏览器并通过 HTTPS 或 localhost 打开工具。');
+            }
+            if (updateSequence !== capiUpdateSequence) return;
+          }
+
+          userData.em = [emailHash];
+          userData.ph = [phoneHash];
         }
+
+        capiWarnEl.hidden = warnings.length === 0;
+        capiWarnEl.textContent = warnings.join(' ');
 
         const payload = {
           data: [
@@ -350,6 +386,7 @@
         capiJsonEl.textContent = jsonStr;
         outputs.endpoint = endpoint;
         outputs.capiJson = jsonStr;
+        capiCopyButton.disabled = false;
       };
 
       const updateCard = () => {
@@ -476,7 +513,7 @@
           apiVersion: 'v21.0',
           eventName: 'QualifiedLead',
           leadId: '{{1.lead_id}}',
-          eventTime: '{{timestamp}}',
+          eventTime: makeEventTime,
           eventSource: 'OwenGo B2B Sheet',
           testEventCode: '',
           includeHashedPii: true,
@@ -546,15 +583,20 @@
           capiEls.eventSource.value = p.eventSource;
           capiEls.testEventCode.value = p.testEventCode;
           capiEls.includeHashedPii.checked = p.includeHashedPii;
+          capiEls.rawTestEmail.value = '';
+          capiEls.rawTestPhone.value = '';
           updateCapi();
         });
       });
 
-      root.querySelectorAll('[data-card-platform]').forEach((btn) => {
+      platformBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
           cardPlatform = btn.getAttribute('data-card-platform') || 'feishu';
-          feishuBtn.classList.toggle('owen-btn-primary', cardPlatform === 'feishu');
-          wecomBtn.classList.toggle('owen-btn-primary', cardPlatform === 'wecom');
+          platformBtns.forEach((button) => {
+            const selected = button === btn;
+            button.classList.toggle('owen-btn-primary', selected);
+            button.setAttribute('aria-pressed', String(selected));
+          });
           updateCard();
         });
       });
@@ -574,11 +616,11 @@
         btn.addEventListener('click', () => {
           const key = btn.getAttribute('data-capi-copy');
           if (key === 'capiJson') {
-            copyText(outputs.capiJson, capiCopyStatusEl, '已复制 CAPI JSON 请求体');
+            copyTextWithFeedback(outputs.capiJson, capiCopyStatusEl, '已复制 CAPI JSON 请求体');
           } else if (key === 'endpoint') {
-            copyText(outputs.endpoint, capiCopyStatusEl, '已复制 POST 请求地址');
+            copyTextWithFeedback(outputs.endpoint, capiCopyStatusEl, '已复制 POST 请求地址');
           } else if (key === 'cardJson') {
-            copyText(outputs.cardJson, cardCopyStatusEl, '已复制群机器人 JSON');
+            copyTextWithFeedback(outputs.cardJson, cardCopyStatusEl, '已复制群机器人 JSON');
           }
         });
       });
@@ -589,4 +631,5 @@
   }
 
   initCapiTools();
+  document.addEventListener('astro:page-load', initCapiTools);
 </script>

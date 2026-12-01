@@ -75,7 +75,7 @@ Module 2 (CAPI):      Facebook Conversions API (for CRM) -> Send Lead Event
   - Dataset ID:       填入你在 Events Manager 创建的 CRM Dataset ID
   - Event Name:       QualifiedLead
   - Action Source:    system_generated
-  - Event Time:       {{timestamp}}（须在线索产生后 48 小时内，最长不超过 7 天黄金窗口）
+  - Event Time:       {{formatDate(now; "X")}}（须在线索产生后 48 小时内，最长不超过 7 天黄金窗口）
   - Lead ID:          {{A列_Meta_Lead_ID}}（原样 15~16 位文本）
   - Email / Phone:    同步传入标准化邮箱与电话（由 Make CAPI 模块自动完成 SHA-256 哈希，提升匹配率）
 Module 3 (Lock):      Google Sheets -> Update a Row（仅当 Module 2 成功返回 HTTP 200 时执行）
@@ -156,6 +156,8 @@ Module 2: Filter（再次校验 lead_id 长度 >= 15 且非示例占位值）
 Module 3: Facebook Conversions API (for CRM) -> Send Lead Event（Event Name: QualifiedLead, Action Source: system_generated, Lead ID: {{1.lead_id}}）
 Module 4: HTTP -> PUT 飞书多维表格记录接口（将对应 record_id 的「CAPI 回传状态」更新为「已回传」）
 ```
+
+飞书的 `qualified_at` 保留为记录时间。Make 的 Event Time 映射使用 `{{formatDate(now; "X")}}`。若走 Make HTTP Raw Body，移除表达式外层双引号并保留 `"X"` 的双引号，确保映射后 `event_time` 为整数 Unix 秒。
 
 *(补充：若团队已有自建 `n8n` 实例，可直接将上述两个 Webhook 与 Graph API `/events` 调用合并在一条工作流中执行。)*
 

@@ -19,16 +19,24 @@ description: 打通投放与外贸销售承接的最后一公里：5 分钟 What
 
 收到 Make 推送的群机器人卡片后，业务员应直接点击一键 `wa.me` 链接，在 **5 分钟内** 发出包含三个要素的破冰消息：
 1. **核对表单上下文**：直接点出对方刚在 Facebook 提交的产品名与预估采购量，证明你是基于具体需求跟进，而非群发垃圾信息；
-2. **先交付价值**：同步附上压缩版 2026 B2B 产品图册（PDF）或阶梯报价表，降低客户戒心；
+2. **先交付价值**：同步附上压缩版 2026 B2B 产品图册（PDF）、阶梯报价表或对应型号的技术规格书，降低客户戒心；
 3. **抛出一个低门槛专业轻提问**：围绕物流目的港/邮编、OEM 定制还是标准现货提问，引导客户回复第一句话。
 
-### 业务员 5 分钟 WhatsApp 破冰模板（气动升降桌成品批发示例）
+### 场景 A：气动升降桌成品批发
 
 ```text
 Hi [First Name], this is [Your Name] from [Brand] Factory in Foshan. I just received your wholesale inquiry from Facebook regarding our Pneumatic Mobile Standing Desks (saw your estimated volume is [Volume]). I've attached our 2026 B2B Catalog & Tiered FOB Price List (PDF) right below. Quick question to help me calculate accurate landed costs for [Company Name]: Which port or warehouse zip code do you usually ship to, and are you looking for standard stock colors or custom OEM branding?
 ```
 
 > 使用时请将 `[First Name]`、`[Your Name]`、`[Brand]`、`[Volume]`、`[Company Name]` 及 `Foshan`、产品名称替换为对应订单与工厂信息。
+
+### 场景 B：工业设备与技术规格书
+
+```text
+Hi [First Name], this is [Your Name] from [Company]. Thanks for your Facebook inquiry about [Product / Model] for [Application]. I've attached the technical datasheet for your review. Which operating condition or interface requirement should we check first for your application?
+```
+
+> 发送前核对表单中的型号和应用，附上对应版本的技术规格书。可用 [WhatsApp 预填链接生成器](/b2b-meta-ads/tools/wa-link-generator/)编码首条消息。
 
 ---
 
@@ -75,4 +83,5 @@ Hi [First Name], this is [Your Name] from [Brand] Factory in Foshan. I just rece
 ## 本章配套模板与下一步
 
 - 配套模板：[12 WhatsApp 5 分钟破冰、7 天追单话术与 48h 分级标准书](/b2b-meta-ads/templates/12-whatsapp-scripts-and-sla/)
+- 在线工具：[WhatsApp 预填链接生成器](/b2b-meta-ads/tools/wa-link-generator/)
 - 下一步前往：[配套模板库总览（12 份）](/b2b-meta-ads/templates/) 或 [脱敏实战实验区](/b2b-meta-ads/experiments/)

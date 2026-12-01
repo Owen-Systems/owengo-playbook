@@ -1,0 +1,126 @@
+import { execFileSync } from 'node:child_process';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { join, relative, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const errors = [];
+const docsDir = 'src/content/docs';
+
+function* walk(dir) {
+  for (const entry of readdirSync(join(root, dir), { withFileTypes: true })) {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) yield* walk(path);
+    else if (entry.isFile()) yield path;
+  }
+}
+
+function read(path) {
+  return readFileSync(join(root, path), 'utf8');
+}
+
+function isFile(path) {
+  return statSync(join(root, path), { throwIfNoEntry: false })?.isFile() ?? false;
+}
+
+function* internalLinks(source) {
+  const patterns = [
+    /\]\(\s*<?(\/(?!\/)[^\s<>)"'\\]*)/g,
+    /^\s*\[[^\]\n]+\]:[ \t]*<?(\/(?!\/)[^\s<>"'\\]*)/gm,
+    /<[a-z][\w.:-]*\b[^<>]*?\s(?:href|src)\s*=\s*(?:["'](\/(?!\/)[^"']*)["']|(\/(?!\/)[^\s"'=<>]+))/gi,
+    /^\s*(?:link|href|src):[ \t]*["']?(\/(?!\/)[^\s"'<>]*)/gm,
+  ];
+  for (const pattern of patterns) {
+    for (const match of source.matchAll(pattern)) {
+      const offset = match.index + match[0].indexOf(match[1] ?? match[2]);
+      yield { href: match[1] ?? match[2], line: source.slice(0, offset).split('\n').length };
+    }
+  }
+}
+
+function checkLinks(file, source) {
+  for (const { href, line } of internalLinks(source)) {
+    const path = href.split(/[?#]/, 1)[0];
+    const location = file.split(sep).join('/') + ':' + line;
+    let decoded;
+    try {
+      decoded = decodeURIComponent(path);
+    } catch {
+      errors.push(location + ' 链接包含无效的 URL 编码');
+      continue;
+    }
+    if (/[\\\x00-\x1f]/.test(decoded) || decoded.split('/').some((part) => part === '..' || part === '.')) {
+      errors.push(location + ' 链接包含无效的路径段');
+      continue;
+    }
+
+    const target = decoded.slice(1);
+    const routeExists = isFile(join('dist', target, 'index.html'));
+    const assetExists = target && !path.endsWith('/') && isFile(join('public', target));
+    const isAsset = /^\/(?:downloads|images)\//.test(path)
+      || ['/llms.txt', '/og-cover.png', '/favicon.svg'].includes(path);
+    // Report the source location only, so a URL containing a secret is never printed.
+    if (!routeExists && !assetExists) errors.push(location + ' 站内链接目标不存在');
+    if (!assetExists && !isAsset && !path.endsWith('/')) {
+      errors.push(location + ' 文档链接须以 / 结尾');
+    }
+  }
+}
+
+if (!isFile('dist/index.html')) errors.push('缺少 dist/index.html，请先完成构建');
+for (const file of walk(docsDir)) {
+  if (!/\.mdx?$/i.test(file)) continue;
+  const source = read(file);
+  checkLinks(file, source);
+  if (/\$\$|\\frac\{|\\text\{/.test(source)) {
+    errors.push(file + ' 包含原始 LaTeX');
+  }
+}
+checkLinks('public/llms.txt', read('public/llms.txt'));
+
+for (const dir of ['src', 'public']) {
+  for (const file of walk(dir)) {
+    if (/\.docx$/i.test(file)) continue;
+    if (/EAA[A-Za-z0-9]{20,}/.test(read(file))) {
+      errors.push(file + ' 包含疑似 Meta Access Token');
+    }
+  }
+}
+
+if (statSync(join(root, '.git'), { throwIfNoEntry: false })) {
+  try {
+    const trackedDocs = execFileSync('git', ['ls-files', '-z', '--', ':(icase)*.docx'], {
+      cwd: root,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    if (trackedDocs) errors.push('Git 跟踪了 .docx 草稿文件');
+  } catch {
+    errors.push('git ls-files 执行失败，无法核查 .docx 草稿跟踪状态');
+  }
+}
+
+const changelog = read(join(docsDir, 'b2b-meta-ads/changelog.md'));
+const version = changelog.match(/^## (V\d+\.\d+(?:\.\d+)?)(?=[^\w.]|$)/m)?.[1];
+if (!version) {
+  errors.push('changelog.md 缺少已发布的版本标题');
+} else {
+  const versionPattern = new RegExp('(?<![\\w.])' + version.replaceAll('.', '\\.') + '(?![\\w.])');
+  for (const file of [
+    'astro.config.mjs',
+    'README.md',
+    'public/llms.txt',
+    join(docsDir, 'index.mdx'),
+    join(docsDir, 'b2b-meta-ads/index.md'),
+    join(docsDir, 'b2b-meta-ads/tools/index.md'),
+  ]) {
+    if (!versionPattern.test(read(file))) errors.push(file + ' 缺少当前发布版本 ' + version);
+  }
+}
+
+if (errors.length) {
+  console.error(errors.join('\n'));
+  process.exitCode = 1;
+} else {
+  console.log('校验通过（' + version + '）：站内链接、LaTeX、Meta Token、Git 草稿跟踪与版本同步。');
+}

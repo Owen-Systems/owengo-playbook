@@ -20,6 +20,10 @@
   line-height: 1.75;
 }
 
+img[src="/images/b2b-meta-loop.svg"] {
+  border: 1px solid var(--sl-color-hairline);
+}
+
 .sl-markdown-content table {
   font-variant-numeric: tabular-nums;
   font-size: 0.9375rem;
@@ -226,11 +230,17 @@
   margin-top: 1rem;
   padding: 0.75rem 0.95rem;
   border-radius: 0.45rem;
-  border: 1px solid #b45309;
-  background-color: rgba(245, 158, 11, 0.12);
-  color: var(--sl-color-white);
+  border: 1px solid #805a2b;
+  background-color: #302416;
+  color: #ffe0a5;
   font-size: 0.85rem;
   line-height: 1.55;
+}
+
+:root[data-theme='light'] .owen-alert {
+  border-color: #e5c38b;
+  background-color: #fff6e5;
+  color: #66400c;
 }
 
 .owen-section-title {
@@ -289,11 +299,19 @@
 .owen-wa-bubble {
   padding: 0.85rem 1rem;
   border-radius: 0.5rem;
-  border: 1px solid #047857;
-  background-color: rgba(16, 185, 129, 0.1);
+  border: 1px solid #316751;
+  background-color: #192f27;
   font-size: 0.875rem;
   line-height: 1.55;
-  color: var(--sl-color-white);
+  color: #d8f4e7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+:root[data-theme='light'] .owen-wa-bubble {
+  border-color: #a4ceb8;
+  background-color: #edf8f1;
+  color: #204c39;
 }
 
 .owen-tool-actions {

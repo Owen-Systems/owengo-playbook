@@ -46,6 +46,8 @@ export default defineConfig({
         },
       },
       customCss: ['./src/styles/custom.css'],
+      lastUpdated: true,
+      editLink: { baseUrl: 'https://github.com/Owen-Systems/owengo-playbook/edit/main/' },
       components: {
         Head: './src/components/Head.astro',
       },
@@ -123,7 +125,7 @@ export default defineConfig({
             {
               label: '版本更新日志（Changelog）',
               slug: 'b2b-meta-ads/changelog',
-              badge: { text: 'V0.1.5', variant: 'note' },
+              badge: { text: 'V0.1.6', variant: 'note' },
             },
             {
               label: '核心实战（7 章）',
@@ -214,7 +216,7 @@ export default defineConfig({
               ],
             },
             {
-              label: '在线实战工具（4 款）',
+              label: '在线实战工具（5 款）',
               items: [
                 { label: '工具总览与隐私说明', slug: 'b2b-meta-ads/tools' },
                 {
@@ -233,6 +235,7 @@ export default defineConfig({
                   label: 'CAPI 与群卡片 JSON 生成器',
                   slug: 'b2b-meta-ads/tools/capi-payload-builder',
                 },
+                { label: '国家梯队与黑名单生成器', slug: 'b2b-meta-ads/tools/country-tier-builder' },
               ],
             },
             {

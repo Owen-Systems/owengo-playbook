@@ -1,0 +1,259 @@
+---
+const groups = [
+  { label: 'Tier 1（核心高客单）', tier: '1', codes: ['US', 'CA', 'GB', 'AU', 'NZ'] },
+  { label: 'Tier 2（欧洲核心）', tier: '2', codes: ['DE', 'FR', 'NL', 'IT', 'ES', 'SE', 'NO', 'DK', 'FI'] },
+  { label: 'Tier 2（中东 GCC）', tier: '2', gcc: true, codes: ['AE', 'SA', 'QA', 'KW', 'OM', 'BH'] },
+  { label: 'Tier 2（亚太）', tier: '2', codes: ['JP', 'KR', 'SG'] },
+  { label: 'Tier 3（新兴走量）', tier: '3', codes: ['MX', 'BR', 'CL', 'VN', 'TH', 'MY'] },
+];
+const requiredExclusions = ['IN', 'PK', 'BD', 'NG', 'PH', 'EG'];
+const countryNames = new Intl.DisplayNames('en', { type: 'region' });
+---
+
+<div class="not-content owen-tool" data-country-tier-builder>
+  <fieldset class="owen-tool-fieldset">
+    <legend>投放国家（Included Locations）</legend>
+    <p class="owen-field-hint">预设会替换当前投放名单。手动勾选可微调，同一梯队的地区包可以按语言和市场拆分。</p>
+    <div class="owen-tool-presets">
+      {groups.map(({ label }, index) => (
+        <button type="button" class="owen-btn" data-country-preset={index}>{label}</button>
+      ))}
+    </div>
+    <div class="owen-tool-country-groups">
+      {groups.map(({ label, tier, gcc, codes }, index) => (
+        <fieldset class="owen-tool-fieldset">
+          <legend>{label}</legend>
+          {codes.map((code) => (
+            <label class="owen-tool-country-option">
+              <input type="checkbox" value={code} data-country-group={index} data-country-tier={tier} data-country-gcc={gcc ? '' : undefined} />
+              <span lang="en">{countryNames.of(code)} ({code})</span>
+            </label>
+          ))}
+        </fieldset>
+      ))}
+    </div>
+  </fieldset>
+
+  <fieldset class="owen-tool-fieldset">
+    <legend>排除国家（Excluded Locations · 必排黑名单）</legend>
+    <div class="owen-tool-country-exclusions">
+      {requiredExclusions.map((code) => (
+        <label class="owen-tool-country-option">
+          <input type="checkbox" value={code} data-country-exclusion checked />
+          <span lang="en">{countryNames.of(code)} ({code})</span>
+        </label>
+      ))}
+    </div>
+    <label class="owen-field">
+      <span>额外排除的国家或地区（选填）</span>
+      <textarea class="owen-textarea" rows="2" data-country-extra placeholder="例如：Portugal, HK"></textarea>
+      <span class="owen-field-hint">用英文逗号、中文逗号或换行分隔。支持常用国家名称及两位 ISO 代码。</span>
+    </label>
+  </fieldset>
+
+  <div aria-live="polite" aria-atomic="true">
+    <ul class="owen-alert" data-country-warnings hidden></ul>
+    <p class="owen-field-hint" data-country-budget></p>
+  </div>
+  <p class="owen-field-hint">以上 ABO 日预算为参考阈值（源自初始 SOP 草稿，实盘前需按品类与目标 CPL 校准）。</p>
+
+  <label class="owen-field">
+    <span>复制格式</span>
+    <select class="owen-input" data-country-format>
+      <option value="newline">Meta Bulk Add（逐行，推荐）</option>
+      <option value="comma">逗号分隔</option>
+    </select>
+  </label>
+
+  {[
+    ['include', '投放国家列表', 'Included Locations'],
+    ['exclude', '排除黑名单列表', 'Excluded Locations'],
+    ['iso', 'ISO 代码摘要', ''],
+  ].map(([key, label, english]) => (
+    <div>
+      <label class="owen-field">
+        <span>{label}{english && `（${english}）`}</span>
+        <textarea class="owen-textarea" rows={key === 'iso' ? 2 : 4} data-country-output={key} readonly></textarea>
+      </label>
+      <div class="owen-tool-actions">
+        <button class="owen-btn owen-btn-primary" type="button" data-country-copy={key} disabled>复制{label}</button>
+        <span class="owen-copy-status" data-country-status={key} role="status"></span>
+      </div>
+    </div>
+  ))}
+  <noscript>请启用 JavaScript 以生成国家列表。</noscript>
+</div>
+
+<style>
+  .owen-tool-fieldset {
+    min-inline-size: 0;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    padding: 0.75rem;
+  }
+  legend {
+    padding-inline: 0.25rem;
+    font-weight: 600;
+  }
+  .owen-tool-country-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 0.75rem;
+    margin-block-start: 0.75rem;
+  }
+  .owen-tool-country-exclusions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    margin-block-end: 0.75rem;
+  }
+  .owen-tool-country-option {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    padding-block: 0.2rem;
+  }
+  .owen-alert {
+    padding-inline-start: 2rem;
+  }
+</style>
+
+<script>
+  import { copyTextWithFeedback } from '../../scripts/clipboard';
+
+  // ISO 3166-1 alpha-2, including assigned territories outside the preset groups.
+  const isoCodes = `
+    AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ
+    CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR
+    GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP
+    KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT
+    MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW
+    SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG
+    UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW
+  `.trim().split(/\s+/);
+  const displayNames = new Intl.DisplayNames('en', { type: 'region' });
+  const chineseNames = new Intl.DisplayNames('zh-CN', { type: 'region' });
+  const budgets = new Map([
+    ['1', '$40~$50/组/天'],
+    ['2', '$25~$35/组/天'],
+    ['3', '按单组目标 CPL 换算'],
+  ]);
+
+  function countryKey(value: string) {
+    return value.normalize('NFKD').replace(/[\p{M}.’']/gu, '').trim().replace(/\s+/g, ' ').toLowerCase();
+  }
+
+  const codesByName = new Map<string, string>();
+  for (const code of isoCodes) {
+    for (const name of [code, displayNames.of(code), chineseNames.of(code)]) {
+      if (name) codesByName.set(countryKey(name), code);
+    }
+  }
+  for (const [name, code] of [
+    ['UK', 'GB'], ['Great Britain', 'GB'], ['USA', 'US'], ['United States of America', 'US'],
+    ['UAE', 'AE'], ['Republic of Korea', 'KR'], ['Hong Kong', 'HK'], ['Macau', 'MO'],
+  ]) {
+    codesByName.set(countryKey(name), code);
+  }
+
+  function initCountryTierBuilders() {
+    document.querySelectorAll<HTMLElement>('[data-country-tier-builder]').forEach((tool) => {
+      if (tool.dataset.initialized) return;
+
+      const included = [...tool.querySelectorAll<HTMLInputElement>('[data-country-tier]')];
+      const excluded = [...tool.querySelectorAll<HTMLInputElement>('[data-country-exclusion]')];
+      const extra = tool.querySelector<HTMLTextAreaElement>('[data-country-extra]');
+      const format = tool.querySelector<HTMLSelectElement>('[data-country-format]');
+      const warnings = tool.querySelector<HTMLUListElement>('[data-country-warnings]');
+      const budget = tool.querySelector<HTMLElement>('[data-country-budget]');
+      if (!extra || !format || !warnings || !budget) return;
+      tool.dataset.initialized = 'true';
+
+      const outputs = [...tool.querySelectorAll<HTMLTextAreaElement>('[data-country-output]')];
+      const copyButtons = [...tool.querySelectorAll<HTMLButtonElement>('[data-country-copy]')];
+      const countryName = (code: string) => displayNames.of(code) ?? code;
+
+      const render = () => {
+        const selected = included.filter((input) => input.checked);
+        const tiers = new Set(selected.map((input) => input.dataset.countryTier));
+        const includeCodes = selected.map((input) => input.value);
+        const excludeCodes = new Set(excluded.filter((input) => input.checked).map((input) => input.value));
+        const unmatched = new Map<string, string>();
+        for (const part of extra.value.split(/[,，\r\n]+/)) {
+          const name = part.trim();
+          if (!name) continue;
+          const key = countryKey(name);
+          const code = codesByName.get(key);
+          if (code) excludeCodes.add(code);
+          else if (!unmatched.has(key)) unmatched.set(key, name);
+        }
+
+        const messages = [];
+        if (tiers.size > 1) {
+          messages.push('跨梯队混选。低成本市场可能挤占其他梯队的预算。按第 2 章要求拆成独立 Ad Sets，再逐组复制。');
+        }
+        const conflicts = includeCodes.filter((code) => excludeCodes.has(code));
+        if (conflicts.length) {
+          messages.push(`投放与排除名单重复：${conflicts.map(countryName).join('、')}。粘贴前请解除冲突。`);
+        }
+        if (selected.some((input) => input.hasAttribute('data-country-gcc'))) {
+          messages.push('包含中东 GCC 国家。按第 2 章 SOP，必须锁定 English (All) + Arabic，用于筛选非目标南亚劳工流量。');
+        }
+        if (unmatched.size) {
+          messages.push('额外排除项中有未识别的名称。原文保留在排除列表，请在 Ads Manager 核对匹配结果。');
+        }
+        warnings.replaceChildren(...messages.map((message) => {
+          const item = document.createElement('li');
+          item.textContent = message;
+          return item;
+        }));
+        warnings.hidden = messages.length === 0;
+
+        const selectedBudgets = [...budgets]
+          .filter(([tier]) => tiers.has(tier))
+          .map(([tier, amount]) => `Tier ${tier} ${amount}`);
+        budget.textContent = selectedBudgets.length
+          ? `ABO 参考日预算：${selectedBudgets.join(' ｜ ')}`
+          : '选择投放国家后查看对应梯队的 ABO 参考日预算。';
+
+        const separator = format.value === 'comma' ? ', ' : '\n';
+        const values = {
+          include: includeCodes.map(countryName).join(separator),
+          exclude: [...Array.from(excludeCodes, countryName), ...unmatched.values()].join(separator),
+          iso: includeCodes.length || excludeCodes.size || unmatched.size
+            ? `Include: ${includeCodes.join(', ') || '—'} | Exclude: ${[...excludeCodes].join(', ') || '—'}`
+              + (unmatched.size ? ` | 未识别 ISO：${[...unmatched.values()].join(', ')}` : '')
+            : '',
+        };
+        for (const output of outputs) {
+          output.value = values[output.dataset.countryOutput as keyof typeof values];
+        }
+        for (const button of copyButtons) {
+          button.disabled = !values[button.dataset.countryCopy as keyof typeof values];
+        }
+      };
+
+      tool.querySelectorAll<HTMLButtonElement>('[data-country-preset]').forEach((button) => {
+        button.addEventListener('click', () => {
+          for (const input of included) {
+            input.checked = input.dataset.countryGroup === button.dataset.countryPreset;
+          }
+          render();
+        });
+      });
+      tool.addEventListener('input', render);
+      for (const button of copyButtons) {
+        const key = button.dataset.countryCopy;
+        const output = outputs.find((item) => item.dataset.countryOutput === key);
+        const status = tool.querySelector<HTMLElement>(`[data-country-status="${key}"]`);
+        button.addEventListener('click', () => {
+          if (output?.value) void copyTextWithFeedback(output.value, status, '已复制', '复制失败，请手动复制上方列表');
+        });
+      }
+      render();
+    });
+  }
+
+  initCountryTierBuilders();
+  document.addEventListener('astro:page-load', initCountryTierBuilders);
+</script>

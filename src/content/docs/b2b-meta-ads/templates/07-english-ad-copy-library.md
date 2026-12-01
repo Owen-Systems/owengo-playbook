@@ -5,6 +5,10 @@ description: 对应第 3 章：去营销感的 B2B 英文广告正文（Primary 
 
 > 对应章节：[第 3 章：素材即定向——用前 3 秒“劝退 C 端，吸住大 B”](/b2b-meta-ads/chapters/03-creative-as-targeting/) ｜ 状态：V0.1 骨架模板（实盘高转化文案样本待后续 `[Observed]` 补录）
 
+> 投放前按[第 2 章 §2.6 合规要求](/b2b-meta-ads/chapters/02-account-and-sandbox/#26-账户防封合规红线与资产备份b2b-高发避坑)核对文案。仅在持有目标市场可核验的专利文件时使用 `Patented`。商业与院校项目文案避免使用 `hospital`、`medical`、`healthcare`，以降低触发医疗类审核的风险。
+
+> **配置示例（实盘按自家产线与检测报告校准）**。用可核验的箱规、工况、产能或交付资料替换方括号内容。只有持有适用型号的证明材料时才写具体标准或认证。
+
 ## 写作铁律
 
 1. **第一句即劝退 C 端**：在移动端折叠前的第 1–2 行内写明 `Factory Direct` / `Wholesale & OEM Only` / `MOQ`；
@@ -17,12 +21,12 @@ description: 对应第 3 章：去营销感的 B2B 英文广告正文（Primary 
 
 ```text
 [Primary Text]
-Wholesale & Distributors Only | MOQ: [50 PCS] | Patented Design
+Wholesale & Distributors Only | MOQ: [50 PCS] | Cordless Pneumatic Design
 
 Tired of high return rates and slim margins on standard [Product Name]?
 Our [Core Innovation, e.g., Cordless Pneumatic] series is built for retail & B2B resellers:
-• [Advantage 1: e.g., Zero motor failures & no electrical compliance headaches]
-• [Advantage 2: e.g., Ultra-compact flat-pack cuts ocean freight volume]
+• [Advantage 1: e.g., Gas-spring adjustment with no electric motor to maintain]
+• [Advantage 2: e.g., Flat-pack dimensions available for freight estimates]
 • [Advantage 3: e.g., Ready for OEM logo & custom retail packaging]
 
 Tap "Learn More" to request our 2026 Tiered FOB Price List & Sample Evaluation Kit.
@@ -45,15 +49,15 @@ Direct Manufacturer in [City, China] | OEM & ODM Custom Tooling | MOQ: [100 PCS]
 Stop paying trading company markups. Work directly with an integrated manufacturing base covering:
 • [Process 1: e.g., Precision laser cutting & automated robotic welding]
 • [Process 2: e.g., Custom dimensions, powder-coating colors & laser branding]
-• [Capacity & QA: e.g., Strict cycle-testing & on-time 20GP/40HQ loading]
+• [Capacity & QA: e.g., Cycle-test results and container loading plan on request]
 
-Tap "Learn More" to download our OEM Specification Catalog and get a factory-direct quote within 24 hours.
+Tap "Learn More" to request our OEM Specification Catalog and a factory-direct quote.
 
 [Headline]
-Factory-Direct OEM/ODM Quote (24h Response)
+Factory-Direct OEM/ODM Quote
 
 [Description]
-ISO / Commercial Grade | Custom Tooling & Branding Supported
+OEM Tooling & Branding Options
 ```
 
 ---
@@ -62,11 +66,11 @@ ISO / Commercial Grade | Custom Tooling & Branding Supported
 
 ```text
 [Primary Text]
-Commercial Project Grade | [ANSI/BIFMA / CE / UL] Certified | Project & Tender Support
+Commercial Projects | Specifications & Test Data on Request
 
-Specifying [Product Name] for schools, offices, or healthcare projects?
-• Tested for [50,000+] continuous cycles & heavy-duty stability
-• Complete compliance reports, CAD layouts & job-site pallet packaging provided
+Specifying [Product Name] for schools, offices, or institutional projects?
+• Cycle-test conditions and results for [Model]
+• Ask for available compliance documents, CAD layouts and pallet packaging options
 • Dedicated engineering support for tender BOQ quotations
 
 Tap "Learn More" to submit your project specs and receive a tailored BOQ quote.

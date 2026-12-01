@@ -177,11 +177,16 @@
   <div class="owen-tool-actions">
     <button type="button" class="owen-btn owen-btn-primary" data-naming-copy="all">一键复制全部三层级名称</button>
     <button type="button" class="owen-btn" data-naming-copy="tsv">复制 TSV 表格行（粘贴进 Excel / Sheets）</button>
+    <button type="button" class="owen-btn" data-naming-copy="tsvWithHeader">复制含表头 TSV</button>
     <span class="owen-copy-status" data-naming-out="copyStatus" aria-live="polite"></span>
   </div>
 </div>
 
 <script>
+  import { copyTextWithFeedback } from '../../scripts/clipboard';
+
+  const tsvHeader = '产品代号\t预算模式\t地区梯队\t优化目标\t上线年月\t国家代码\t受众类型\t年龄段\t版位\t切角代码\t素材格式\t素材编号\tHook摘要\t落地载体\tPostID状态\tCampaign名称\tAdSet名称\tAd名称';
+
   function initNamingTools() {
     document.querySelectorAll('[data-owen-naming-tool]').forEach((root) => {
       if (root.getAttribute('data-bound') === 'true') return;
@@ -232,6 +237,11 @@
       root.querySelectorAll('[data-naming-input]').forEach((el) => {
         elMap[el.getAttribute('data-naming-input')] = el;
       });
+      const now = new Date();
+      const currentYearMonth = String(now.getFullYear()) + String(now.getMonth() + 1).padStart(2, '0');
+      if (!elMap.yearMonth.value || elMap.yearMonth.value === elMap.yearMonth.defaultValue) {
+        elMap.yearMonth.value = currentYearMonth;
+      }
 
       const customAngleWrap = root.querySelector('[data-naming-wrap="customAngle"]');
       const postIdWrap = root.querySelector('[data-naming-wrap="postId"]');
@@ -278,29 +288,6 @@
         };
       };
 
-      const copyText = async (text, label) => {
-        try {
-          if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(text);
-          } else {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-          }
-          copyStatusEl.textContent = label;
-          setTimeout(() => {
-            copyStatusEl.textContent = '';
-          }, 2500);
-        } catch {
-          copyStatusEl.textContent = '复制失败，请手动选中上方名称复制';
-        }
-      };
-
       const update = () => {
         const isCustomAngle = elMap.angle.value === 'CUSTOM';
         customAngleWrap.hidden = !isCustomAngle;
@@ -317,7 +304,7 @@
         if (tierRes.stripped) strippedFields.push('地区梯队标签');
 
         const ymDigits = String(elMap.yearMonth.value || '').replace(/\D/g, '');
-        const ymVal = ymDigits || '202611';
+        const ymVal = ymDigits || currentYearMonth;
         if (!/^\d{6}$/.test(ymVal)) {
           warnings.push('上线年月建议填写 6 位数字（YYYYMM，例如 202611）。');
         }
@@ -380,8 +367,9 @@
 
         const campaignName = [prodRes.value, budgetMode, tierRes.value, objective, ymVal].join('_');
         const adSetName = [countryRes.value, audience, ageRes.value, placeRes.value, angleRes.value].join('_');
+        const adAnglePrefix = angleRes.value.split('-')[0] || angleRes.value;
         const adName = [
-          `${angleRes.value}-${format}-${seqVal}`,
+          `${adAnglePrefix}-${format}-${seqVal}`,
           hookRes.value,
           landing,
           postStatusVal,
@@ -450,7 +438,11 @@
       root.querySelectorAll('[data-naming-copy]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const key = btn.getAttribute('data-naming-copy');
-          if (latestValues[key]) copyText(latestValues[key], copyLabels[key] || '已复制');
+          if (key === 'tsvWithHeader') {
+            copyTextWithFeedback(tsvHeader + '\n' + latestValues.tsv, copyStatusEl, '已复制含表头 TSV');
+          } else if (latestValues[key]) {
+            copyTextWithFeedback(latestValues[key], copyStatusEl, copyLabels[key]);
+          }
         });
       });
 
@@ -459,4 +451,5 @@
   }
 
   initNamingTools();
+  document.addEventListener('astro:page-load', initNamingTools);
 </script>

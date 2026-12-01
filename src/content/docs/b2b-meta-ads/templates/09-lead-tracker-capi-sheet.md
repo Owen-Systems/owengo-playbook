@@ -8,6 +8,8 @@ description: 对应第 5 章：飞书多维表格 / Google Sheets 必备字段�
 :::tip[开箱即用表头下载]
 不想逐列手动建表？直接下载带 UTF-8 BOM 的标准表头模板（包含下表全部 14 列及示例清洗公式行，导入后请删除第 2 行示例数据）：
 <a href="/downloads/meta-b2b-lead-tracker-template.csv" download="meta-b2b-lead-tracker-template.csv">一键下载标准 CSV 表头模板（兼容 Excel / Google Sheets / 飞书多维表格）</a>
+
+第 2 行示例包含 Google Sheets 的 `REGEXREPLACE` 和 `TO_TEXT`。旧版 Excel 或飞书多维表格导入后可能显示 `#NAME?`。导入后删除第 2 行示例，改用 Make 写入前清洗电话，或使用目标表格的原生公式。
 :::
 
 ## 1. 核心数据表字段清单（Google Sheets / 飞书多维表格通用）

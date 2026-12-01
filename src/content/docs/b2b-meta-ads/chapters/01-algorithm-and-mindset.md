@@ -80,6 +80,8 @@ description: 打破“靠兴趣词圈 B 端”和“唯低价 CPL 论”的旧�
 
 有效率大于零时，CPQL = CPL ÷ 有效率。如果有效率的提升比例超过 CPL 的提升比例，CPQL 就会下降。对比前先统一合格标准、归因口径与销售跟进窗口。有效线索数为零时，记录花费和样本量，CPQL 留空。
 
+可用[CPQL 与止损规则计算器](/b2b-meta-ads/tools/cpql-rule-calculator/)代入同一观测窗口的花费、表单提交数和有效线索数。
+
 | 对照项 | 原表单 | 调整后表单 |
 | :--- | :--- | :--- |
 | 花费、提交数、有效线索数与销售初筛工时 | [Pending: 待补充真实脱敏素材] | [Pending: 待补充真实脱敏素材] |
@@ -98,4 +100,5 @@ description: 打破“靠兴趣词圈 B 端”和“唯低价 CPL 论”的旧�
 ## 本章配套模板与下一步
 
 - 配套模板：[01 外贸 B2B 三类买家画像与核心卖点映射表](/b2b-meta-ads/templates/01-buyer-persona-matrix/)
+- 在线工具：[CPQL 与止损规则计算器](/b2b-meta-ads/tools/cpql-rule-calculator/)
 - 下一章：[第 2 章：防跑偏基建——国家梯度划分与冷启动沙盒架构](/b2b-meta-ads/chapters/02-account-and-sandbox/)

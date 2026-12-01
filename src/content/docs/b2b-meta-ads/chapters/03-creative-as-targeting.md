@@ -1,116 +1,192 @@
 ---
 title: 第 3 章：素材即定向——用前 3 秒“劝退 C 端，吸住大 B”
-description: 解决拍什么视频、如何通过顶部贴纸与前 5 秒 ASR 行话避免散客点击，并完整迁入三套气动升降桌 B2B 中英文分镜脚本。
+description: 四段式样板章，提供前 3 秒 B2B 筛选决策、标准批发与工业设备双场景分镜、素材排错树及实盘对照模板。
 ---
 
-:::tip[章节状态：V0.1 已迁入核心 SOP 草稿（附件 B）]
-本章已完整迁入初始 SOP 草稿中的拍摄剪辑 3 铁律与 3 套完整中英文分镜脚本（以“气动升降桌”为例的 **示意脚本**，实拍时请替换为自家产品的真实参数与合规认证）；B-Roll 10 镜与静态轮播图兜底打法已配套整理至模板库，实盘前后数据对比截图留待 V0.2 补充。
+## 一、老板 30 秒决策框（TL;DR）
+
+:::note[Broad 下，先用前 3 秒筛掉不匹配的点击]
+Broad 给系统更宽的交付范围，窄兴趣词很难直接辨认采购身份和订单量。让顶部横幅（OCR 可读）和首句口播（ASR 可转写）在前 3 秒同时说清 **卖给谁、接什么订单**，例如在画面写批发 MOQ、开口说 `Sourcing desks for wholesale?`。静音观众可从横幅读到门槛，开启声音的买家能听到熟悉的采购用语。点击前的自筛选有助于减少销售处理低匹配询盘的工时，是否划算用销售核验后的 CPQL 判断。
+
+Meta 公布的广告检索机制会学习用户与广告互动。把 OCR 和 ASR 用作素材设计方法，交付结果以实盘对照为准。[Meta Engineering 的 Andromeda 技术说明](https://engineering.fb.com/2024/12/02/production-engineering/meta-andromeda-advantage-automation-next-gen-personalized-ads-retrieval-engine/)
 :::
 
-## 本章解决的核心痛点
-
-Broad 宽泛定向下，90% 的“垃圾询盘”其实在广告点击前就已经注定了——因为视频前 3 秒长得太像“亚马逊爆款种草视频”，看起来像能单件零售的好物，于是大批 C 端消费用户点进来填表。本章解决三个实操问题：
-1. 如何在视频前 3 秒用视觉与听觉机制让散客“主动划走”；
-2. 针对不同 B 端买家，最有效的视频结构怎么拍；
-3. 外贸工厂车间如何低成本拍出令海外进口商信任的工业质感。
-
----
-
-## 3.1 前 3 秒视觉劝退与听觉行话识别（3 条拍摄剪辑铁律）
-
-在所有 B2B 视频素材的剪辑与配音中，必须遵守以下三条铁律：
-
-1. **顶部常驻 B2B 贴纸（视觉 OCR 过滤）**：
-   - 在视频顶部 **15% 安全区** 常驻高对比度黑底黄字或黑底白字横幅（Banner），明确写明批发/工厂/MOQ 身份，例如：`B2B WHOLESALE ONLY | MOQ 50+ PCS`。（`50+ PCS` 为示例起订量，请按自家产线实际起订量调整。）
-2. **前 5 秒高频植入 ASR 行话（听觉语义定向）**：
-   - 英文口播前 5 秒内必须高密度植入 B 端商业术语：`Wholesale`、`Sourcing`、`Distributor`、`MOQ`、`OEM`、`Markups`、`Commercial project` 等，让语音识别系统在第一时间把素材归类给商业采购语境。
-3. **强化机械质感音效与核心视觉差（以气动桌为例）**：
-   - 放大真实工业机械音效（如气动把手清脆“咔哒”声、上升气流声、焊接火花或实验室设备提示音），并在前 5 秒直观展示产品最核心的物理差异（如“无电源线自由移动”对比传统电线缠绕）。
-
----
-
-## 3.2 高转化 B2B 视频切角与完整中英文示意脚本
-
-:::note[脚本说明与结构备注]
-大纲规划包含四大核心切角（工厂实力降本、产品微创新高溢价、暴力极限测试、工程交付背书）。在初始 SOP 草稿（附件 B）中，“暴力测试”与“工程交付”被合并示范为“切角三：暴力测试与工程交付型”，下文完整保留这 3 套**气动移动升降桌示意脚本**；模板 05 中同步预留了切角四独立拆解的扩展槽位，方便后续按特定工程招投标品单独扩写。
-:::
-
-### 切角一：微创新与高溢价型（主攻电商大卖 & 家具分销商）
-
-- **顶部常驻贴纸**：`Wholesale & Distributors Wanted | MOQ: 50 PCS | Patented Design`
-
-| 时间轴 | 画面指令（Visual） | 英文口播（Audio / ASR） |
+| 决策状态 | 明确触发条件 | 对应管理动作 |
 | :--- | :--- | :--- |
-| **0–3s（痛点反差）** | 左屏黑白电线杂乱 + 电机故障红叉，右屏单手扣把手丝滑升起 | "Sourcing standing desks for your retail or e-commerce brand? Tired of razor-thin margins and motor warranty claims?" |
-| **3–12s（三大卖点）** | 1 秒顺滑升降 + 无线推行 + 0~45° 倾斜 + 90° 折叠嵌套收纳 | "Switch to our patented Pneumatic Mobile Desk: 100% cordless, zero motor failures. Features smooth gas-spring height adjustment, multi-angle tilt, and 90-degree fold-and-nest storage that solves modern flexible workspace needs." |
-| **12–20s（降本控险）** | 1 米跌落测试包装箱，画面对比传统电动桌展示节省 35% 海运体积（示例数据，需按自家实测包装标注） | "Because there's no motor, you skip complex electrical compliance and cut after-sales returns to near zero. Plus, our ultra-compact flat-pack cuts ocean freight by up to 35%." |
-| **20–28s（转化 CTA）** | 多色全家福展示 + 批发价目表封面 | "Ready to boost your margins? Click 'Learn More' below to unlock our 2026 tiered wholesale pricing and request your sample kit now!" |
+| **立即重拍或改造前 3 秒** | 销售核验发现大量个人自用或低于 MOQ 的询盘、同口径比较时 3 秒留存偏低，或首屏把批发品拍成了单件零售种草 | 先重剪首帧与首句，补上真实采购门槛和生产证据。现有画面无法证明卖点时补拍。 |
+| **先上线，跑满测试周期测钩子** | 已有真实车间或产线实拍，首屏买家身份、门槛与表单一致 | 先上 3 条视频 + 1 组轮播测同一切角的微差异。视频组一次只改首帧或首句，轮播作为独立格式对照。按预设周期观察，审核异常按第三节处理。 |
+| **不可突破的底线** | 任一素材上线前 | 严禁只用白底图或网图拼凑。严禁违规医疗、绝对化或未授权专利宣称，逐项按 [第 2 章 §2.6](/b2b-meta-ads/chapters/02-account-and-sandbox/#26-账户防封合规红线与资产备份b2b-高发避坑) 检查。 |
 
-### 切角二：源头工厂实力与定制型（主攻 OEM/ODM 品牌商 & 进口商）
+## 二、投手一键复制区（双场景模板）
 
-- **顶部常驻贴纸**：`Foshan Direct Factory | OEM/ODM Custom Tooling | MOQ: 100 PCS`
+> **配置示例（实盘按自家产线与检测报告校准）**。脚本中的 MOQ、装柜量、包装体积和运费节省率须用实际证据替换。体积按实测箱规，运费按同航线、同计价条件的可核验报价比较。缺少支持材料时删去具体数字和宣称。
 
-| 时间轴 | 画面指令（Visual） | 英文口播（Audio / ASR） |
+### 场景 A：标准批发 / OEM 定制品
+
+#### 拍摄与剪辑 3 条铁律
+
+1. **顶部常驻贴纸**。在顶部预留约 15% 安全区，放黑底黄字或黑底白字横幅，例如 `B2B WHOLESALE ONLY | MOQ 50+ PCS`。逐版位预览，确认文字未被平台界面遮挡。
+2. **前 5 秒讲采购行话，关键词放进前 3 秒**。首句从 `Wholesale`、`Sourcing`、`Distributor` 或 `OEM` 中选最贴近买家的一项，接着交代 MOQ 或项目应用。字幕跟随实录口播。
+3. **用真实机械音和动作展示差异**。保留把手、气流或检测设备的实录声，在前 5 秒拍出无电源线推行、气弹簧升降等关键动作，口播优先清晰可辨。
+
+#### 切角一：微创新与高溢价型
+
+```text
+对象：电商大卖、家具分销商
+顶部常驻贴纸：Wholesale & Distributors Wanted | MOQ: 50 PCS | Cordless Pneumatic Design
+
+0–3s
+画面：先拍电源线，再切到单手操作气动把手，桌子离开插座推行。
+EN: Sourcing standing desks for wholesale?
+中：正在采购批发用升降桌？
+
+3–12s
+画面：实拍气弹簧升降、桌面倾斜、折叠嵌套。
+EN: Our cordless pneumatic desk has no electric motor to maintain. It offers smooth gas-spring adjustment, multi-angle tilt and fold-and-nest storage.
+中：这款无线气动桌没有需要维护的电机，支持气弹簧升降、多角度倾斜和折叠嵌套收纳。
+
+12–20s
+画面：实拍包装测试与箱规测量。有对应证据时标注 [实测箱规] 和 [同条件运费差异]。
+EN: Compare the flat-pack dimensions with your current carton. Ask for packing details to estimate freight for your route.
+中：把平板包装尺寸与现用箱规对照，索取包装数据后可按你的航线估算运费。
+
+20–28s
+画面：实拍款式与批发价目表封面。
+EN: Tap Learn More for tiered wholesale pricing and sample options.
+中：点击了解更多，获取阶梯批发报价与打样选项。
+```
+
+#### 切角二：源头工厂实力与定制型
+
+```text
+对象：OEM/ODM 品牌商、进口商
+顶部常驻贴纸：Direct Factory | OEM/ODM Custom Tooling | MOQ: 100 PCS
+
+0–3s
+画面：激光切割与立柱特写，业务经理在车间开口。
+EN: Sourcing OEM height-adjustable desks?
+中：正在采购 OEM 升降桌？
+
+3–12s
+画面：焊接、喷涂和气弹簧循环测试，按可公开的实拍工序剪辑。
+EN: See how we cut, weld and powder-coat the frame. Ask for the gas spring cycle-test conditions and results.
+中：看桌架如何切割、焊接与喷涂。欢迎索取气弹簧循环测试条件与结果。
+
+12–20s
+画面：工程师审阅 CAD，切成品打托和装柜。有凭据时展示 [可用产能] 和 [装柜量]。
+EN: Share your desktop dimensions, branding and tooling needs. We’ll review options and confirm capacity for your order.
+中：发来桌面尺寸、标识与工装需求。我们会评估可做的选项，并确认本单可用产能。
+
+20–28s
+画面：产品手册和金属色卡。
+EN: Tap Learn More for our OEM specification catalog and a factory-direct quotation.
+中：点击了解更多，索取 OEM 规格目录和工厂报价。
+```
+
+#### 切角三：暴力测试与工程交付型
+
+```text
+对象：商业及院校项目承包商
+顶部常驻贴纸：Commercial Projects | Pneumatic Desks | Test Data on Request
+
+0–3s
+画面：拍测试台施加负载和计数器，记录真实工况。
+EN: Specifying desks for commercial projects?
+中：正在为商业项目选配桌具？
+
+3–12s
+画面：拍壁厚测量、气弹簧循环或脚轮磨损测试，标出报告对应的负载、工况与循环数。
+EN: Sourcing desks for schools, offices or institutional projects? Review the load and cycle-test conditions for your application.
+中：正在为学校、办公室或机构项目采购桌具？按你的使用场景核对负载和循环测试条件。
+
+12–20s
+画面：展示获准公开的项目实拍，或使用厂内样品验收和包装演示。
+EN: Share your project layout and delivery requirements, and we can review available CAD drawings, compliance documents, and packaging options with you.
+中：发来项目布局与交付要求，我们可和你一起核对可提供的 CAD 图纸、合规文件与包装选项。
+
+20–28s
+画面：工程师审阅脱敏图纸和物料清单。
+EN: Send your spec sheet or BOQ for a project quotation.
+中：提交规格表或工程量清单，获取项目报价。
+```
+
+完整脚本库与独立工程交付扩展项见 [模板 05](/b2b-meta-ads/templates/05-video-script-library/)。
+
+### 场景 B：工业设备 / 元器件
+
+#### 0–28 秒实拍分镜
+
+```text
+顶部安全区常驻贴纸：INDUSTRIAL SOURCING | CAD & DATASHEET | FOB / CIF QUOTE
+
+0–3s
+画面：设备工位或机加工零件近景，首帧叠上安全区贴纸。
+EN: Sourcing components for a production line?
+中：正在为产线采购元器件？
+
+3–10s
+画面：拍加工面和量具读数，叠加对应图号的 [关键尺寸与加工公差]。
+EN: Send your drawing. We’ll review machining tolerances and critical dimensions.
+中：发来图纸，我们会核对加工公差与关键尺寸。
+
+10–18s
+画面：拍循环测试台和计数器，标注该型号的 [负载 / 工况 / 循环次数]。
+EN: Review the cycle-test conditions and results. Request the CAD file and datasheet for integration.
+中：核对循环测试的工况和结果，索取 CAD 文件和数据表用于集成评估。
+
+18–28s
+画面：工厂负责人确认应用工位，工程师复核图纸，最后切到表单 CTA。
+EN: Share your application, order quantity and destination port. Request an FOB or CIF quote.
+中：提交应用场景、订单数量和目的港，索取 FOB 或 CIF 报价。
+```
+
+#### 英文广告正文与标题
+
+```text
+Primary Text:
+For plant owners, procurement managers, R&D engineers and system integrators sourcing [equipment or component] for [industrial application].
+
+• Drawing review: Send your revision, critical dimensions and machining tolerances.
+• Engineering evaluation: Request the model-specific cycle-test conditions and results, CAD file and datasheet.
+• Quotation: Share your application, quantity and destination port for an FOB or CIF quote.
+
+Tap Learn More to submit your project requirements.
+
+Headline:
+Industrial Components | Request CAD & FOB/CIF Quote
+```
+
+#### 素材与文案复用
+
+- **车间与实验室 B-Roll 10 镜**。集中拍摄切割、焊接、表面处理、部件检测、包装与装柜。每段记下对应型号、工序和可公开范围，便于同切角换首镜。[模板 06](/b2b-meta-ads/templates/06-factory-broll-shotlist/)
+- **工程采购 CAD / 参数轮播**。首卡用实物搭配获准公开的 CAD 局部图或关键参数，顶部标采购身份或 MOQ。后续卡片依次给出接口尺寸、公差、可核验的测试条件与包装规格，末卡引导索取图纸或报价。工程买家可以静音浏览并核对参数。
+- **Primary Text / Headline 公式**。正文按「采购身份与门槛 → 三项工程或交付证据 → 表单后可获取的资料」写，标题按「产品或用途 + 一项明确所得」写。[模板 07](/b2b-meta-ads/templates/07-english-ad-copy-library/)
+
+## 三、排错与边界清单（Decision Tree）
+
+1. **如果 3 秒 Hook Rate 偏低或测试组迟迟花不出钱** → **排查** 是否有足够展示、素材是否通过审核、预算和国家范围是否限制交付。已有展示时，按同版位同口径看 3 秒播放次数 ÷ 展示次数，并检查首帧和首句 → **动作** 交付受阻先修广告组设置。展示正常但留存偏低时，固定正文与表单，只替换首镜或首句。
+2. **如果视频 CTR 看似很高，但点进来的全是 C 端个人买家或低于 MOQ 散客** → **排查** 销售核验的询盘身份、首屏是否像零售展示，以及素材和表单是否写了同一个 MOQ → **动作** 首帧加真实接单门槛，首句点名批发或工程角色，并核对表单跳转条件。改后按合格线索数及 CPQL 比较。
+3. **如果素材前期表现稳定，但很快出现频次升高（Frequency > 2.5）与 CPL 连续上涨** → **排查** 同一观察窗口的频次、CPM、链接 CTR 和合格线索率，并回看表单是否同期修改 → **动作** 若重复曝光与点击走弱同时出现，保留原采购切角，轮换首镜或首句，并与原版同口径比较。Frequency > 2.5 仅作排查参考，按自身品类、投放周期和基线校准。
+4. **如果视频或文案因医疗联想词、专利宣称或绝对化词汇被 Meta 拒审或限流** → **排查** 审核提示及横幅、字幕、口播、广告正文和落地页，逐项核对 [第 2 章 §2.6](/b2b-meta-ads/chapters/02-account-and-sandbox/#26-账户防封合规红线与资产备份b2b-高发避坑) → **动作** 商业和院校项目换回实际用途描述，删除无授权专利与无法举证的绝对化措辞，同步修改各处再送审。
+
+## 四、实盘锚点与克制收口
+
+在同一国家梯队、版位、表单、预算与观测窗口下，比较传统开头和前 3 秒 B2B 开头。销售按同一采购身份和接单门槛核验线索。在 [脱敏实战实验区](/b2b-meta-ads/experiments/) 复制 [标准实验记录模板（EXP）](/b2b-meta-ads/experiments/exp-template/) 建档。
+
+| 对照维度 | 对照组：传统种草/无前 3 秒过滤素材 [Observed] | 实验组：本章前 3 秒 OCR+ASR 过滤素材 [Observed] |
 | :--- | :--- | :--- |
-| **0–3s（行话点名）** | 激光切割火花 + 业务经理手持立柱走入车间 | "Sourcing height-adjustable desks directly from China? Stop paying trading company markups and dealing with inconsistent quality." |
-| **3–12s（实力拆解）** | 机械臂焊接 + 静电喷涂线 + 气弹簧阻尼气密性检测 | "Welcome to our Foshan manufacturing base. From precision laser cutting to automated robotic welding and powder coating, we control the entire supply chain. Our industrial gas springs are strictly cycle-tested for buttery-smooth lift without sudden drops." |
-| **12–20s（定制与产能）** | 工程师修改 CAD 图纸 + 成品仓打托装入 40HQ 集装箱 | "We support custom desktop dimensions, OEM laser branding, and bespoke frame tooling. With a monthly capacity exceeding 10,000 units, we guarantee on-time container loading." |
-| **20–28s（招募 CTA）** | 手持产品手册与金属色卡面对镜头 | "Upgrade your supply chain today. Tap 'Learn More' below to download our OEM specification catalog and get a factory-direct quotation." |
+| 观测时间窗口 | `[待补充实盘数据]` | `[待补充实盘数据]` |
+| 适用前提（行业、客单、目标市场） | `[待补充实盘数据]` | `[待补充实盘数据]` |
+| 样本花费、展示量与表单数 | `[待补充实盘数据]` | `[待补充实盘数据]` |
+| 3 秒 Hook Rate 与视频完播率 | `[待补充实盘数据]` | `[待补充实盘数据]` |
+| 合格 B 端线索数与有效率 | `[待补充实盘数据]` | `[待补充实盘数据]` |
+| CPL 与 CPQL | `[待补充实盘数据]` | `[待补充实盘数据]` |
 
-### 切角三：暴力测试与工程交付型（主攻商业/院校/医疗工程承包商）
+### 脱敏截图槽位
 
-- **顶部常驻贴纸**：`Commercial Project Grade | BIFMA Standards | Heavy-Duty Gas Lift`
+- `[Pending: 待补充真实脱敏素材]` 视频前 3 秒定格截图与顶部贴纸、口播转写标注。
+- `[Pending: 待补充真实脱敏素材]` 对照组与实验组的 3 秒留存率、完播率与有效询盘率对比报表。
 
-| 时间轴 | 画面指令（Visual） | 英文口播（Audio / ASR） |
-| :--- | :--- | :--- |
-| **0–3s（极限破坏）** | 机械压力臂计数器特写（45,000+ 次）+ 两名工人（合计 150kg+）站上桌面踩跳纹丝不动 | "Specifying mobile desks for schools, offices, or hospital projects? You can't risk wobbly frames, leaky gas lifts, or failed site handovers." |
-| **3–12s（标准验证）** | 游标卡尺测量加厚管壁 + 高低温箱测试 + 刹车万向轮耐磨测试 | "Engineered to ANSI/BIFMA commercial standards, our pneumatic desks endure over 50,000 continuous lift cycles and extreme fatigue tests. Featuring a heavy-duty counterbalanced base, it provides zero-wobble typing stability even at maximum height." |
-| **12–20s（项目交付力）** | 培训教室、会议室、移动医护站批量交付实景 | "Trusted by over 300 commercial contractors globally, we provide complete compliance certificates, CAD layouts, and container packaging tailored for job-site delivery." |
-| **20–28s（项目 CTA）** | 工程师审阅客户项目图纸 | "Have an upcoming project or tender? Tap below to submit your spec sheet or BOQ, and our project specialists will provide a tailored quote in 24 hours." |
+素材的采购门槛写清后，接着配置 [第 4 章：高意向条件表单](/b2b-meta-ads/chapters/04-conditional-lead-form/)。
 
-> 可复制版本与切角四扩展模板见：[模板 05：4 大切角 B2B 短视频中英文分镜脚本库](/b2b-meta-ads/templates/05-video-script-library/)。
-
----
-
-## 3.3 工厂车间与实验室 B-Roll 10 个必拍镜头
-
-拍一次高可用工业 B-Roll 原料库，可以循环拼接出 10 条以上的广告测试变体，彻底解决“业务员不会演戏、每次重拍太慢”的瓶颈。完整 10 镜清单已拆解为可打印拍摄表：
-
-- 涵盖原料切割、自动化焊接、表面处理、核心部件气密/寿命测试、跌落包装、CAD 图纸评审与 40HQ 装柜发货等 10 个核心画面。
-- 详见：[模板 06：工厂车间与实验室 B-Roll 10 镜清单](/b2b-meta-ads/templates/06-factory-broll-shotlist/)。
-
----
-
-## 3.4 针对工程采购商的 CAD / 参数静态轮播图兜底打法
-
-在冷启动的 `3~4` 条同切角素材中，建议固定保留 **1 组静态单图或轮播图（Carousel）** 作为兜底：
-- 第一张图放置核心产品结构爆炸图或主要尺寸/承重参数表，顶部同样加注 B2B/MOQ 贴纸；
-- 后续卡片依次展示关键测试认证、包装装箱量（如 20GP / 40HQ 装柜数）与定制支持项，适配不习惯在办公室外放视频的工程采购与设计师人群。
-
----
-
-## 3.5 高转化英文广告正文（Primary Text）与标题排版
-
-广告文案需避免空泛形容词堆砌，优先结构化列出：
-1. **首行点名身份与起订门槛**（如 `Direct Manufacturer | OEM & Wholesale Only (MOQ XX PCS)`）；
-2. **3 条分段量化规格/卖点**（交期、核心认证、包装省柜率或工艺差异）；
-3. **明确表单获取物**（如 `Tap "Learn More" to get the 2026 Tiered FOB Price List & CAD Spec Sheet`）。
-
-> 对应模板占位见：[模板 07：Meta B2B 英文广告文案库](/b2b-meta-ads/templates/07-english-ad-copy-library/)。
-
----
-
-## 必备脱敏截图清单（`[Pending]`）
-
-- `[Pending: 待补充真实脱敏素材]` 爆款过滤型视频前 3 秒定格截图与视觉贴纸/ASR 标注图
-- `[Pending: 待补充真实脱敏素材]` C 端展示型 vs B 端过滤型视频的 3 秒留存率、完播率与有效询盘率真实对比图
-
----
-
-## 本章配套模板与下一步
-
-- 配套模板：
-  - [05 4 大切角 B2B 短视频中英文分镜脚本库](/b2b-meta-ads/templates/05-video-script-library/)
-  - [06 工厂车间与实验室 B-Roll 10 镜清单](/b2b-meta-ads/templates/06-factory-broll-shotlist/)
-  - [07 Meta B2B 英文广告文案库](/b2b-meta-ads/templates/07-english-ad-copy-library/)
-- 下一章：[第 4 章：询盘防火墙——高意向条件表单（Conditional Logic）配置实战](/b2b-meta-ads/chapters/04-conditional-lead-form/)
+本章修订记录见 [更新日志](/b2b-meta-ads/changelog/)。业务交流与纠错可通过 [主理人主站](https://owengo.space)（公众号 / X / 微信）或 [仓库 Issues](https://github.com/Owen-Systems/owengo-playbook/issues)。

@@ -11,7 +11,9 @@ description: 对应第 2 章：Campaign / Ad Set / Ad 三层级标准命名公�
 | :--- | :--- | :--- |
 | **Campaign（广告系列）** | `[产品]_[预算模式]_[地区梯队]_[目标]_[上线年月]` | `Desk_ABO_T1-US_Leads_202611`<br/>`Desk_CBO_T1-Scale_ConvLeads_202612` |
 | **Ad Set（广告组）** | `[国家代码]_[受众类型]_[年龄段]_[版位]_[切角代码]` | `US_Broad_28-65_FeedReels_ANG1-Factory` |
-| **Ad（广告）** | `[切角代码]-[格式]-[编号]_[前3秒Hook摘要]_[落地载体]_[PostID状态]` | `ANG2-VID-01_CordlessPneumatic_IF_PostID-982341234` |
+| **Ad（广告）** | `[切角前缀]-[格式]-[编号]_[前3秒Hook摘要]_[落地载体]_[PostID状态]` | `ANG2-VID-01_CordlessPneumatic_IF_PostID-982341234` |
+
+Ad Set 使用完整切角代码（如 `ANG1-Factory`），Ad 取第一个短横杠前的短前缀（如 `ANG1`）。
 
 ## 2. 全团队统一缩写字典
 
@@ -38,5 +40,5 @@ description: 对应第 2 章：Campaign / Ad Set / Ad 三层级标准命名公�
 =F2 & "_" & G2 & "_" & H2 & "_" & I2 & "_" & J2
 
 # Ad 命名生成公式
-=J2 & "-" & K2 & "-" & L2 & "_" & M2 & "_" & N2 & "_" & O2
+=IFERROR(LEFT(J2, FIND("-", J2)-1), J2) & "-" & K2 & "-" & L2 & "_" & M2 & "_" & N2 & "_" & O2
 ```

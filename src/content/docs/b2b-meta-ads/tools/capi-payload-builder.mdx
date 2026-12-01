@@ -1,13 +1,13 @@
 ---
 title: CAPI QualifiedLead 与飞书/企微群卡片 JSON 生成器
-description: 本地生成 Meta Conversions API（CRM）QualifiedLead 请求体与飞书/企业微信业务群通知卡片合法 JSON，可直接粘贴进 Make HTTP 模块。
+description: 本地生成 Meta Conversions API（CRM）QualifiedLead 请求体与飞书/企业微信业务群通知卡片合法 JSON，支持 Make 变量映射和浏览器本地 SHA-256 联调。
 ---
 
 import CapiPayloadBuilder from '../../../../components/tools/CapiPayloadBuilder.astro';
 
 > 关联正文：[第 5 章（Make + 飞书 + CAPI 双栈闭环）](/b2b-meta-ads/chapters/05-nocode-capi-loop/) ｜ [模板 10（Make + CAPI 与群卡片蓝图）](/b2b-meta-ads/templates/10-make-capi-webhook-blueprint/) ｜ [模板 09（询盘状态表与 CSV 下载）](/b2b-meta-ads/templates/09-lead-tracker-capi-sheet/)
 
-手写 Meta Conversions API（CRM）的 JSON 请求体或飞书/企业微信群自定义机器人卡片时，经常因为少一个引号、漏掉 `action_source: "system_generated"` 或换行符转义报错而导致 Make HTTP 模块返回 `400 Bad Request`。下方工具在本地纯前端组装合法 JSON（默认使用 Make 变量占位符），复制后可直接粘贴进 Make `HTTP - Make a request` 模块或先用测试码联调。
+手写 Meta Conversions API（CRM）的 JSON 请求体或飞书/企业微信群自定义机器人卡片时，经常因为少一个引号、漏掉 `action_source: "system_generated"` 或换行符转义报错而导致 Make HTTP 模块返回 `400 Bad Request`。下方工具在本地纯前端组装合法 JSON（默认使用 Make 变量占位符），复制到 Make `HTTP - Make a request` 模块后，按工具提示将 `event_time` 映射为整数 Unix 秒。Events Manager 联调可填写测试码，并在浏览器本地对测试邮箱和电话计算 SHA-256。
 
 <CapiPayloadBuilder />
 
