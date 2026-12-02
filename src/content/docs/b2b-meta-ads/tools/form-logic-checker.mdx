@@ -1,0 +1,18 @@
+---
+title: 条件表单分支逻辑自检器
+description: 双场景检查 Higher Intent 条件逻辑、隐私政策、Q4 必填与 End Card A/B，模拟买家路径并复制分支规则摘要。
+---
+
+import FormLogicChecker from '../../../../components/tools/FormLogicChecker.astro';
+
+发布前先核对基础设置，再分别选择 Q1 / Q2 放行与拦截选项，并将 Q4 留空测试必填限制。所有配置仅在浏览器本地模拟，不连接 Meta，也不产生真实 Lead 或实盘指标。配置示例，实盘按自身门槛校准。
+
+<FormLogicChecker />
+
+## 配合 WhatsApp 链接工具验收
+
+通过自检后，用 [WhatsApp 预填链接生成器](/b2b-meta-ads/tools/wa-link-generator/) 生成 End Card A 链接。在 Meta 后台逐条预览放行、Close Form、Q4 必填及双结局，再用真机测试 End Card A 的 WhatsApp 按钮；End Card B 不给业务员 WhatsApp。这里的路由是按本书规则模拟，实际可用表单类型与提交界面须以账户后台为准；点击 WhatsApp 按钮后仍需买家主动发送消息。
+
+- [第 4 章（样板章）](/b2b-meta-ads/chapters/04-conditional-lead-form/)
+- [模板 08：条件逻辑表单与 WA 链接](/b2b-meta-ads/templates/08-conditional-form-and-wa-link/)
+- [模板 04：上线 12 项自检表](/b2b-meta-ads/templates/04-launch-preflight-checklist/)

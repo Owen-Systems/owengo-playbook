@@ -7,6 +7,8 @@ description: 对应第 4 章：Higher Intent + Conditional Logic Q1–Q4 完整�
 
 ## 1. 表单基础设置
 
+先用 [条件表单分支逻辑自检器](/b2b-meta-ads/tools/form-logic-checker/) 测试双场景的 Q1/Q2 拦截、Q4 必填与 End Card A/B，再到 Meta 后台逐条预览验收。
+
 - **Form Type**：必选 **`Higher Intent`**（启用滑动提交确认；高客单产品可改用带说明页的 `Rich Creative`）
 - **Conditional Logic**：**开启（ON）**
 - **预填字段（Contact Fields）**：仅保留 **`Full Name`**、**`Phone Number`**、**`Email`**、**`Company Name`**。

@@ -1,0 +1,164 @@
+---
+const configFields = [
+  ['type', 'Form Type', [['Higher Intent', 'Higher Intent'], ['Rich Creative', 'Rich Creative'], ['More Volume', 'More Volume（风险）']]],
+  ['logic', 'Conditional Logic', [['ON', 'ON'], ['OFF', 'OFF']]],
+  ['required', 'Q4 手打官网 / 工作邮箱是否必填', [['ON', 'ON'], ['OFF', 'OFF']]],
+  ['wa', 'End Card B 是否放业务员 WhatsApp 链接', [['OFF', 'OFF（安全）'], ['ON', 'ON（严重风险）']]],
+];
+---
+
+<div class="not-content owen-tool" data-form-logic-checker>
+  <label class="owen-field">
+    <span>双场景预设</span>
+    <select class="owen-input" data-form="scenario">
+      <option value="A">场景 A：标准批发 / OEM 定制品</option>
+      <option value="B">场景 B：工业设备 / 元器件</option>
+    </select>
+  </label>
+  <p class="owen-field-hint">配置示例，实盘按自身门槛校准。仅在本地模拟，不连接 Meta，不提交线索，不核验网站或邮箱真实性。</p>
+  <fieldset class="owen-tool-fieldset">
+    <legend>1. 基础合规与防漏自检（Form Config Checks）</legend>
+    {configFields.map(([key, label, options]) => (
+      <label class="owen-field">
+        <span>{label}</span>
+        <select class="owen-input" data-form={key}>
+          {(options as string[][]).map(([value, text]) => <option value={value}>{text}</option>)}
+        </select>
+      </label>
+    ))}
+    <label class="owen-field">
+      <span>Privacy Policy URL</span>
+      <input class="owen-input" type="url" data-form="privacy" value="https://example.com/privacy-policy" autocomplete="off" />
+    </label>
+    <label class="owen-field">
+      <span>Contact Fields 数量（推荐仅 4 项）</span>
+      <input class="owen-input" type="number" min="0" step="1" value="4" data-form="contacts" />
+      <span class="owen-field-hint">Full Name, Phone Number, Email, Company Name。数量检查不能替代字段名称逐项核对。</span>
+    </label>
+  </fieldset>
+  <fieldset class="owen-tool-fieldset">
+    <legend>2. 买家作答路径模拟器（Interactive Buyer Path Simulator）</legend>
+    {['q1', 'q2', 'q3'].map((key, index) => (
+      <label class="owen-field">
+        <span data-form-label={key}>{['Q1 买家身份', 'Q2 起订量 / 项目预算或阶段', 'Q3 采购需求 / 技术资料'][index]}</span>
+        <select class="owen-input" data-form={key}></select>
+      </label>
+    ))}
+    <label class="owen-field">
+      <span>Q4 模拟输入官网 / 企业邮箱</span>
+      <input class="owen-input" type="text" data-form="q4" placeholder="留空以测试必填拦截；仅使用模拟信息" autocomplete="off" />
+    </label>
+    <p class="owen-tool-preview" data-form-route aria-live="polite" aria-atomic="true"></p>
+  </fieldset>
+  <fieldset class="owen-tool-fieldset">
+    <legend>3. 实时体检结论与一键复制</legend>
+    <div aria-live="polite" aria-atomic="true">
+      <p data-form-summary></p>
+      <ul class="owen-alert" data-form-checks></ul>
+    </div>
+    <label class="owen-field">
+      <span>自检报告与分支规则摘要（可手动复制）</span>
+      <textarea class="owen-textarea" rows="12" data-form-report readonly></textarea>
+    </label>
+    <div class="owen-tool-actions">
+      <button class="owen-btn owen-btn-primary" type="button" data-form-copy>一键复制自检报告与分支规则摘要</button>
+      <span class="owen-copy-status" data-form-status role="status"></span>
+    </div>
+  </fieldset>
+  <noscript>请启用 JavaScript 以运行条件表单自检与路径模拟。</noscript>
+</div>
+
+<style>
+  .owen-tool-fieldset { min-inline-size: 0; border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem; padding: 0.75rem; }
+  legend { padding-inline: 0.25rem; font-weight: 600; }
+  .owen-alert { padding-inline-start: 2rem; }
+  .owen-tool-preview { overflow-wrap: anywhere; }
+</style>
+
+<script>
+  import { copyTextWithFeedback } from '../../scripts/clipboard';
+
+  const presets = {
+    A: {
+      q1: ['Importer / Wholesale Distributor', 'Retail Chain / E-Commerce Brand', 'Commercial / Hospitality Contractor', 'OEM / ODM Brand Owner', 'Buying for Personal / Home Use'],
+      q2: ['Full Container Load', 'Commercial Bulk Order Meeting MOQ', 'Trial Order Meeting MOQ', 'Sample Evaluation for Bulk Order', 'Below MOQ / Personal Retail Only'],
+      q3: ['Wholesale Catalog', 'Tiered FOB Price List', 'Custom OEM / ODM Requirements', 'Commercial Sample & Lead Time'],
+    },
+    B: {
+      q1: ['Factory / Manufacturing Buyer', 'OEM Equipment Integrator', 'Industrial Distributor', 'Engineering / Procurement Contractor', 'Personal Hobbyist / Home Use'],
+      q2: ['New Production Line / Factory Expansion', 'Replacing Existing Industrial Equipment', 'OEM Component Integration (Ongoing Supply)', 'Commercial Trial / Engineering Evaluation', 'Personal DIY / No Commercial Project Planned'],
+      q3: ['Technical Datasheet / CAD & Dimension Specs', 'Machine / Bulk Quotation (FOB / CIF)', 'Custom Specification & Compliance Check', 'Video Demo / Factory Inspection Scheduling'],
+    },
+  };
+
+  function initFormLogicCheckers() {
+    document.querySelectorAll<HTMLElement>('[data-form-logic-checker]').forEach((tool) => {
+      if (tool.dataset.initialized) return;
+      tool.dataset.initialized = 'true';
+      const field = (name: string) => tool.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-form="${name}"]`)!;
+      const report = tool.querySelector<HTMLTextAreaElement>('[data-form-report]')!;
+      const render = () => {
+        const checks: { status: 'Pass' | 'Warn' | 'Fail'; text: string }[] = [];
+        const check = (status: 'Pass' | 'Warn' | 'Fail', text: string) => checks.push({ status, text });
+        const active = field('type').value !== 'More Volume' && field('logic').value === 'ON';
+        check(field('type').value === 'More Volume' ? 'Fail' : 'Pass', `Form Type：${field('type').value}`);
+        check(field('logic').value === 'ON' ? 'Pass' : 'Fail', `Conditional Logic：${field('logic').value}`);
+        let privacyStatus: 'Pass' | 'Warn' = 'Pass';
+        let privacyText = '隐私政策 URL 格式通过；发布前须人工核对政策内容和可访问性。';
+        try {
+          const url = new URL(field('privacy').value.trim());
+          const host = url.hostname.toLowerCase().replace(/\.$/, '');
+          if (url.protocol !== 'https:' || !field('privacy').value.trim().startsWith('https://') || url.username || url.password || ['facebook.com', 'instagram.com', 'fb.me'].some((domain) => host === domain || host.endsWith('.' + domain))) {
+            privacyStatus = 'Warn'; privacyText = '隐私政策须使用独立 HTTPS 政策页，不能指向 Facebook / Instagram / fb.me。';
+          } else if (host === 'example.com' || host.endsWith('.example.com')) {
+            privacyStatus = 'Warn'; privacyText = '隐私政策仍为 example.com 占位，发布前替换为自己的 HTTPS 政策页。';
+          }
+        } catch { privacyStatus = 'Warn'; privacyText = '隐私政策为空或 URL 无效，请填写完整 HTTPS 政策页。'; }
+        check(privacyStatus, privacyText);
+        check(field('required').value === 'ON' ? 'Pass' : 'Warn', `Q4 必填：${field('required').value}；关闭时空白输入也可继续。`);
+        check(field('wa').value === 'ON' ? 'Fail' : 'Pass', field('wa').value === 'ON' ? 'End Card B 误放业务员 WhatsApp：必须移除，避免绕过拦截。' : 'End Card B 未放业务员 WhatsApp。');
+        const count = Number(field('contacts').value);
+        check(field('contacts').value !== '' && Number.isInteger(count) && count === 4 ? 'Pass' : 'Warn', 'Contact Fields 推荐仅 4 项：Full Name, Phone Number, Email, Company Name。');
+        const blocked = field('q1').value === '4' || field('q2').value === '4';
+        let route: string;
+        if (active && blocked) {
+          route = '拦截生效 → Close Form → End Card B（不计入像素 Lead，不给业务员 WhatsApp）';
+          if (field('wa').value === 'ON') route += '；当前配置违规：End Card B 仍提供业务员 WhatsApp，须移除。';
+        } else {
+          route = field('required').value === 'ON' && !field('q4').value.trim()
+            ? '必填拦截 → 停留 Q4 → 补填官网 / 企业邮箱后才可进入 Contact Fields（尚未提交，不计入 Lead）'
+            : '放行通过 → Contact Fields → Slide to Submit → End Card A（计入 Lead 并跳转 WhatsApp）';
+        }
+        if (!active) route = '警告：More Volume 或 Conditional Logic OFF，C 端 / 低 MOQ 将不会被分支拦截，提交后会污染 Lead 像素。\n' + route;
+        tool.querySelector<HTMLElement>('[data-form-route]')!.textContent = route;
+        const counts = (['Pass', 'Warn', 'Fail'] as const).map((status) => `${status} ${checks.filter((item) => item.status === status).length}`).join(' / ');
+        const status = checks.some((item) => item.status === 'Fail') ? 'Fail' : checks.some((item) => item.status === 'Warn') ? 'Warn' : 'Pass';
+        const summary = `体检结论：${status}（${counts}）`;
+        tool.querySelector<HTMLElement>('[data-form-summary]')!.textContent = summary;
+        tool.querySelector('[data-form-checks]')!.replaceChildren(...checks.map((item) => {
+          const li = document.createElement('li'); li.textContent = `${item.status}：${item.text}`; return li;
+        }));
+        const selected = (key: string) => (field(key) as HTMLSelectElement).selectedOptions[0]?.textContent ?? '';
+        const rules = ['Q1 选项 1–4 → Q2；选项 5 → Close Form / End Card B', 'Q2 选项 1–4 → Q3；选项 5 → Close Form / End Card B', 'Q3 全部选项 → Q4', `Q4 必填 ${field('required').value} → Contact Fields → Slide to Submit → End Card A`, '上述分支仅在 Higher Intent / Rich Creative 且 Conditional Logic ON 时生效。'];
+        report.value = [selected('scenario'), '配置示例，实盘按自身门槛校准；仅本地模拟，须在 Meta 后台逐条预览验收。', summary, ...checks.map((item) => `${item.status}：${item.text}`), '', '分支规则摘要', ...rules, ...['q1', 'q2', 'q3'].map((key) => `${key.toUpperCase()}：${[...(field(key) as HTMLSelectElement).options].map((o, i) => `${i + 1}. ${o.text}`).join('；')}`), '', `当前模拟：Q1 ${selected('q1')} / Q2 ${selected('q2')} / Q3 ${selected('q3')} / Q4 ${field('q4').value.trim() ? '已填写（不导出原文）' : '空白'}`, route].join('\n');
+      };
+      const loadPreset = () => {
+        const preset = presets[field('scenario').value as keyof typeof presets];
+        for (const key of ['q1', 'q2', 'q3'] as const) {
+          const select = field(key) as HTMLSelectElement;
+          select.replaceChildren(...preset[key].map((text, i) => new Option(text, String(i))));
+        }
+        render();
+      };
+      field('scenario').addEventListener('change', loadPreset);
+      tool.addEventListener('input', render);
+      tool.addEventListener('change', render);
+      tool.querySelector('[data-form-copy]')!.addEventListener('click', () => {
+        void copyTextWithFeedback(report.value, tool.querySelector('[data-form-status]'), '已复制', '复制失败，请手动复制上方报告');
+      });
+      loadPreset();
+    });
+  }
+  initFormLogicCheckers();
+  document.addEventListener('astro:page-load', initFormLogicCheckers);
+</script>

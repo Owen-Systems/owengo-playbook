@@ -125,7 +125,7 @@ export default defineConfig({
             {
               label: '版本更新日志（Changelog）',
               slug: 'b2b-meta-ads/changelog',
-              badge: { text: 'V0.1.6', variant: 'note' },
+              badge: { text: 'V0.1.7', variant: 'note' },
             },
             {
               label: '核心实战（7 章）',
@@ -216,7 +216,7 @@ export default defineConfig({
               ],
             },
             {
-              label: '在线实战工具（5 款）',
+              label: '在线实战工具（6 款）',
               items: [
                 { label: '工具总览与隐私说明', slug: 'b2b-meta-ads/tools' },
                 {
@@ -236,6 +236,7 @@ export default defineConfig({
                   slug: 'b2b-meta-ads/tools/capi-payload-builder',
                 },
                 { label: '国家梯队与黑名单生成器', slug: 'b2b-meta-ads/tools/country-tier-builder' },
+                { label: '条件表单分支逻辑自检器', slug: 'b2b-meta-ads/tools/form-logic-checker' },
               ],
             },
             {
