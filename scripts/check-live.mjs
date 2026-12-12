@@ -12,12 +12,17 @@ const urls = xml=>Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/g),m=>m[1]).sort();
 const paths=urls(file('sitemap-0.xml'));
 assert.deepEqual(urls(await get('/sitemap-0.xml')),paths);
 assert.ok((await get('/rss.xml')).includes('owengo-'+release));
+assert.ok(paths.length>0);
+assert.ok((await get('/robots.txt')).includes(site+'/sitemap-index.xml'));
+assert.ok((await get('/sitemap-index.xml')).includes(site+'/sitemap-0.xml'));
+assert.ok((await get('/llms.txt')).includes(release));
 const queue=paths.slice();
 await Promise.all(Array.from({length:4},async()=>{
   while(queue.length){
     const url=queue.shift();
     const path=new URL(url).pathname;
     const html=await get(path);
+    assert.ok(!/name="robots"[^>]*noindex/i.test(html),path+' 意外禁止索引');
     assert.ok(html.includes(release),path+' 未同步版本');
     assert.ok(html.includes('rel="canonical" href="'+url+'"'),path+' canonical');
     assert.ok(html.includes(file(path.slice(1)+'index.html').match(/<title>.*?<\/title>/)[0]),path+' title');

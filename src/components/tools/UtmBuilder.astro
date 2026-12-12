@@ -1,0 +1,61 @@
+---
+const fields=[
+  ['url','网站落地页（HTTPS）','https://example.com/catalog/'],
+  ['utm_source','流量来源','facebook'],
+  ['utm_medium','媒介','paid_social'],
+  ['utm_campaign','活动代号','oem_catalog'],
+  ['utm_content','素材代号（可选）','video_a'],
+  ['utm_term','关键词（可选）','']
+];
+---
+<div class="not-content owen-tool" id="utm">
+  <div class="owen-field-grid">
+    {fields.map(([name,label,example])=>
+      <label>{label}<input class="owen-input" name={name} placeholder={example} autocomplete="off" /></label>)}
+  </div>
+  <div class="owen-tool-actions">
+    <button class="owen-btn" data-fill>填入演示</button>
+    <button class="owen-btn" data-reset>清空</button>
+  </div>
+  <output class="owen-code-box" aria-live="polite"></output>
+  <button class="owen-btn owen-btn-primary" data-copy disabled>复制链接</button>
+  <span role="status"></span>
+</div>
+<script>
+  import {copyTextWithFeedback} from '../../scripts/clipboard';
+  const host=document.querySelector('#utm')!;
+  const [landing,...fields]=Array.from(host.querySelectorAll('input'));
+  const copy=host.querySelector<HTMLButtonElement>('[data-copy]')!;
+  const output=host.querySelector('output')!;
+  function render(){
+    copy.disabled=true;
+    try{
+      const url=new URL(landing.value.trim());
+      if(url.protocol!=='https:' || url.username || url.password) throw new Error();
+      if(fields.slice(0,3).some(el=>!el.value.trim())){
+        output.value='请补齐来源、媒介和活动代号。';
+        return;
+      }
+      for(const key of Array.from(url.searchParams.keys())){
+        if(fields.some(el=>el.name===key.toLowerCase())) url.searchParams.delete(key);
+      }
+      for(const el of fields){
+        const value=el.value.trim();
+        if(value) url.searchParams.set(el.name,value);
+      }
+      output.value=url.href;
+      copy.disabled=false;
+    }catch{output.value='请填写完整的 HTTPS 落地页，网址不能含登录凭据。'}
+  }
+  host.addEventListener('input',render);
+  host.querySelector<HTMLButtonElement>('[data-fill]')!.onclick=()=>{
+    [landing,...fields].forEach(el=>el.value=el.placeholder);
+    render();
+  };
+  host.querySelector<HTMLButtonElement>('[data-reset]')!.onclick=()=>{
+    [landing,...fields].forEach(el=>el.value='');
+    render();
+  };
+  copy.onclick=()=>void copyTextWithFeedback(output.value,host.querySelector('span'),'链接已复制');
+  render();
+</script>

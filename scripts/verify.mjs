@@ -131,6 +131,10 @@ for (const file of walk(toolDir)) {
   }
 }
 
+const toolCount = [...walk(toolDir)].filter(name=>name.endsWith('.mdx')).length;
+for (const file of ['astro.config.mjs','README.md','public/llms.txt',join(docsDir,'index.mdx'),join(docsDir,'b2b-meta-ads/index.md'),join(toolDir,'index.md')]) {
+  if (!read(file).includes(toolCount+' 款')) errors.push(file+' 工具数量未同步');
+}
 const changelog = read(join(docsDir, 'b2b-meta-ads/changelog.md'));
 const version = changelog.match(/^## (V\d+\.\d+(?:\.\d+)?)(?=[^\w.]|$)/m)?.[1];
 if (!version) {

@@ -1,0 +1,70 @@
+---
+const steps=['去重表单','合格询盘','已报价','已成交'];
+const money=['广告花费','这批订单总收入','这批订单总毛利（扣广告费前）'];
+---
+<div class="not-content owen-tool" id="funnel">
+  <div class="owen-tool-badge">同批次 · 同币种 · 每条询盘只计一次</div>
+  <div class="owen-field-grid">
+    {[...steps,...money].map((name,i)=>
+      <label>{name}<input class="owen-input" type="number" min={i===6?undefined:0} step={i<4?1:'any'} /></label>)}
+  </div>
+  <p role="status"></p>
+  <div data-result hidden>
+    {steps.map(name=><div class="stage"><span>{name}</span><progress aria-label={name} max="1" value="0"></progress><b></b></div>)}
+    <div class="owen-code-box" data-cost></div>
+    <button class="owen-btn owen-btn-primary" type="button">复制复盘摘要</button>
+    <span data-status role="status"></span>
+  </div>
+</div>
+<style>
+  .stage {display:flex;align-items:center;gap:.7rem;margin-block:.6rem}
+  .stage progress {min-width:0;flex:1;accent-color:var(--sl-color-accent)}
+  .stage b {font-variant-numeric:tabular-nums;overflow-wrap:anywhere;max-width:40%}
+  [data-cost] {white-space:pre-line}
+</style>
+<script>
+  import {copyTextWithFeedback} from '../../scripts/clipboard';
+  const panel=document.querySelector('#funnel')!;
+  const inputs=Array.from(panel.querySelectorAll('input'));
+  const msg=panel.querySelector('p')!;
+  const result=panel.querySelector<HTMLElement>('[data-result]')!;
+  const cost=panel.querySelector<HTMLElement>('[data-cost]')!;
+  const format=(x:number,y:number,unit='')=>y && Number.isFinite(x/y)?(x/y).toFixed(2)+unit:'—';
+  function update(){
+    result.hidden=true;
+    const values=inputs.map(el=>el.valueAsNumber);
+    const [total,qualified,quotes,orders,spend,revenue,margin]=values;
+    if(inputs.some((el,i)=>!el.validity.valid || !Number.isFinite(values[i]) || Math.abs(values[i])>Number.MAX_SAFE_INTEGER)){
+      msg.textContent='请补齐七项，前四项为非负整数，只有毛利可以为负。';
+      return;
+    }
+    if(qualified>total || quotes>qualified || orders>quotes){
+      msg.textContent='请检查数量：表单 ≥ 合格 ≥ 报价 ≥ 成交。';
+      return;
+    }
+    if(margin>revenue || (!orders && (revenue || margin))){
+      msg.textContent='毛利不能高于收入。未成交时，订单收入与毛利均填零。';
+      return;
+    }
+    const loss=[total-qualified,qualified-quotes,quotes-orders];
+    const max=Math.max(...loss);
+    const names=['表单到合格','合格到报价','报价到成交'];
+    msg.textContent=max?'未进入下一步最多的环节为'+names.filter((_,i)=>loss[i]===max).join('、')+'（各 '+max+' 条）。请先排除跟进尚未结束的记录。':'没有阶段数量差额。';
+    panel.querySelectorAll('progress').forEach((bar,i)=>{
+      bar.value=total?values[i]/total:0;
+      bar.nextElementSibling!.textContent=values[i]+(i?' · '+format(values[i]*100,values[i-1],'%'):'');
+    });
+    cost.textContent=[
+      'CPL '+format(spend,total)+' · CPQL '+format(spend,qualified)+' · 每笔成交广告费 '+format(spend,orders),
+      'ROAS '+format(revenue,spend,' 倍')+' · 广告投入毛利回报率 '+format((margin-spend)*100,spend,'%'),
+      '扣除广告费后剩余毛利 '+(margin-spend).toFixed(2)
+    ].join('\n');
+    result.hidden=false;
+  }
+  panel.addEventListener('input',update);
+  panel.querySelector('button')!.onclick=()=>{
+    const lines=inputs.map(el=>el.labels![0].textContent?.trim()+' '+el.value);
+    void copyTextWithFeedback([...lines,msg.textContent,cost.textContent].join('\n'),panel.querySelector('[data-status]'),'摘要已复制');
+  };
+  update();
+</script>

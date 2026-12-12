@@ -1,0 +1,16 @@
+---
+title: UTM 链接生成器
+description: 为网站落地页设置广告来源、媒介、活动与素材，保留其他查询参数及锚点。
+---
+
+import UtmBuilder from '../../../../components/tools/UtmBuilder.astro';
+
+适合广告跳转到独立站的场景。参数会出现在公开网址里，请勿填写客户信息、账户编号或令牌。
+
+<UtmBuilder />
+
+## 已有的 UTM 怎么处理？
+
+工具覆盖来源、媒介、活动、素材和关键词五个字段。可选字段留空会移除旧值，其他参数保留。发布前用浏览器测试跳转后地址，并在自己的分析系统确认来源。签名链接不要修改。即时表单请从表单记录核对来源。
+
+[广告命名](/b2b-meta-ads/tools/naming-generator/) · [跟进与复盘表](/b2b-meta-ads/resources/)

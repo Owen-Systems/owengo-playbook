@@ -6,7 +6,7 @@ const groups = [
   { label: 'Tier 2（亚太）', tier: '2', codes: ['JP', 'KR', 'SG'] },
   { label: 'Tier 3（新兴走量）', tier: '3', codes: ['MX', 'BR', 'CL', 'VN', 'TH', 'MY'] },
 ];
-const requiredExclusions = ['IN', 'PK', 'BD', 'NG', 'PH', 'EG'];
+const exampleExclusions = ['IN', 'PK', 'BD', 'NG', 'PH', 'EG'];
 const countryNames = new Intl.DisplayNames('en', { type: 'region' });
 ---
 
@@ -35,11 +35,11 @@ const countryNames = new Intl.DisplayNames('en', { type: 'region' });
   </fieldset>
 
   <fieldset class="owen-tool-fieldset">
-    <legend>排除国家（Excluded Locations · 必排黑名单）</legend>
+    <legend>排除国家（可选，仅勾选无法服务的地区）</legend>
     <div class="owen-tool-country-exclusions">
-      {requiredExclusions.map((code) => (
+      {exampleExclusions.map((code) => (
         <label class="owen-tool-country-option">
-          <input type="checkbox" value={code} data-country-exclusion checked />
+          <input type="checkbox" value={code} data-country-exclusion />
           <span lang="en">{countryNames.of(code)} ({code})</span>
         </label>
       ))}
@@ -67,7 +67,7 @@ const countryNames = new Intl.DisplayNames('en', { type: 'region' });
 
   {[
     ['include', '投放国家列表', 'Included Locations'],
-    ['exclude', '排除黑名单列表', 'Excluded Locations'],
+    ['exclude', '排除名单', 'Excluded Locations'],
     ['iso', 'ISO 代码摘要', ''],
   ].map(([key, label, english]) => (
     <div>
@@ -197,7 +197,7 @@ const countryNames = new Intl.DisplayNames('en', { type: 'region' });
           messages.push(`投放与排除名单重复：${conflicts.map(countryName).join('、')}。粘贴前请解除冲突。`);
         }
         if (selected.some((input) => input.hasAttribute('data-country-gcc'))) {
-          messages.push('包含中东 GCC 国家。按第 2 章 SOP，必须锁定 English (All) + Arabic，用于筛选非目标南亚劳工流量。');
+          messages.push('包含 GCC 国家。按实际文案和接单语言核对英语、阿拉伯语等选项。');
         }
         if (unmatched.size) {
           messages.push('额外排除项中有未识别的名称。原文保留在排除列表，请在 Ads Manager 核对匹配结果。');
@@ -229,7 +229,7 @@ const countryNames = new Intl.DisplayNames('en', { type: 'region' });
           output.value = values[output.dataset.countryOutput as keyof typeof values];
         }
         for (const button of copyButtons) {
-          button.disabled = !values[button.dataset.countryCopy as keyof typeof values];
+          button.disabled = conflicts.length > 0 || !values[button.dataset.countryCopy as keyof typeof values];
         }
       };
 

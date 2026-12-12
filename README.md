@@ -1,6 +1,6 @@
 # OwenGo Playbook — Owen 的出海实战活文档（Living Playbook）
 
-> **当前版本：`V0.2.0`（2026-12-13）** ｜ **Owen Systems 出品 · Owen 主理**
+> **当前版本：`V0.3.0`（2026-12-13）** ｜ **Owen Systems 出品 · Owen 主理**
 >
 > **Owen 主站**：[https://owengo.space](https://owengo.space) ｜ **在线文档**：[https://playbook.owengo.space](https://playbook.owengo.space) ｜ **GitHub**：[Owen-Systems/owengo-playbook](https://github.com/Owen-Systems/owengo-playbook)
 >
@@ -8,13 +8,9 @@
 
 ---
 
-## 第一册核心方法论三角（`/b2b-meta-ads/`）
+## 使用方法
 
-1. **素材即定向（Creative as Targeting）**：在 Meta Andromeda 检索排序机制下放弃高 CPM 的窄兴趣词，通过前 3 秒视觉贴纸与英文 B 端行话口播（OCR + ASR）主动劝退 C 端散客、吸引 B 端采购决策者。
-2. **表单加摩擦（Conditional Logic Firewall）**：放弃 `More Volume`，使用 `Higher Intent` + `Conditional Logic` 在表单内对个人自用与低于 MOQ 的提交执行硬拦截（`Close Form`），并用手打企业官网/工作邮箱打破陈旧自动填充。
-3. **转化回传驯化（Zero-Code CAPI Loop）**：用 Make + 飞书多维表格 / Google Sheets 打通“3 秒业务群推送”与“48 小时内 `QualifiedLead` 携带 `Meta Lead ID` 回传 CAPI”，积累有效样本后切换 `Maximize number of conversion leads`。
-
----
+先用真实供货条件选择市场，在广告中说明采购用途，按表单和销售反馈核对合格成本。数字均按页面标注的示意口径使用。平台机理、测试假设和已验证记录分开维护。
 
 ## 第一册阅读路径
 
@@ -23,7 +19,7 @@
 | **第一册总览** | `src/content/docs/b2b-meta-ads/index.md` | `/b2b-meta-ads/` | 《外贸 B2B Meta 广告实战指南》总目录与阅读索引 |
 | **核心实战（7 章）** | `src/content/docs/b2b-meta-ads/chapters/` | `/b2b-meta-ads/chapters/` | 第 1 章底层重构（含适用边界与 CPQL 算账模型）→ 第 2 章国家梯队与合规防封 → 第 3 章前 3 秒防 C 端素材 → 第 4 章条件逻辑表单（样板章）→ 第 5 章 Make/飞书 + CAPI 闭环 → 第 6 章 CBO 放量与风控 → 第 7 章业务承接与 48h 分级 |
 | **配套模板库（12 份）** | `src/content/docs/b2b-meta-ads/templates/` | `/b2b-meta-ads/templates/` | 覆盖买家画像、国家黑名单、命名生成器、上线自检、中英文视频脚本、B-Roll 清单、文案库、跨品类条件表单与 WA 链接、询盘管理表、海外/国内双栈 Make/CAPI 蓝图、自动化规则、WhatsApp 破冰与分级 SLA |
-| **在线实战工具（7 款）** | `src/content/docs/b2b-meta-ads/tools/` | `/b2b-meta-ads/tools/` | 询盘质量评分器、CPQL 与规则阈值计算器、WhatsApp 预填链接生成器、三层级广告命名生成器、CAPI 与飞书/企微群卡片 JSON 生成器、国家梯队与必排黑名单一键复制器（`/b2b-meta-ads/tools/country-tier-builder/`）、[条件表单分支逻辑自检器](/b2b-meta-ads/tools/form-logic-checker/) |
+| **在线实战工具（10 款）** | `src/content/docs/b2b-meta-ads/tools/` | `/b2b-meta-ads/tools/` | 上线检查、UTM、销售漏斗、询盘质量评分器、CPQL 与规则阈值计算器、WhatsApp 预填链接生成器、三层级广告命名生成器、CAPI 与飞书/企微群卡片 JSON 生成器、国家梯队与地区排除一键复制器（`/b2b-meta-ads/tools/country-tier-builder/`）、[条件表单分支逻辑自检器](/b2b-meta-ads/tools/form-logic-checker/) |
 | **脱敏实战实验区** | `src/content/docs/b2b-meta-ads/experiments/` | `/b2b-meta-ads/experiments/` | 沉淀带 `[Observed]` 标签与严格脱敏处理的实盘 A/B 对照实验（已备好 `EXP` 标准实验记录模板） |
 | **版本更新日志** | `src/content/docs/b2b-meta-ads/changelog.md` | `/b2b-meta-ads/changelog/` | 追踪每次 SOP 修订、新增模板与实验结论的版本演进 |
 
@@ -32,7 +28,7 @@
 ## 数据真实性承诺
 
 - 本库严禁编造任何投放数据、后台截图或成交案例。
-- 所有实测数据与复盘案例在收录前均须经过脱敏核查并显式标注 `[Observed]`（附观测周期与样本量）；暂无实测数据的位置统一标注 `[Pending]`，SOP 默认阈值与算术模型均标明“参考阈值 / 推演模型”。
+- 所有实测数据与复盘案例在收录前均须经过脱敏核查并显式标注 `[Observed]`（附观测周期、花费、展示、表单、行业、客单与市场）；暂无实测数据的位置统一标注 `[Pending]`，SOP 默认阈值与算术模型均标明“参考阈值 / 推演模型”。
 - 本地源草稿（`*.docx`）已通过 `.gitignore` 严格隔离，永不进入公开仓库提交。
 - 协作约束详见根目录 [`AGENTS.md`](./AGENTS.md)。
 
@@ -56,16 +52,14 @@ npm run build
 npm run preview
 ```
 
-### Cloudflare 部署参考参数
-- **Cloudflare Workers（Static Assets，推荐，已配置 `wrangler.jsonc`）**：
-  - **Build command**: `npm run build`
-  - **Deploy command**: `npx wrangler deploy`
-  - **静态资源目录**：`./dist`（无 `main` 入口，跳过 SSR 适配器自动配置）
-- **Cloudflare Pages（传统静态项目）**：
-  - **Build command**: `npm run build`
-  - **Build output directory**: `dist`
+### 人工批准发布
 
----
+首次准备运行 npm ci 和 npx playwright install chromium --only-shell。登录已绑定 owengo.space 的账号时运行 npm run release:login，按提示在 Cloudflare 官方页面批准设备请求。Windows 使用独立的 OwenGo-Playbook-CLI 配置，避免覆盖默认账号。npm run release:target 只读核对域名与项目。
+
+审核并推送之后，确认远端验证通过，由负责人在干净的 main 分支执行 **npm run release**。这条命令就是本次人工批准。命令会检查远端提交、正式域名与 Worker 绑定、完整构建、移动端及桌面端测试，部署后核查站点地图内的每一页。GitHub Actions 只做验证，不保存 Cloudflare 密钥。
+
+若只有最后的线上检查失败，先执行 npm run check:live，核对 Cloudflare 的版本记录和线上页面。确认发布异常时，在现有 Worker 的部署记录中选择此前验收过的版本回滚，再核对正式域名。不要改绑域名。
+
 
 ## 持续迭代与交流
 
@@ -79,3 +73,9 @@ npm run preview
 - 发布后执行 npm run check:live。逐页比较站点地图、版本、标题和规范地址，核验 RSS。线上检查失败时先核对实际绑定域名的 Cloudflare 项目、分支与发布日志，勿在其他账号创建同名项目。
 - 每月使用 Search Console 比较最近两个完整的 28 天。按品牌与非品牌查询分开记录展示、点击、CTR、平均位置、获得点击的页面及索引排除原因。新页面记录首个完整窗口，样本不足不推断趋势。按实际查询选择下一轮诊断题，避免重复建页。
 - 浏览器内的 playbook:action 事件仅含 group 与 action。区分工具首次交互、工具入口点击、复制成功、代码复制点击、下载点击和联络入口点击，不记录输入值或具体链接。未接收集服务，不能据此统计全站人数。点击不代表文件保存或咨询完成。
+
+### 本地比较搜索表现
+
+从 Search Console 效果报告分别导出两个等长、筛选条件一致的单周期 ZIP，保存在忽略目录 .growth/。不要使用平台的对比模式导出。运行 python scripts/search_review.py .growth/previous.zip .growth/current.zip。支持简体中文或英文的查询与网页 CSV，也可传两个解压目录。可通过 --brand 自定义品牌正则表达式。
+
+报告按导出行计算点击、展示与加权 CTR，单列有展示但尚无点击的页面，不输出原始查询。导出行可能被截断或隐藏，缺少行不等于零曝光。索引覆盖与排名在 Search Console 单独核对。

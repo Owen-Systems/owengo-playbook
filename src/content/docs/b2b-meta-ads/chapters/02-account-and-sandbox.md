@@ -29,7 +29,7 @@ Campaign
 Ad Set
   Name: US_Broad_28-65_FeedReels_ANG1-Factory
   Included: US（CA / GB / AU / NZ 按预算、语言和交付能力另建组）
-  Excluded: IN, PK, BD, NG, PH, EG
+  Excluded: [Only locations outside your service area, if any]
   Daily Budget: USD 40–50（配置示例，按目标 CPL 校准）
   Age: 28-65+ / Audience: Broad / Detailed targeting 留白
   Placements: Manual / Facebook + Instagram / Feed + Reels
@@ -51,7 +51,7 @@ Campaign
 Ad Set
   Name: GCC_Broad_28-65_FeedReels_ANG3-Test
   Included: SA, AE, QA, KW, BH, OM（按交付能力选择）
-  Excluded: IN, PK, BD, NG, PH, EG
+  Excluded: [Only locations outside your service area, if any]
   Languages: English (All) + Arabic
   Daily Budget: USD 25–35（配置示例，按目标 CPL 校准）
   Age: 28-65+ / Audience: Broad
@@ -69,7 +69,7 @@ Europe 独立变体
   Ad: ANG3-VID-02_ComplianceCheck_IF_PostID-New
 ```
 
-GCC 语种锁定用于减少包括非目标南亚劳工询盘在内的语言不匹配流量，**不能确认国籍、职业或采购身份**。欧洲组突出有证据支持的环保和合规认证，按型号 / 市场适用范围拆分；缺证据不写认证承诺。不要仅因同属 Tier 2 就把 GCC 与欧洲合组。国家梯队是业务规划口径，不代表国家或人群质量结论。
+GCC 的语言选项应与广告文案和接待能力一致，不能据此判断国籍、职业或采购身份。欧洲组突出有证据支持的环保和合规认证，按型号 / 市场适用范围拆分；缺证据不写认证承诺。不要仅因同属 Tier 2 就把 GCC 与欧洲合组。国家梯队是业务规划口径，不代表国家或人群质量结论。
 
 ### 2.1 公共主页（Page）B 端信任背书 5 项清单
 
@@ -83,19 +83,19 @@ GCC 语种锁定用于减少包括非目标南亚劳工询盘在内的语言不�
 
 ---
 
-### 2.2 国家三梯队拆分法与必排黑名单
+### 2.2 国家三梯队拆分法与地区排除
 
 :::caution[核心原则：严禁将 Tier 1 / Tier 2 / Tier 3 混在同一广告组]
 优化表单提交时，同组预算可能偏向更便宜的提交机会，低价表单不等于合格采购。**不同梯队必须分广告组（Ad Set）或分广告系列（Campaign）隔离。**
 :::
 
-| 梯队划分 | 覆盖国家/地区 | 投放重点与日预算（参考阈值） | 必设排除项与过滤要求 |
+| 梯队划分 | 覆盖国家/地区 | 投放重点与日预算（参考阈值） | 排除依据与过滤要求 |
 | :--- | :--- | :--- | :--- |
-| **Tier 1（核心高客单）** | US, CA, GB, AU, NZ | 客户更看重专业度、合规认证与交付稳定性，毛利空间相对更厚。ABO 测试 **参考阈值** `$40~$50/组/天` | 全球或大区混投时**强制排除**：`IN`（印度）、`PK`（巴基斯坦）、`BD`（孟加拉）、`NG`（尼日利亚）、`PH`（菲律宾）、`EG`（埃及） |
-| **Tier 2（高潜力溢价）** | 欧洲核心国（德/法/荷/意/西/北欧）、中东 GCC、日韩新 | 中东重工程交付与 WhatsApp 直接沟通。欧洲重环保与合规认证。ABO 测试 **参考阈值** `$25~$35/组/天` | 同步执行上述黑名单排除。投放中东 GCC 时，按 SOP 锁定 `English (All)` + `Arabic`，减少语言不匹配的非目标流量；语言不能可靠识别国籍、职业或采购身份，仍须业务核验 |
+| **Tier 1（核心高客单）** | US, CA, GB, AU, NZ | 核对产品合规、履约与订单毛利。ABO 测试 **参考阈值** `$40~$50/组/天` | 先核对无法送达或收款的地区 |
+| **Tier 2（高潜力溢价）** | 欧洲核心国（德/法/荷/意/西/北欧）、中东 GCC、日韩新 | 中东重工程交付与 WhatsApp 直接沟通。欧洲重环保与合规认证。ABO 测试 **参考阈值** `$25~$35/组/天` | 按接单能力选择语言，不凭语言推断采购身份 |
 | **Tier 3（新兴走量）** | 墨西哥、巴西、智利、越南、泰国、马来西亚。中亚市场可按业务另建广告组 | 适合推标准品、常规现货或招募区域代理。ABO 测试按单组目标 CPL 换算 | 按收款与物流能力核对额外排除项 |
 
-> 按广告组选择并复制纳入和排除名单，可用 [国家梯队与必排黑名单一键复制器](/b2b-meta-ads/tools/country-tier-builder/)。固定国家包见 [模板 02](/b2b-meta-ads/templates/02-country-tiers-blacklist/)。
+> 按广告组选择并复制纳入和排除名单，可用 [国家梯队与地区排除一键复制器](/b2b-meta-ads/tools/country-tier-builder/)。固定国家包见 [模板 02](/b2b-meta-ads/templates/02-country-tiers-blacklist/)。
 
 ---
 
@@ -122,7 +122,7 @@ GCC 语种锁定用于减少包括非目标南亚劳工询盘在内的语言不�
 
 1. **年龄锁定**：`28 - 65+` 岁（配置示例，不能据年龄确认采购身份）；
 2. **细分兴趣词**：**完全留白（Broad）**，并且**关闭** `Advantage+ detailed targeting`（细分定位扩展）相关开关（若界面出现对应提示），将精准筛人交给第 3 章的前 3 秒素材与第 4 章的条件表单；
-3. **语种过滤（中东等地区）**：如投中东 GCC，语言设置锁定 `English (All)` + `Arabic`；
+3. **语种过滤（中东等地区）**：如投中东 GCC，可按团队接待能力测试 `English (All)` + `Arabic`；
 4. **手动版位（Manual Placements）**：仅保留 **Facebook / Instagram 的 Feed（动态）与 Reels（短视频）**；**强制取消勾选 `Audience Network`**（网盟流量往往伴随高误触与大量垃圾点击）。
 
 ---
@@ -213,10 +213,10 @@ GCC 语种锁定用于减少包括非目标南亚劳工询盘在内的语言不�
 
 ### 本章配套工具与模板
 
-- 国家名单工具：[国家梯队与必排黑名单一键复制器](/b2b-meta-ads/tools/country-tier-builder/)
+- 国家名单工具：[国家梯队与地区排除一键复制器](/b2b-meta-ads/tools/country-tier-builder/)
 - 在线交互工具：[Meta 三层级广告命名生成器](/b2b-meta-ads/tools/naming-generator/)
 - 配套模板：
-  - [02 国家梯队与必排黑名单清单](/b2b-meta-ads/templates/02-country-tiers-blacklist/)
+  - [02 国家梯队与地区排除清单](/b2b-meta-ads/templates/02-country-tiers-blacklist/)
   - [03 Meta 广告三层级命名生成器与字典](/b2b-meta-ads/templates/03-naming-convention-generator/)
   - [04 新账户上线 12 项自检 Checklist](/b2b-meta-ads/templates/04-launch-preflight-checklist/)
 - 下一章：[第 3 章：素材即定向——用前 3 秒“劝退 C 端，吸住大 B”](/b2b-meta-ads/chapters/03-creative-as-targeting/)

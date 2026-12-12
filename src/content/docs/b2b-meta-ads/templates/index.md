@@ -14,7 +14,7 @@ description: 外贸 B2B Meta 广告开箱即用交付工具包总索引：覆盖
 | 分类 | 模板编号与名称 | 对应章节 | 当前状态与配套资源 |
 | :--- | :--- | :--- | :--- |
 | **策略与架构类** | [01 外贸 B2B 三类买家画像与核心卖点映射表](/b2b-meta-ads/templates/01-buyer-persona-matrix/) | [第 1 章](/b2b-meta-ads/chapters/01-algorithm-and-mindset/) | 骨架占位（可填空） |
-| **策略与架构类** | [02 国家梯队与必排黑名单清单](/b2b-meta-ads/templates/02-country-tiers-blacklist/) | [第 2 章](/b2b-meta-ads/chapters/02-account-and-sandbox/) | **SOP 已就绪**（源自附件 A.1） |
+| **策略与架构类** | [02 国家梯队与地区排除清单](/b2b-meta-ads/templates/02-country-tiers-blacklist/) | [第 2 章](/b2b-meta-ads/chapters/02-account-and-sandbox/) | **SOP 已就绪**（源自附件 A.1） |
 | **策略与架构类** | [03 Meta 广告三层级命名生成器与字典](/b2b-meta-ads/templates/03-naming-convention-generator/) | [第 2 章](/b2b-meta-ads/chapters/02-account-and-sandbox/) | **SOP 已就绪**（源自附件 A.3） · [命名生成器](/b2b-meta-ads/tools/naming-generator/) |
 | **策略与架构类** | [04 新账户上线 12 项自检 Checklist](/b2b-meta-ads/templates/04-launch-preflight-checklist/) | [第 2 章](/b2b-meta-ads/chapters/02-account-and-sandbox/) | **SOP 已就绪**（综合基建清单） |
 | **素材与表单类** | [05 4 大切角 B2B 短视频中英文分镜脚本库](/b2b-meta-ads/templates/05-video-script-library/) | [第 3 章](/b2b-meta-ads/chapters/03-creative-as-targeting/) | **SOP 已就绪**（源自附件 B，3 套完整示意脚本 + 切角四槽位） |

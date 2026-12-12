@@ -3,13 +3,21 @@ title: 外贸 B2B Facebook 广告指南、询盘诊断与免费工具
 description: 为外贸老板、投手和业务员提供 Meta 广告投放指南。计算有效询盘成本，检查表单分支，生成 WhatsApp 链接与二维码，下载跟进表。
 template: splash
 hero:
-  title: 外贸 B2B Facebook 广告实战指南
-  tagline: 从第一条广告到销售跟进。用自己的毛利算预算，用买家需求筛询盘，用同一张表复盘成交。
+  title: 外贸 B2B<br/>Facebook 广告实战指南
+  tagline: 从预算、素材和表单，到 WhatsApp 跟进与成交复盘。为外贸团队整理的 7 章指南、12 份模板和 10 款免费工具。
+  image:
+    html: |
+      <nav class="field-guide" aria-label="按岗位开始">
+        <strong>按岗位开始</strong>
+        <a href="/b2b-meta-ads/tools/cpql-rule-calculator/"><b>老板</b><span>算一条询盘能花多少钱</span></a>
+        <a href="/b2b-meta-ads/tools/launch-checklist/"><b>投手</b><span>发布前核对 12 项设置</span></a>
+        <a href="/b2b-meta-ads/tools/lead-score/"><b>业务员</b><span>判断下一步该问什么</span></a>
+      </nav>
   actions:
     - text: 诊断投放问题
       link: /b2b-meta-ads/troubleshooting/
       icon: right-arrow
-    - text: 使用 7 款免费工具
+    - text: 使用 10 款免费工具
       link: /b2b-meta-ads/tools/
       variant: secondary
     - text: 系统学习 7 章
@@ -25,17 +33,21 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
   <LinkCard title="表单很便宜，为什么没订单？" description="老板 · 对照毛利、有效率和成交周期，判断预算能否回收。" href="/b2b-meta-ads/troubleshooting/low-cpl/" />
   <LinkCard title="来询价的都是个人买家？" description="投手 · 分清素材承诺、表单分支和销售判定的问题。" href="/b2b-meta-ads/troubleshooting/lead-quality/" />
   <LinkCard title="客户在 WhatsApp 上不回复？" description="业务员 · 排查联系路径，按客户要的资料写第一句。" href="/b2b-meta-ads/troubleshooting/no-reply/" />
-  <LinkCard title="第一次上线广告？" description="投手 · 检查市场、素材、表单、通知和回传设置。" href="/b2b-meta-ads/templates/04-launch-preflight-checklist/" />
+  <LinkCard title="第一次上线广告？" description="投手 · 检查市场、素材、表单、通知和回传设置。" href="/b2b-meta-ads/tools/launch-checklist/" />
 </CardGrid>
 
-## 拿到询盘后，下一步做什么？
+## 从预算到成交，用哪款工具？
 
 <CardGrid>
   <LinkCard title="算一条询盘能花多少钱" description="反推 CPL、CPQL 和盈亏平衡线，下载测算摘要。" href="/b2b-meta-ads/tools/cpql-rule-calculator/" />
   <LinkCard title="模拟买家填写表单" description="分别测试批发采购、工程询价和个人自用的出口。" href="/b2b-meta-ads/tools/form-logic-checker/" />
+  <LinkCard title="给网站广告标记来源" description="把渠道、活动和素材代号写进 UTM 链接。" href="/b2b-meta-ads/tools/utm-builder/" />
+  <LinkCard title="复盘报价和成交" description="定位漏斗差额，比较收入回报和扣除广告费后的毛利。" href="/b2b-meta-ads/tools/funnel-review/" />
   <LinkCard title="给询盘分级" description="核对采购用途与规格，找出下一句该问什么。" href="/b2b-meta-ads/tools/lead-score/" />
   <LinkCard title="生成 WhatsApp 二维码" description="预填英文询价话术，下载用于展会和产品目录的二维码。" href="/b2b-meta-ads/tools/wa-link-generator/" />
 </CardGrid>
+
+[查看全部 10 款工具](/b2b-meta-ads/tools/) · [查广告不消耗](/b2b-meta-ads/troubleshooting/no-delivery/) · [查预算变化](/b2b-meta-ads/troubleshooting/budget-change/) · [查回传失败](/b2b-meta-ads/troubleshooting/capi-check/)
 
 ## 团队资料架
 
@@ -43,6 +55,6 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
 ## 本版更新
 
-**V0.2.0 · 2026-12-13**　新增询盘诊断、质量评分和预算情景对照。[版本记录](/b2b-meta-ads/changelog/) · [订阅 RSS](/rss.xml)
+**V0.3.0 · 2026-12-13**　新增上线检查表、UTM 生成器和销售漏斗，补充三份排查指南。[版本记录](/b2b-meta-ads/changelog/) · [订阅 RSS](/rss.xml)
 
 Owen 主理。工具按输入做情景测算，真实投放记录须标注 [Observed] 并交代样本与适用范围。[作者与取证方法](/about/) · [实验区](/b2b-meta-ads/experiments/)

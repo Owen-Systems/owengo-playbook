@@ -17,3 +17,8 @@ npm-debug.log*
 
 # Local source drafts (never commit or push to public repo)
 *.docx
+
+# Private Search Console exports and local tooling
+.growth/
+__pycache__/
+.wrangler/

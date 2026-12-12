@@ -1,25 +1,32 @@
 ---
-title: 04 新账户上线 12 项自检 Checklist
-description: 对应第 2 章：冷启动广告发布前必核的 12 项基础设施、受众版位、表单与回传检查清单。
+title: 04 Facebook 广告上线前的 12 项检查
+description: 核对供货、预算、素材、表单、入库及来源，附可交接的检查报告工具。
 ---
 
-> 参考阈值（源自初始 SOP 草稿，实盘前需按品类与目标 CPL 校准）。
+[打开交互检查表](/b2b-meta-ads/tools/launch-checklist/) · [第 2 章](/b2b-meta-ads/chapters/02-account-and-sandbox/)
 
-> 对应章节：[第 2 章：防跑偏基建与冷启动沙盒](/b2b-meta-ads/chapters/02-account-and-sandbox/) ｜ 状态：SOP 已就绪（上线前逐项核对）
-
-发布新广告系列前，请操作手逐一核对以下 12 项红线。任意一项未通过，禁止点击 `Publish`。
+由投手、销售和技术负责人核对同一版广告。缺少证据时选待核实。检查结果只供团队交接，不能代替平台审核。
 
 | 序号 | 检查项 | 合格标准 |
-| :--- | :--- | :--- |
-| **01** | **公共主页（Page）背书** | 已补全官网、企业邮箱、工厂介绍与近期至少 5~10 条真实工厂/发货动态，无空壳感 |
-| **02** | **国家梯队严格隔离** | Tier 1、Tier 2、Tier 3 分组隔离投放，未出现跨梯队混投抢预算情况；配套：[国家梯队工具](/b2b-meta-ads/tools/country-tier-builder/) |
-| **03** | **黑名单强制排除** | 已排除 `IN, PK, BD, NG, PH, EG`（及按品类需要排除的低质量或汇管受限地区）；配套：[国家排除工具](/b2b-meta-ads/tools/country-tier-builder/) |
-| **04** | **中东/特定区语种锁死** | 若投放中东 GCC，语言设置已锁定 `English (All)` + `Arabic` |
-| **05** | **测试期预算模式（ABO）** | Campaign 层级已关闭 `Advantage+ Campaign Budget`，使用 ABO 独立组控预算 |
-| **06** | **年龄与 Broad 受众边界** | 年龄锁定 `28 - 65+`；细分兴趣词保持留白（Broad），关闭不必要的人群扩展 |
-| **07** | **版位强制剔除网盟** | 仅保留 Facebook / Instagram 的 `Feed` 与 `Reels`，**已取消勾选 `Audience Network`** |
-| **08** | **单组素材配比合理** | 严格控制在 `3~4` 条同切角微差异素材（如 `3 视频 + 1 静态/轮播图`） |
-| **09** | **素材前 3 秒防 C 端检查** | 顶部 15% 安全区已加注 B2B / MOQ 贴纸，前 5 秒口播含 B 端英文行话 |
-| **10** | **条件逻辑表单启用** | 已选用 `Higher Intent`，开启 `Conditional Logic` 并配置 Q1/Q2 `Close Form` 拦截；配套：[条件表单分支逻辑自检器](/b2b-meta-ads/tools/form-logic-checker/) · [WhatsApp 链接生成器](/b2b-meta-ads/tools/wa-link-generator/) |
-| **11** | **Leads Access 与表格连通** | BM 已授权 Make/Zapier，测试提交一条表单后 3 秒内表格与群机器人均能收到通知；配套：[CAPI / 群卡片配置工具](/b2b-meta-ads/tools/capi-payload-builder/) |
-| **12** | **三层级标准命名完成** | Campaign / Ad Set / Ad 已严格按照 [模板 03](/b2b-meta-ads/templates/03-naming-convention-generator/) 完成命名；配套：[三层级命名工具](/b2b-meta-ads/tools/naming-generator/) |
+| --- | --- | --- |
+| 01 | 主页与供货信息 | 官网、联系方式、产品范围与最近的真实动态可以相互印证。 |
+| 02 | 市场与预算分组 | 按交付、语言和测试目的分组，每组都能独立判断成本。 |
+| 03 | 地区排除依据 | 逐项确认无法供货、收款或服务的地区。没有排除项时，确认实际覆盖范围即可。 |
+| 04 | 沟通语言 | 广告、表单、落地页与接单人员语言一致。GCC 可按团队能力测试英语或阿拉伯语。 |
+| 05 | 预算控制 | 确认按广告组还是系列分配预算，核对币种、时区、上限和停投负责人。 |
+| 06 | 受众范围 | 确认市场、受众与产品适用条件一致，说明本轮测试采用宽泛或细分定向的原因。 |
+| 07 | 版位预览 | 逐个检查实际启用的版位，确保关键信息未被裁切，链接可以到达目标页。 |
+| 08 | 素材变量 | 每个版本有独立代号，对照组与测试组只改变一个可解释的变量。 |
+| 09 | 采购条件 | 首帧说明供货对象，起订量和认证有依据，静音播放也能读懂。 |
+| 10 | 表单与隐私 | 核对隐私页和授权范围，用批发、工程试样与个人自用三条路径测试必填项和结束页。 |
+| 11 | 入库与分派 | 用模拟资料确认入库、通知和负责人，记录延迟，验证重复提交与失败重试。 |
+| 12 | 命名与归因 | 确认系列、广告组和素材代号可定位。网站链接保留活动参数，表单来源能回查。 |
+
+## 在哪里核对？
+
+- 02–04　[投放与排除名单](/b2b-meta-ads/tools/country-tier-builder/)
+- 05　[预算和盈亏平衡](/b2b-meta-ads/tools/cpql-rule-calculator/)
+- 08–09　[视频脚本](/b2b-meta-ads/templates/05-video-script-library/)
+- 10　[条件表单](/b2b-meta-ads/tools/form-logic-checker/) · [WhatsApp 链接](/b2b-meta-ads/tools/wa-link-generator/)
+- 11　[回传与群通知](/b2b-meta-ads/tools/capi-payload-builder/)
+- 12　[广告命名](/b2b-meta-ads/tools/naming-generator/) · [UTM 链接](/b2b-meta-ads/tools/utm-builder/)

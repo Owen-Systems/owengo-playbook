@@ -9,6 +9,9 @@
     "verify": "npm run build && node scripts/verify.mjs",
     "check:live": "node scripts/check-live.mjs",
     "check:ui": "node scripts/check-ui.mjs",
+    "release:login": "node scripts/release.mjs --login",
+    "release:target": "node scripts/release.mjs --target",
+    "release": "node scripts/release.mjs --publish",
     "preview": "astro preview",
     "astro": "astro"
   },
@@ -19,6 +22,7 @@
     "sharp": "^0.35.5"
   },
   "devDependencies": {
-    "@playwright/test": "^1.66.0"
+    "@playwright/test": "^1.66.0",
+    "wrangler": "4.173.1"
   }
 }

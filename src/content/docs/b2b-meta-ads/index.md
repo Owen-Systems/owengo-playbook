@@ -1,9 +1,9 @@
 ---
 title: 第一册总览：《外贸 B2B Meta 广告实战指南》
-description: 从投放国家、视频脚本和即时表单到 WhatsApp 跟进与 CAPI 回传，按岗位查找 7 章指南、12 份模板和 7 款工具。
+description: 从投放国家、视频脚本和即时表单到 WhatsApp 跟进与 CAPI 回传，按岗位查找 7 章指南、12 份模板和 10 款工具。
 ---
 
-**第一册 · V0.2.0 · 2026-12-13 更新**　[版本记录](/b2b-meta-ads/changelog/) · [作者与方法](/about/)
+**第一册 · V0.3.0 · 2026-12-13 更新**　[版本记录](/b2b-meta-ads/changelog/) · [作者与方法](/about/)
 
 ## 按工作任务开始
 
@@ -18,7 +18,7 @@ description: 从投放国家、视频脚本和即时表单到 WhatsApp 跟进与
 | 章节 | 核心主题 | 关键交付与对应模板 |
 | :--- | :--- | :--- |
 | [第 1 章](/b2b-meta-ads/chapters/01-algorithm-and-mindset/) | Facebook 外贸广告为什么总来个人买家？ | CPL 与 CPQL 对照、三类买家画像、[模板 01](/b2b-meta-ads/templates/01-buyer-persona-matrix/) |
-| [第 2 章](/b2b-meta-ads/chapters/02-account-and-sandbox/) | Facebook 广告如何选择投放国家与冷启动预算？ | 30 秒决策框、双场景沙盒、排错树、Tier 1/2/3 与黑名单、命名字典、[模板 02](/b2b-meta-ads/templates/02-country-tiers-blacklist/) |
+| [第 2 章](/b2b-meta-ads/chapters/02-account-and-sandbox/) | Facebook 广告如何选择投放国家与冷启动预算？ | 30 秒决策框、双场景沙盒、排错树、Tier 1/2/3 与地区排除、命名字典、[模板 02](/b2b-meta-ads/templates/02-country-tiers-blacklist/) |
 | [第 3 章](/b2b-meta-ads/chapters/03-creative-as-targeting/) | B2B Facebook 广告视频怎么拍？ | 30 秒决策框、标准批发与工业设备双场景脚本、排错树、[模板 05](/b2b-meta-ads/templates/05-video-script-library/) |
 | [第 4 章](/b2b-meta-ads/chapters/04-conditional-lead-form/) | Facebook 即时表单如何过滤无效询盘？ | 30 秒决策框、双场景代码模板、排错树、[模板 08](/b2b-meta-ads/templates/08-conditional-form-and-wa-link/) |
 | [第 5 章](/b2b-meta-ads/chapters/05-nocode-capi-loop/) | Facebook 线索如何同步飞书并回传 Meta CAPI？ | 30 秒决策框、Google/飞书双栈代码块、排错树、[模板 09](/b2b-meta-ads/templates/09-lead-tracker-capi-sheet/) |
@@ -27,7 +27,7 @@ description: 从投放国家、视频脚本和即时表单到 WhatsApp 跟进与
 
 ### 二、在线工具、配套模板、实验区与版本日志
 
-- **在线实战工具（零后端纯静态，共 7 款）**。前往 [在线工具总览](/b2b-meta-ads/tools/)，包含 [CPQL 与自动化规则阈值计算器](/b2b-meta-ads/tools/cpql-rule-calculator/)、[WhatsApp 预填链接生成器](/b2b-meta-ads/tools/wa-link-generator/)、[三层级广告命名生成器](/b2b-meta-ads/tools/naming-generator/)、[CAPI 与飞书/企微群卡片 JSON 生成器](/b2b-meta-ads/tools/capi-payload-builder/) 和 [国家梯队与必排黑名单一键复制器](/b2b-meta-ads/tools/country-tier-builder/)、[条件表单分支逻辑自检器](/b2b-meta-ads/tools/form-logic-checker/)、[询盘质量评分器](/b2b-meta-ads/tools/lead-score/)。
+- **在线实战工具（零后端纯静态，共 10 款）**。前往 [在线工具总览](/b2b-meta-ads/tools/)。投放前用[上线检查表](/b2b-meta-ads/tools/launch-checklist/)，跳转网站用[UTM 链接](/b2b-meta-ads/tools/utm-builder/)，跟进结束后看[销售漏斗](/b2b-meta-ads/tools/funnel-review/)。
 - **直接取用可复制模板**：前往 [配套模板库总览（12 份）](/b2b-meta-ads/templates/)
 - **追踪实盘 A/B 实验**：前往 [脱敏实战实验区](/b2b-meta-ads/experiments/) 与 [标准实验记录模板（EXP）](/b2b-meta-ads/experiments/exp-template/)
 - **追踪修订进度**：查看 [版本更新日志（Changelog）](/b2b-meta-ads/changelog/)

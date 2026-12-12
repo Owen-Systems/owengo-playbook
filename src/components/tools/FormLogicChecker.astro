@@ -122,18 +122,18 @@ const configFields = [
         const blocked = field('q1').value === '4' || field('q2').value === '4';
         let route: string;
         if (active && blocked) {
-          route = '拦截生效 → Close Form → End Card B（不计入像素 Lead，不给业务员 WhatsApp）';
+          route = '模拟拦截 → Close Form → End Card B（请在后台核验是否产生提交记录）';
           if (field('wa').value === 'ON') route += '；当前配置违规：End Card B 仍提供业务员 WhatsApp，须移除。';
         } else {
           route = field('required').value === 'ON' && !field('q4').value.trim()
             ? '必填拦截 → 停留 Q4 → 补填官网 / 企业邮箱后才可进入 Contact Fields（尚未提交，不计入 Lead）'
-            : '放行通过 → Contact Fields → Slide to Submit → End Card A（计入 Lead 并跳转 WhatsApp）';
+            : '放行通过 → Contact Fields → Slide to Submit → End Card A（需在后台核对提交，WhatsApp 需买家主动点击和发送）';
         }
-        if (!active) route = '警告：More Volume 或 Conditional Logic OFF，C 端 / 低 MOQ 将不会被分支拦截，提交后会污染 Lead 像素。\n' + route;
+        if (!active) route = '当前配置未启用本手册的分支模拟。以下只展示默认填写路径，实际界面请在后台预览。\n' + route;
         tool.querySelector<HTMLElement>('[data-form-route]')!.textContent = route;
         const counts = (['Pass', 'Warn', 'Fail'] as const).map((status) => `${status} ${checks.filter((item) => item.status === status).length}`).join(' / ');
         const status = checks.some((item) => item.status === 'Fail') ? 'Fail' : checks.some((item) => item.status === 'Warn') ? 'Warn' : 'Pass';
-        const summary = `体检结论：${status}（${counts}）`;
+        const summary = `本地配置检查：${status}（${counts}）`;
         tool.querySelector<HTMLElement>('[data-form-summary]')!.textContent = summary;
         tool.querySelector('[data-form-checks]')!.replaceChildren(...checks.map((item) => {
           const li = document.createElement('li'); li.textContent = `${item.status}：${item.text}`; return li;
@@ -143,6 +143,7 @@ const configFields = [
         report.value = [selected('scenario'), '配置示例，实盘按自身门槛校准；仅本地模拟，须在 Meta 后台逐条预览验收。', summary, ...checks.map((item) => `${item.status}：${item.text}`), '', '分支规则摘要', ...rules, ...['q1', 'q2', 'q3'].map((key) => `${key.toUpperCase()}：${[...(field(key) as HTMLSelectElement).options].map((o, i) => `${i + 1}. ${o.text}`).join('；')}`), '', `当前模拟：Q1 ${selected('q1')} / Q2 ${selected('q2')} / Q3 ${selected('q3')} / Q4 ${field('q4').value.trim() ? '已填写（不导出原文）' : '空白'}`, route].join('\n');
       };
       const loadPreset = () => {
+        field('q4').value = '';
         const preset = presets[field('scenario').value as keyof typeof presets];
         for (const key of ['q1', 'q2', 'q3'] as const) {
           const select = field(key) as HTMLSelectElement;

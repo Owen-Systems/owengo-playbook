@@ -112,6 +112,9 @@ export default defineConfig({
             { label: '手册总览与阅读路径', slug: 'b2b-meta-ads' },
             {
               label: '按问题查找', items: [
+  { label: 'Meta CAPI 回传失败，如何定位断点？', slug: 'b2b-meta-ads/troubleshooting/capi-check' },
+  { label: 'Facebook 加预算后获客成本上升怎么办？', slug: 'b2b-meta-ads/troubleshooting/budget-change' },
+  { label: 'Facebook 广告花不出去钱，先查哪一步？', slug: 'b2b-meta-ads/troubleshooting/no-delivery' },
   {
     "label": "关于 Owen 与核验方法",
     "slug": "about"
@@ -148,7 +151,7 @@ export default defineConfig({
             {
               label: '版本更新日志（Changelog）',
               slug: 'b2b-meta-ads/changelog',
-              badge: { text: 'V0.2.0', variant: 'note' },
+              badge: { text: 'V0.3.0', variant: 'note' },
             },
             {
               label: '核心实战（7 章）',
@@ -193,7 +196,7 @@ export default defineConfig({
                   slug: 'b2b-meta-ads/templates/01-buyer-persona-matrix',
                 },
                 {
-                  label: '02 国家梯队与必排黑名单清单',
+                  label: '02 国家梯队与地区排除清单',
                   slug: 'b2b-meta-ads/templates/02-country-tiers-blacklist',
                 },
                 {
@@ -239,8 +242,11 @@ export default defineConfig({
               ],
             },
             {
-              label: '在线实战工具（7 款）',
+              label: '在线实战工具（10 款）',
               items: [
+                { label: 'Facebook 广告上线检查表', slug: 'b2b-meta-ads/tools/launch-checklist' },
+                { label: 'UTM 链接生成器', slug: 'b2b-meta-ads/tools/utm-builder' },
+                { label: '外贸销售漏斗与广告回报计算器', slug: 'b2b-meta-ads/tools/funnel-review' },
                 { label: '工具总览与隐私说明', slug: 'b2b-meta-ads/tools' },
                 { label: "询盘质量评分器", slug: "b2b-meta-ads/tools/lead-score" },
                 {

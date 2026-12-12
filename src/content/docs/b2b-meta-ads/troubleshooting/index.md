@@ -17,6 +17,18 @@ description: 从花不出去钱、询盘混杂、表单减少到 WhatsApp 无回
 
 分清没有发出、无法联系与发出未回复，按客户请求准备英文首句。
 
+## [Facebook 广告花不出去钱，先查哪一步？](/b2b-meta-ads/troubleshooting/no-delivery/)
+
+从投放状态、时间、范围到出价，区分没有展示和有展示却没表单。
+
+## [Facebook 加预算后获客成本上升怎么办？](/b2b-meta-ads/troubleshooting/budget-change/)
+
+按展示、点击、提交、合格四步拆解变化，区分销售滞后和实际成本上升。
+
+## [Meta CAPI 回传失败，如何定位断点？](/b2b-meta-ads/troubleshooting/capi-check/)
+
+用一条模拟线索逐段检查入库、销售分级、请求和平台接收结果。
+
 ## 其他投放异常
 
 | 如果出现 | 排查 | 下一步 |

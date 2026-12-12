@@ -7,6 +7,12 @@ description: 记录《外贸 B2B Meta 广告实战指南》每个版本的章节
 
 ---
 
+## V0.3.0（2026-12-13）— 上线前检查、来源标记与销售复盘
+
+- 新增[上线检查表](/b2b-meta-ads/tools/launch-checklist/)、[UTM 生成器](/b2b-meta-ads/tools/utm-builder/)和[销售漏斗](/b2b-meta-ads/tools/funnel-review/)，更新模板 02、04、实验记录模板与第 2 章的地区和语言判断依据。
+- [诊断中心](/b2b-meta-ads/troubleshooting/)增加零消耗、加预算后成本变化、CAPI 回传三个排查流程。修订表单模拟和国家名单工具提示。
+- 优化首页与工具导航，增加手动发布验收、浏览器回归测试及本地搜索数据复盘。没有新增实盘数据。
+
 ## V0.2.0（2026-12-13）— 按问题找答案，按有效询盘算成本
 
 - 改写首页、总览及七章搜索标题，修订第 1 章的数据与算法边界。新增[问题诊断](/b2b-meta-ads/troubleshooting/)、[指标速查](/b2b-meta-ads/glossary/)、[作者与方法](/about/)和[平台核对记录](/b2b-meta-ads/updates/)。

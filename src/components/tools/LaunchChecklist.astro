@@ -1,0 +1,52 @@
+---
+import source from '../../content/docs/b2b-meta-ads/templates/04-launch-preflight-checklist.md?raw';
+const items = source.split(/\r?\n/).filter(line=>/^\| \d\d \|/.test(line))
+  .map(line=>line.split('|').slice(1,4).map(cell=>cell.trim()));
+if (items.length !== 12) throw new Error('模板 04 需要包含 12 条检查项');
+---
+<div class="not-content owen-tool" id="launch">
+  <div class="owen-tool-header">
+    <strong role="status">待核实 12 项</strong>
+    <progress aria-label="已通过项目" max={items.length} value="0"></progress>
+  </div>
+  {items.map(([n,name,rule])=>
+    <div class="launch-row">
+      <label for={'item-'+n}><b>{n}　{name}</b><br/>{rule}</label>
+      <select class="owen-input" id={'item-'+n} data-title={name}>
+        <option>待核实</option><option>已通过</option><option>需整改</option>
+      </select>
+    </div>
+  )}
+  <div class="owen-tool-actions">
+    <button class="owen-btn owen-btn-primary" type="button" data-report>复制交接报告</button>
+    <button class="owen-btn" type="button" data-clear>重新检查</button>
+    <span role="status" data-feedback></span>
+  </div>
+</div>
+<style>
+  .launch-row {display:grid;grid-template-columns:1fr 7.8rem;align-items:center;gap:1rem;padding-block:1rem;border-bottom:1px solid var(--sl-color-hairline)}
+  progress {accent-color:var(--sl-color-accent);max-width:100%}
+  @media(max-width:34rem){.launch-row{grid-template-columns:1fr;gap:.45rem}}
+</style>
+<script>
+  import {copyTextWithFeedback} from '../../scripts/clipboard';
+  const panel=document.querySelector('#launch')!;
+  const fields=Array.from(panel.querySelectorAll('select'));
+  const status=panel.querySelector('strong')!;
+  function render(){
+    const [open,pass,fail]=[0,1,2].map(i=>fields.filter(field=>field.selectedIndex===i).length);
+    status.textContent=pass+' / '+fields.length+' 已通过 · '+fail+' 需整改 · '+open+' 待核实';
+    panel.querySelector('progress')!.value=pass;
+  }
+  panel.addEventListener('change',render);
+  panel.querySelector<HTMLButtonElement>('[data-clear]')!.onclick=()=>{
+    if(fields.some(field=>field.selectedIndex) && !confirm('清空这次的检查结果？')) return;
+    fields.forEach(field=>field.selectedIndex=0);
+    render();
+  };
+  panel.querySelector<HTMLButtonElement>('[data-report]')!.onclick=()=>{
+    const lines=fields.map(field=>field.value+' · '+field.dataset.title);
+    void copyTextWithFeedback(['广告上线检查',status.textContent,...lines].join('\n'),panel.querySelector('[data-feedback]'),'已复制交接报告');
+  };
+  render();
+</script>

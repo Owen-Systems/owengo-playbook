@@ -22,7 +22,7 @@
     <div class="owen-field">
       <label for="cpql-cac-ratio">允许获客成本占毛利比例（%）</label>
       <input id="cpql-cac-ratio" class="owen-input" type="number" min="1" max="100" step="any" value="15" data-input="cacRatio" />
-      <span class="owen-field-hint">常见 B2B 冷启动测试可承受比例通常在 10% ~ 25%。</span>
+      <span class="owen-field-hint">按履约成本、固定费用和需要保留的利润确定比例。</span>
     </div>
 
     <div class="owen-field">
@@ -214,11 +214,11 @@
 
         const [spend, leads, qualified] = batch.map(el=>el.valueAsNumber);
         const hasBatch = batch.some(el=>el.value || el.validity.badInput);
-        const invalid = hasBatch && (batch.some(el=>!el.validity.valid || !Number.isFinite(el.valueAsNumber)) || qualified>leads);
+        const invalid = hasBatch && (batch.some(el=>!el.validity.valid || !Number.isFinite(el.valueAsNumber) || el.valueAsNumber > Number.MAX_SAFE_INTEGER) || qualified>leads);
         save.disabled = copyBtn.disabled = invalid;
         const actual = !hasBatch ? '' : invalid ? '请补齐非负花费及两个整数，合格数不能超过表单数。'
           : '本批 CPL '+(leads ? fmtUsd(spend/leads) : '无表单，留空')+' · CPQL '+(qualified ? fmtUsd(spend/qualified) : '无合格数，留空')+
-            ' · 覆盖广告费至少需要 '+Math.ceil(spend/margin)+' 单';
+            ' · 实际有效率 '+(leads?(100*qualified/leads).toFixed(2)+'%':'—')+' · 覆盖广告费至少需要 '+Math.ceil(spend/margin)+' 单';
         summary.textContent = [
           '仅覆盖广告费的盈亏平衡 CPL '+fmtUsd(margin*closeRate*qualRate/10000)+'，未计固定费用。',
           '敏感性测算：有效率或成单率单独减半时，目标 CPL 均降至 '+fmtUsd(targetCpl/2)+'；两者同时减半为 '+fmtUsd(targetCpl/4)+'。',
@@ -226,6 +226,7 @@
         ].join('\n');
         latestSummary = [
           summary.textContent,
+          ...(hasBatch ? [`本批花费 ${fmtUsd(spend)} | 去重表单 ${leads} | 合格 ${qualified}`] : []),
           '参考阈值（源自初始 SOP 草稿，实盘前需按品类与目标 CPL 校准）',
           '=== OwenGo Playbook · B2B CPQL 与自动化规则参考参数 ===',
           `输入参数：单笔毛利 ${fmtUsd(margin)} | 获客占比 ${cacRatio}% | 合格成单率 ${closeRate}% | 表单有效率 ${qualRate}%`,
