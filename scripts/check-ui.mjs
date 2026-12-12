@@ -5,7 +5,14 @@ import { preview } from 'astro';
 const server = await preview({server:{host:'127.0.0.1',port:4383}});
 let browser;
 try {
-  browser = await chromium.launch({executablePath:process.env.TEST_BROWSER});
+  try {
+    browser = await chromium.launch({executablePath:process.env.TEST_BROWSER});
+  } catch(error) {
+    // Local-only fallback. Playwright starts Chrome with a disposable profile.
+    if(process.env.CI || process.env.TEST_BROWSER || !String(error).includes("Executable doesn't exist")) throw error;
+    console.log('本机未安装匹配的 Chromium，改用独立临时配置的 Chrome。');
+    browser = await chromium.launch({channel:'chrome'});
+  }
   const page = await browser.newPage();
   page.setDefaultTimeout(5000);
   const errors=[];
