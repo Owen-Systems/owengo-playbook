@@ -1,13 +1,15 @@
 ---
-title: 在线实战工具总览（零后端纯静态）
-description: 面向外贸 B2B 投手的 6 款浏览器本地工具，涵盖 CPQL 规则、WhatsApp 预填链接、广告命名、CAPI 与群卡片 JSON、国家梯队与条件表单分支自检。
+title: 外贸广告免费工具｜预算、询盘分级与 WhatsApp
+description: 面向外贸 B2B 投手的 7 款浏览器本地工具，涵盖询盘评分、CPQL 规则、WhatsApp 预填链接、广告命名、CAPI 与群卡片 JSON、国家梯队与条件表单分支自检。
 ---
 
+> 参考阈值（源自初始 SOP 草稿，实盘前需按品类与目标 CPL 校准）。
+
 :::note[运行与隐私说明]
-本工具区全部组件均在你的浏览器本地即时计算，**零后端接口、零数据上传、零外部统计跟踪**，可放心填入真实的订单毛利与手机号进行参数测算和真机测试；生成 CAPI / Webhook 配置时切勿向公开仓库提交真实 Access Token。
+计算在浏览器内完成，不向本站上传输入值。主动打开 WhatsApp 链接会将号码与预填内容交给 WhatsApp。请勿在测试中填写令牌或客户隐私。
 :::
 
-## 已上线工具（V0.1.7 · 共 6 款）
+## 工具清单（V0.2.0 · 共 7 款）
 
 | 工具名称 | 核心用途 | 对应章节 / 模板 |
 | :--- | :--- | :--- |
@@ -17,9 +19,6 @@ description: 面向外贸 B2B 投手的 6 款浏览器本地工具，涵盖 CPQL
 | [**CAPI QualifiedLead 与飞书/企微群卡片 JSON 生成器**](/b2b-meta-ads/tools/capi-payload-builder/) | 生成可直接粘贴进 Make HTTP 模块的 Meta CAPI CRM 请求体与飞书互动卡片 / 企微 Markdown 合法 JSON，含安全提醒与卡片预览 | [第 5 章](/b2b-meta-ads/chapters/05-nocode-capi-loop/) · [模板 10](/b2b-meta-ads/templates/10-make-capi-webhook-blueprint/) · [模板 09](/b2b-meta-ads/templates/09-lead-tracker-capi-sheet/) |
 | [**国家梯队与必排黑名单一键复制器**](/b2b-meta-ads/tools/country-tier-builder/) | 按梯队复制投放、排除名单及 ISO 摘要，核对跨梯队混选、名单冲突、GCC 语言与参考预算 | [第 2 章](/b2b-meta-ads/chapters/02-account-and-sandbox/) · [模板 02](/b2b-meta-ads/templates/02-country-tiers-blacklist/) · [模板 04](/b2b-meta-ads/templates/04-launch-preflight-checklist/) |
 | [**条件表单分支逻辑自检器**](/b2b-meta-ads/tools/form-logic-checker/) | 双场景核对表单基础配置、Q1–Q4 放行与拦截路径，复制自检报告与分支摘要 | [第 4 章](/b2b-meta-ads/chapters/04-conditional-lead-form/) · [模板 08](/b2b-meta-ads/templates/08-conditional-form-and-wa-link/) · [模板 04](/b2b-meta-ads/templates/04-launch-preflight-checklist/) |
+| [询盘质量评分器](/b2b-meta-ads/tools/lead-score/) | 按业务证据判断下一步 | [跟进流程](/b2b-meta-ads/chapters/07-sales-follow-up-sop/) |
 
----
-
-## 后续工具方向
-
-V0.1 规划的交互工具已全部上线，后续工具将按真实实验反馈迭代。
+[下载团队复盘表](/b2b-meta-ads/resources/) · [按问题排查](/b2b-meta-ads/troubleshooting/)

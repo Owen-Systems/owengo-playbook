@@ -7,12 +7,18 @@
     "dev": "astro dev",
     "build": "astro build",
     "verify": "npm run build && node scripts/verify.mjs",
+    "check:live": "node scripts/check-live.mjs",
+    "check:ui": "node scripts/check-ui.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.2",
     "astro": "^7.4.13",
+    "qrcode": "^1.5.4",
     "sharp": "^0.35.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
   }
 }

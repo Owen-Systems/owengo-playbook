@@ -59,7 +59,7 @@ function checkLinks(file, source) {
 
     const target = decoded.slice(1);
     const routeExists = isFile(join('dist', target, 'index.html'));
-    const assetExists = target && !path.endsWith('/') && isFile(join('public', target));
+    const assetExists = target && !path.endsWith('/') && isFile(join('dist', target));
     const isAsset = /^\/(?:downloads|images)\//.test(path)
       || ['/llms.txt', '/og-cover.png', '/favicon.svg'].includes(path);
     // Report the source location only, so a URL containing a secret is never printed.
@@ -148,6 +148,24 @@ if (!version) {
     if (!versionPattern.test(read(file))) errors.push(file + ' 缺少当前发布版本 ' + version);
   }
 }
+
+const listed = new Set([...internalLinks(read('public/llms.txt'))].map(({href})=>href));
+const titles = new Set();
+const sitemap = read('dist/sitemap-0.xml');
+for (const file of walk('dist')) {
+  if (!file.endsWith('index.html')) continue;
+  const route = '/' + relative('dist',file).split(sep).join('/').slice(0,-10);
+  const canonical = 'https://playbook.owengo.space' + route;
+  const html = read(file);
+  const title = html.match(/<title>(.*?)<\/title>/)?.[1];
+  if (!title || titles.has(title)) errors.push(route+' 标题重复或缺失');
+  titles.add(title);
+  if (!listed.has(route) || !sitemap.includes('<loc>'+canonical+'</loc>')) errors.push(route+' 未同步索引');
+  if (!html.includes('rel="canonical" href="'+canonical+'"') || !html.includes('name="description" content="')) errors.push(route+' 元信息不完整');
+  if ((html.match(/<h1\b/g)||[]).length!==1) errors.push(route+' 一级标题数量异常');
+  checkLinks(file,html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'').replace(/href="#/g,'href="'+route+'#'));
+}
+if (!read('dist/rss.xml').includes('owengo-'+version)) errors.push('RSS 未更新');
 
 if (errors.length) {
   console.error(errors.join('\n'));

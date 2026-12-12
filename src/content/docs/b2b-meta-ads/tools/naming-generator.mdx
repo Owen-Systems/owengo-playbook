@@ -1,5 +1,5 @@
 ---
-title: Meta 三层级广告命名生成器
+title: Facebook 广告命名生成器｜系列、广告组与素材
 description: 对齐模板 03 命名规范与切角/格式/载体词典，一键生成并复制 Campaign、Ad Set、Ad 标准名称与电子表格行。
 ---
 
@@ -19,3 +19,7 @@ import NamingGenerator from '../../../../components/tools/NamingGenerator.astro'
 2. **按层级保留切角代码**：Ad Set 保留完整代码（如 `ANG1-Factory`、`ANG2-Feature`），Ad 使用短前缀（如 `ANG1-VID-01`、`ANG2-VID-01`）。同一切角按短前缀聚合。
 3. **测试期固定 `NewPost`，放量期强制切为 `PostID-xxx`**：参考 [第 6 章（Post ID 提取与 CBO 常青池）](/b2b-meta-ads/chapters/06-scaling-and-risk-rules/)，胜出素材迁入 CBO 后务必在名称尾部明确标注已提取的真实 `PostID`，防止误新建贴丢失历史赞评权重。
 4. **不要在生产命名里留用示意占位值**：按钮里的 `Desk`、`FactoryMOQ50` 与 `982341234567890` 均为配置示范，上线前请替换为真实产品线与从 Meta 后台提取到的真实 Post ID。
+
+## 新版本素材要沿用旧名吗？
+
+保留市场和产品字段，更新切角或版本字段。先复制一行到团队表格，检查按分隔符拆列后能否定位原素材。

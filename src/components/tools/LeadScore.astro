@@ -1,0 +1,41 @@
+---
+const fields = [
+  ['采购用途','批发或生产','项目试样','个人自用'],
+  ['规格或应用','已明确','不匹配'],
+  ['采购数量或试样计划','已明确','未达现有供货条件'],
+  ['下一步时间','已明确','还没有计划'],
+  ['联系许可','已确认','已拒绝'],
+];
+---
+<div class="owen-tool not-content" id="assessment">
+  <div class="owen-field-grid">
+    {fields.map(([name,...items])=><div class="owen-field">
+      <label>{name}<select class="owen-input"><option>待核实</option>
+      {items.map(item=><option>{item}</option>)}</select></label>
+    </div>)}
+  </div>
+  <p class="owen-code-box" role="status"></p>
+  <button class="owen-btn" type="button">清空选择</button>
+</div>
+<script>
+  const panel = document.querySelector('#assessment')!;
+  const fields = Array.from(panel.querySelectorAll('select'));
+  function assess() {
+    const [use, spec, qty, date, consent] = fields.map(el=>el.selectedIndex);
+    const score = Number(use === 1 || use === 2) + [spec,qty,date,consent].filter(v=>v===1).length;
+    const next = consent===2 ? '停止联系，记录拒绝状态。'
+      : use===3 ? '个人自用，移出批发队列。'
+      : consent!==1 ? '先在原记录核实授权，不主动发送消息。'
+      : !use ? '确认用途：Is this for resale, production or testing?'
+      : spec===2 ? '规格冲突，转技术复核，暂缓报价。'
+      : !spec ? '补充规格：Which specification matters most?'
+      : qty===2 ? '复核供货条件和试样例外，暂缓批量报价。'
+      : !qty ? '确认数量：How many units do you need for the first run?'
+      : date!==1 ? '确认时间：When will you review the proposal?'
+      : use===2 ? '安排试样评审，确认验证标准与批产节点。' : '交销售核实报价条件，记录负责人和下次跟进日期。';
+    panel.querySelector('p')!.textContent = '采购信息 '+score+' / 5 · '+next;
+  }
+  panel.addEventListener('change',assess);
+  panel.querySelector('button')!.onclick=()=>{fields.forEach(el=>el.selectedIndex=0); assess()};
+  assess();
+</script>

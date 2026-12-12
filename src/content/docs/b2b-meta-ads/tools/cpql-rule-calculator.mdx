@@ -1,13 +1,15 @@
 ---
-title: B2B CPQL 算账与自动化规则阈值计算器
-description: 依据单笔平均毛利、获客占比、成单率与条件表单有效率，实时换算目标 CPQL、CPL 上限及 Meta Automated Rules 止损/加减预算阈值。
+title: 外贸广告获客成本计算器｜CPL、CPQL 与盈亏平衡
+description: 输入单笔毛利与成单假设，反推预算上限，比较表单有效率变化，复核同批询盘并下载测算摘要。
 ---
+
+> 参考阈值（源自初始 SOP 草稿，实盘前需按品类与目标 CPL 校准）。
 
 import CpqlRuleCalculator from '../../../../components/tools/CpqlRuleCalculator.astro';
 
 > 关联正文：[第 1 章（算账模型）](/b2b-meta-ads/chapters/01-algorithm-and-mindset/) ｜ [第 6 章（CBO 放量与 3 套自动化规则）](/b2b-meta-ads/chapters/06-scaling-and-risk-rules/) ｜ [模板 11（规则参数表）](/b2b-meta-ads/templates/11-automated-rules-and-reporting/)
 
-不要直接照抄指南草稿里的 `$45 / $35 / $50` 示例美元阈值——不同行业客单毛利和转化率差异极大。输入你自家产线的**单笔毛利、可承受获客占比、成单率与条件表单有效率**，即可立即算出适合自己账户的风控参考线。
+用自己的毛利和销售数据替换演示值。选填批次可核算实际成本。
 
 <CpqlRuleCalculator />
 
@@ -23,3 +25,7 @@ import CpqlRuleCalculator from '../../../../components/tools/CpqlRuleCalculator.
 - 预设按钮中的数字仅为**演示占位情景（非实盘基准）**，上线前请务必替换为企业自身的真实平均毛利与销售成单数据；
 - 若企业主营超长周期非标设备（成交周期超过 3–6 个月），建议先按保守成单率估算 Target CPQL，待跑满 1 个完整跟进周期后再做复盘校准。
 :::
+
+## 盈亏平衡和目标成本为什么不同？
+
+盈亏平衡线假设毛利全部用来支付广告费。目标成本只使用指定占比，为其他费用留出空间。若实际有效率为零，直接查看批次结果，不用假设值替代。[排查低价无订单](/b2b-meta-ads/troubleshooting/low-cpl/)

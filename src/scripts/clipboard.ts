@@ -56,5 +56,6 @@ export async function copyTextWithFeedback(
       feedbackTimers.delete(statusEl);
     }, 2500));
   }
+  if (copied) document.dispatchEvent(new Event('playbook:copied'));
   return copied;
 }

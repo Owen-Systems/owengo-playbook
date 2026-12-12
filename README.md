@@ -1,6 +1,6 @@
 # OwenGo Playbook — Owen 的出海实战活文档（Living Playbook）
 
-> **当前版本：`V0.1.7`（2026-12-02）** ｜ **Owen Systems 出品 · Owen 主理**
+> **当前版本：`V0.2.0`（2026-12-13）** ｜ **Owen Systems 出品 · Owen 主理**
 >
 > **Owen 主站**：[https://owengo.space](https://owengo.space) ｜ **在线文档**：[https://playbook.owengo.space](https://playbook.owengo.space) ｜ **GitHub**：[Owen-Systems/owengo-playbook](https://github.com/Owen-Systems/owengo-playbook)
 >
@@ -23,7 +23,7 @@
 | **第一册总览** | `src/content/docs/b2b-meta-ads/index.md` | `/b2b-meta-ads/` | 《外贸 B2B Meta 广告实战指南》总目录与阅读索引 |
 | **核心实战（7 章）** | `src/content/docs/b2b-meta-ads/chapters/` | `/b2b-meta-ads/chapters/` | 第 1 章底层重构（含适用边界与 CPQL 算账模型）→ 第 2 章国家梯队与合规防封 → 第 3 章前 3 秒防 C 端素材 → 第 4 章条件逻辑表单（样板章）→ 第 5 章 Make/飞书 + CAPI 闭环 → 第 6 章 CBO 放量与风控 → 第 7 章业务承接与 48h 分级 |
 | **配套模板库（12 份）** | `src/content/docs/b2b-meta-ads/templates/` | `/b2b-meta-ads/templates/` | 覆盖买家画像、国家黑名单、命名生成器、上线自检、中英文视频脚本、B-Roll 清单、文案库、跨品类条件表单与 WA 链接、询盘管理表、海外/国内双栈 Make/CAPI 蓝图、自动化规则、WhatsApp 破冰与分级 SLA |
-| **在线实战工具（6 款）** | `src/content/docs/b2b-meta-ads/tools/` | `/b2b-meta-ads/tools/` | CPQL 与规则阈值计算器、WhatsApp 预填链接生成器、三层级广告命名生成器、CAPI 与飞书/企微群卡片 JSON 生成器、国家梯队与必排黑名单一键复制器（`/b2b-meta-ads/tools/country-tier-builder/`）、[条件表单分支逻辑自检器](/b2b-meta-ads/tools/form-logic-checker/) |
+| **在线实战工具（7 款）** | `src/content/docs/b2b-meta-ads/tools/` | `/b2b-meta-ads/tools/` | 询盘质量评分器、CPQL 与规则阈值计算器、WhatsApp 预填链接生成器、三层级广告命名生成器、CAPI 与飞书/企微群卡片 JSON 生成器、国家梯队与必排黑名单一键复制器（`/b2b-meta-ads/tools/country-tier-builder/`）、[条件表单分支逻辑自检器](/b2b-meta-ads/tools/form-logic-checker/) |
 | **脱敏实战实验区** | `src/content/docs/b2b-meta-ads/experiments/` | `/b2b-meta-ads/experiments/` | 沉淀带 `[Observed]` 标签与严格脱敏处理的实盘 A/B 对照实验（已备好 `EXP` 标准实验记录模板） |
 | **版本更新日志** | `src/content/docs/b2b-meta-ads/changelog.md` | `/b2b-meta-ads/changelog/` | 追踪每次 SOP 修订、新增模板与实验结论的版本演进 |
 
@@ -72,3 +72,10 @@ npm run preview
 - **Owen 主站 / 项目总览**：[https://owengo.space](https://owengo.space)（主理人介绍与联络方式统一收口于此）
 - **追踪更新**：欢迎在 [GitHub 仓库](https://github.com/Owen-Systems/owengo-playbook) 点击 **Star** 订阅后续实盘更新。
 - **纠错与交流**：欢迎提交 [GitHub Issue](https://github.com/Owen-Systems/owengo-playbook/issues) 或参照 [`AGENTS.md`](./AGENTS.md) 发起 Pull Request。
+
+## 版本验收与增长复盘
+
+- 本地执行 npm run verify，再执行 npx playwright install chromium --only-shell 和 npm run check:ui。后者检查站点地图内全部页面的桌面及移动宽度、H1 与图片替代文字，并测试预算边界、二维码下载与询盘分级。
+- 发布后执行 npm run check:live。逐页比较站点地图、版本、标题和规范地址，核验 RSS。线上检查失败时先核对实际绑定域名的 Cloudflare 项目、分支与发布日志，勿在其他账号创建同名项目。
+- 每月使用 Search Console 比较最近两个完整的 28 天。按品牌与非品牌查询分开记录展示、点击、CTR、平均位置、获得点击的页面及索引排除原因。新页面记录首个完整窗口，样本不足不推断趋势。按实际查询选择下一轮诊断题，避免重复建页。
+- 浏览器内的 playbook:action 事件仅含 group 与 action。区分工具首次交互、工具入口点击、复制成功、代码复制点击、下载点击和联络入口点击，不记录输入值或具体链接。未接收集服务，不能据此统计全站人数。点击不代表文件保存或咨询完成。

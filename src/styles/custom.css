@@ -471,3 +471,22 @@ img[src="/images/b2b-meta-loop.svg"] {
   font-size: 0.8125rem;
   font-weight: 600;
 }
+
+.owen-tool [hidden] { display:none !important; }
+.owen-tool .owen-field-grid {
+  display:grid;
+  gap:1rem;
+  grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr));
+  margin-block:1rem;
+}
+.owen-field-grid label { display:grid; gap:.4rem; min-width:0; }
+.owen-tool [data-analysis] { white-space:pre-line; }
+.owen-tool [data-qr] { margin-block:1rem; }
+.owen-tool [data-qr] img { margin-bottom:.75rem; }
+.owen-tool :is(input,textarea,select) { font-size:1rem; min-width:0; max-width:100%; }
+.hero .tagline { text-wrap:pretty; }
+@media(max-width:40rem) {
+  .hero { padding-block:1.25rem; }
+  .hero h1 { font-size:2rem; }
+  .owen-tool { overflow-wrap:anywhere; }
+}

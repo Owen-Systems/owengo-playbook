@@ -15,7 +15,7 @@
   <div class="owen-tool-grid">
     <div class="owen-field">
       <label for="cpql-margin">单笔成交平均毛利（USD）</label>
-      <input id="cpql-margin" class="owen-input" type="number" min="1" step="any" value="2500" data-input="margin" />
+      <input id="cpql-margin" class="owen-input" type="number" min="1" max="10000000" step="any" value="2500" data-input="margin" />
       <span class="owen-field-hint">非订单总金额，请填扣除货值与基本履约成本后的真实毛利。</span>
     </div>
 
@@ -27,7 +27,7 @@
 
     <div class="owen-field">
       <label for="cpql-close-rate">合格 B 端 → 最终成单率（%）</label>
-      <input id="cpql-close-rate" class="owen-input" type="number" min="0.5" max="100" step="any" value="10" data-input="closeRate" />
+      <input id="cpql-close-rate" class="owen-input" type="number" min="0.1" max="100" step="any" value="10" data-input="closeRate" />
       <span class="owen-field-hint">即每跟进 10 个“有效 B 端”最终能签下多少单（如 10%）。</span>
     </div>
 
@@ -38,6 +38,13 @@
     </div>
   </div>
 
+  <div class="owen-section-title">可选 · 复核同一批次的成本</div>
+  <div class="owen-field-grid">
+    <label>广告花费（美元）<input class="owen-input" data-batch type="number" min="0" step="any" /></label>
+    <label>去重表单数<input class="owen-input" data-batch type="number" min="0" /></label>
+    <label>合格数<input class="owen-input" data-batch type="number" min="0" /></label>
+  </div>
+  <div class="owen-code-box" data-analysis role="status"></div>
   <div class="owen-kpi-grid">
     <div class="owen-kpi-card">
       <div class="owen-kpi-label">单笔最高可承受获客成本（Max CAC）</div>
@@ -58,7 +65,7 @@
     </div>
   </div>
 
-  <p class="owen-field-hint" data-out="inputHint" role="status" hidden>请输入完整的数值以实时计算。当前保留上次计算结果。</p>
+  <p class="owen-field-hint" data-out="inputHint" role="status" hidden>请检查数值范围。毛利 1–10000000，获客占比与有效率 1–100%，成单率 0.1–100%。</p>
   <div class="owen-alert" data-out="guardrail" hidden></div>
 
   <div class="owen-section-title">冷启动预算与 Meta 后台 3 套 Automated Rules 换算参考</div>
@@ -111,6 +118,7 @@
   </p>
 
   <div class="owen-tool-actions">
+    <button type="button" class="owen-btn" data-save>下载测算摘要</button>
     <button type="button" class="owen-btn owen-btn-primary" data-action="copy">一键复制当前参数与规则摘要</button>
     <span class="owen-copy-status" data-out="copyStatus" aria-live="polite"></span>
   </div>
@@ -155,29 +163,27 @@
 
       let latestSummary = '';
 
-      const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
-
-      const fmtUsd = (val) => {
-        if (val >= 100) return '$' + Math.round(val).toLocaleString('en-US');
-        return '$' + val.toFixed(1);
-      };
-
-      const round10 = (val) => Math.ceil(val / 10) * 10;
+      const batch = Array.from(root.querySelectorAll('[data-batch]'));
+      const summary = root.querySelector('[data-analysis]');
+      const save = root.querySelector('[data-save]');
+      const fmtUsd = val => val > 0 && val < 0.01 ? '<$0.01' : '$'+val.toFixed(2);
+      const round10 = val => Math.ceil(val / 10) * 10;
 
       const recalc = () => {
-        const incomplete = Object.values(inputs).some((input) => !Number.isFinite(input.valueAsNumber));
+        const incomplete = Object.values(inputs).some((input) => !input.validity.valid || !Number.isFinite(input.valueAsNumber));
         inputHint.hidden = !incomplete;
-        copyBtn.disabled = incomplete;
+        save.disabled = copyBtn.disabled = incomplete;
+        root.querySelectorAll('.owen-kpi-grid,.owen-table-wrap,[data-analysis]').forEach(el=>el.hidden=incomplete);
         if (incomplete) {
           outs.guardrail.hidden = true;
           outs.copyStatus.textContent = '';
           return;
         }
 
-        const margin = clamp(inputs.margin.valueAsNumber, 1, 10000000);
-        const cacRatio = clamp(inputs.cacRatio.valueAsNumber, 1, 100);
-        const closeRate = clamp(inputs.closeRate.valueAsNumber, 0.1, 100);
-        const qualRate = clamp(inputs.qualRate.valueAsNumber, 1, 100);
+        const margin = inputs.margin.valueAsNumber;
+        const cacRatio = inputs.cacRatio.valueAsNumber;
+        const closeRate = inputs.closeRate.valueAsNumber;
+        const qualRate = inputs.qualRate.valueAsNumber;
 
         const maxCac = margin * (cacRatio / 100);
         const targetCpql = maxCac * (closeRate / 100);
@@ -206,15 +212,21 @@
         outs.rule3.textContent = `Last 3d CPL > ${fmtUsd(degradeCpl)} (1.45× CPL) AND Spend > ${fmtUsd(degradeSpend)}`;
         outs.rule3Action.textContent = `每日预算 -15%（参考下限 $${degradeMinCap}，每日至多 1 次）`;
 
-        if (targetCpl < 8) {
-          outs.guardrail.hidden = false;
-          outs.guardrail.textContent =
-            `边界提示：当前反推的 Target CPL 为 ${fmtUsd(targetCpl)}。在 Tier 1 欧美 B2B 市场搭配高意向条件表单时，通常较难长期维持低于 $8 的表观 CPL；建议核对是否低估了单笔毛利、或提高首单起订量（MOQ）。`;
-        } else {
-          outs.guardrail.hidden = true;
-        }
-
+        const [spend, leads, qualified] = batch.map(el=>el.valueAsNumber);
+        const hasBatch = batch.some(el=>el.value || el.validity.badInput);
+        const invalid = hasBatch && (batch.some(el=>!el.validity.valid || !Number.isFinite(el.valueAsNumber)) || qualified>leads);
+        save.disabled = copyBtn.disabled = invalid;
+        const actual = !hasBatch ? '' : invalid ? '请补齐非负花费及两个整数，合格数不能超过表单数。'
+          : '本批 CPL '+(leads ? fmtUsd(spend/leads) : '无表单，留空')+' · CPQL '+(qualified ? fmtUsd(spend/qualified) : '无合格数，留空')+
+            ' · 覆盖广告费至少需要 '+Math.ceil(spend/margin)+' 单';
+        summary.textContent = [
+          '仅覆盖广告费的盈亏平衡 CPL '+fmtUsd(margin*closeRate*qualRate/10000)+'，未计固定费用。',
+          '敏感性测算：有效率或成单率单独减半时，目标 CPL 均降至 '+fmtUsd(targetCpl/2)+'；两者同时减半为 '+fmtUsd(targetCpl/4)+'。',
+          actual
+        ].join('\n');
         latestSummary = [
+          summary.textContent,
+          '参考阈值（源自初始 SOP 草稿，实盘前需按品类与目标 CPL 校准）',
           '=== OwenGo Playbook · B2B CPQL 与自动化规则参考参数 ===',
           `输入参数：单笔毛利 ${fmtUsd(margin)} | 获客占比 ${cacRatio}% | 合格成单率 ${closeRate}% | 表单有效率 ${qualRate}%`,
           `测算结果：Max CAC = ${fmtUsd(maxCac)} | Target CPQL = ${fmtUsd(targetCpql)} | Target CPL = ${fmtUsd(targetCpl)}`,
@@ -227,7 +239,7 @@
         ].join('\n');
       };
 
-      Object.values(inputs).forEach((el) => {
+      [...batch, ...Object.values(inputs)].forEach((el) => {
         el.addEventListener('input', recalc);
       });
 
@@ -243,8 +255,15 @@
         });
       });
 
+      save.onclick=()=>{
+        const a=document.createElement('a');
+        a.href=URL.createObjectURL(new Blob([latestSummary],{type:'text/plain;charset=utf-8'}));
+        a.download='budget.txt';
+        a.click();
+        setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+      };
       copyBtn.addEventListener('click', () => {
-        copyTextWithFeedback(latestSummary, outs.copyStatus, '???????', '??????????????');
+        copyTextWithFeedback(latestSummary, outs.copyStatus, '已复制测算摘要', '复制失败，请手动复制');
       });
 
       recalc();

@@ -1,6 +1,6 @@
 ---
-title: 第 6 章：科学放量与夜间风控——从 ABO 测试到 CBO 常青池
-description: 掌握 48–72 小时赛马裁决、Post ID 提取与 Use Existing Post 社交证明锁定、CBO 常青放量池架构及 3 套 Automated Rules 风控规则。
+title: Facebook 广告如何加预算与设置自动规则？｜第 6 章
+description: 核对 ABO 测试、Post ID 兼容性与 CBO 预算，在启用自动止损前检查样本和销售延迟。
 ---
 
 ## 一、老板 30 秒决策框（TL;DR）

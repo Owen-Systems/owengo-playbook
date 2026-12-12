@@ -3,6 +3,8 @@ title: 11 赛马止损决策表、自动化规则与 B2B 数据列
 description: 对应第 6 章：48–72 小时 ABO 赛马判定、3 套 Meta Automated Rules 完整参数及 B2B 自定义审计报表列。
 ---
 
+> 参考阈值（源自初始 SOP 草稿，实盘前需按品类与目标 CPL 校准）。
+
 > 对应章节：[第 6 章：科学放量与夜间风控——从 ABO 测试到 CBO 常青池](/b2b-meta-ads/chapters/06-scaling-and-risk-rules/) ｜ 在线工具：[CPQL 与自动化规则阈值计算器](/b2b-meta-ads/tools/cpql-rule-calculator/) ｜ 状态：SOP 已就绪（源自附件草稿 A.2 & A.4）
 
 :::caution[参考阈值校准提示]

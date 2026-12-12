@@ -16,7 +16,11 @@ const description =
 
 const volumePath = '/b2b-meta-ads/';
 const volumeTitle = '第一册：《外贸 B2B Meta 广告实战指南》';
+const section = pathname.split('/')[2];
+const cover = new URL(['tools','templates','chapters','troubleshooting'].includes(section)
+  ? '/images/share-'+section+'.png' : '/og-cover.png',canonicalUrl);
 const sectionCrumbs = {
+  troubleshooting: ['问题诊断中心', '/b2b-meta-ads/troubleshooting/'],
   chapters: ['核心实战', '/b2b-meta-ads/#一核心实战7-章'],
   templates: ['配套模板库', '/b2b-meta-ads/templates/'],
   tools: ['在线实战工具', '/b2b-meta-ads/tools/'],
@@ -98,5 +102,10 @@ if (!isHome && !is404) {
 ---
 
 <Default />
+<meta property="og:image" content={cover.href} />
+<meta name="twitter:image" content={cover.href} />
+<script>
+  import '../scripts/activity';
+</script>
 {pageSchema && <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />}
 {breadcrumbs && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />}

@@ -7,9 +7,11 @@
     <span class="owen-tool-badge">本地编码生成 · 自动剥离 + 号与空格</span>
     <div class="owen-tool-presets">
       <span class="owen-tool-presets-label">填入预设话术：</span>
+      <button type="button" class="owen-btn" data-wa-preset="fair">展会名片</button>
+      <button type="button" class="owen-btn" data-wa-preset="site">网站询价</button>
       <button type="button" class="owen-btn" data-wa-preset="sceneA">场景 A：标准批发 / OEM</button>
       <button type="button" class="owen-btn" data-wa-preset="sceneB">场景 B：工业设备 / 元器件</button>
-      <button type="button" class="owen-btn" data-wa-preset="sales5m">业务 5 分钟破冰快捷回拨</button>
+      <button type="button" class="owen-btn" data-wa-preset="sales5m">销售首联示例</button>
     </div>
   </div>
 
@@ -21,10 +23,10 @@
       type="text"
       inputmode="tel"
       placeholder="例如：+86 138-0013-8000 或 14155550199"
-      value="8613800138000"
+      value=""
       data-wa-input="phone"
     />
-    <span class="owen-field-hint" data-wa-out="phoneHint">已自动清洗为纯数字：8613800138000（请将示例号码替换为你自己的真实号码）</span>
+    <span class="owen-field-hint" data-wa-out="phoneHint">请填写含国际区号的号码。</span>
   </div>
 
   <div class="owen-field">
@@ -47,6 +49,11 @@
     <span class="owen-copy-status" data-wa-out="copyStatus" aria-live="polite"></span>
   </div>
 
+  <div data-qr hidden>
+    <img width="200" height="200" alt="当前 WhatsApp 链接二维码" />
+    <a class="owen-btn" download="whatsapp.png">下载二维码 PNG</a>
+    <p>扫码可读出号码和预填内容。印刷前请用另一台手机测试。</p>
+  </div>
   <div class="owen-section-title">客户手机端 WhatsApp 输入框预填效果预览</div>
   <div class="owen-wa-bubble" data-wa-out="preview"></div>
 
@@ -58,6 +65,7 @@
 </div>
 
 <script>
+  import QRCode from "qrcode";
   import { copyTextWithFeedback } from '../../scripts/clipboard';
 
   function initWaTools() {
@@ -66,6 +74,8 @@
       root.setAttribute('data-bound', 'true');
 
       const presets = {
+        fair: 'Hi, we met at the trade fair. Could you send the product catalog?',
+        site: 'Hi, I found your website. Could you quote the following model and quantity? ',
         sceneA:
           'Hi, I just submitted the B2B form on Facebook. Please send me the 2026 Wholesale Catalog and MOQ Price List. My company name is: ',
         sceneB:
@@ -97,7 +107,7 @@
         const msgLen = msg.length;
 
         const warnings = [];
-        const isLenValid = digits.length >= 8 && digits.length <= 15;
+        const isLenValid = /^[1-9]\d{7,14}$/.test(digits) && /^\+?[\d ()-]+$/.test(phoneEl.value.trim());
 
         if (!digits) {
           phoneHintEl.textContent = '请输入包含国际区号的纯数字手机号（例如中国 86138...，美国 1415...）。';
@@ -108,7 +118,7 @@
             warnings.push('检测到号码以 0 开头：wa.me 链接必须使用国际区号开头（如中国用 86、英国用 44），且不能保留前导 0。');
           }
           if (!isLenValid) {
-            warnings.push(`当前清洗后为 ${digits.length} 位数字，国际标准手机号含区号通常为 8–15 位，请核对是否漏掉区号。`);
+            warnings.push('请检查国际区号、前导零与非法字符，仅支持 8–15 位数字和常见分隔符。');
           }
         }
 
@@ -129,6 +139,10 @@
           warnEl.hidden = true;
         }
 
+        const qr = root.querySelector('[data-qr]');
+        qr.hidden = true;
+        qr.querySelector('a').removeAttribute('href');
+        qr.querySelector('img').removeAttribute('src');
         if (isLenValid) {
           const base = `https://wa.me/${digits}`;
           currentUrl = msg.trim().length > 0 ? `${base}?text=${encodeURIComponent(msg)}` : base;
@@ -136,6 +150,17 @@
           testOpenEl.setAttribute('href', currentUrl);
           testOpenEl.removeAttribute('aria-disabled');
           copyUrlBtn.disabled = false;
+          const value = currentUrl;
+          QRCode.toDataURL(value,{width:768, margin:4}).then(png=>{
+            if (currentUrl !== value) return;
+            qr.querySelector('img').src = png;
+            qr.querySelector('a').href = png;
+            qr.hidden = false;
+          }).catch(()=>{
+            if (currentUrl !== value) return;
+            warnEl.hidden = false;
+            warnEl.textContent = '二维码生成失败，请缩短预填内容。';
+          });
         } else {
           currentUrl = '';
           urlEl.textContent = '请输入 8–15 位含国际区号的有效手机号以生成链接';

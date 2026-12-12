@@ -3,7 +3,6 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
 const siteUrl = 'https://playbook.owengo.space';
-const ogImageUrl = `${siteUrl}/og-cover.png`;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -53,6 +52,7 @@ export default defineConfig({
       },
       favicon: '/favicon.svg',
       head: [
+        { tag:'link', attrs:{ rel:'alternate', type:'application/rss+xml', title:'版本订阅', href:'/rss.xml' } },
         {
           tag: 'link',
           attrs: {
@@ -62,13 +62,7 @@ export default defineConfig({
             title: 'LLMs.txt',
           },
         },
-        {
-          tag: 'meta',
-          attrs: {
-            property: 'og:image',
-            content: ogImageUrl,
-          },
-        },
+
         {
           tag: 'meta',
           attrs: {
@@ -90,13 +84,7 @@ export default defineConfig({
             content: 'summary_large_image',
           },
         },
-        {
-          tag: 'meta',
-          attrs: {
-            name: 'twitter:image',
-            content: ogImageUrl,
-          },
-        },
+
         {
           tag: 'script',
           attrs: {
@@ -123,19 +111,54 @@ export default defineConfig({
           items: [
             { label: '手册总览与阅读路径', slug: 'b2b-meta-ads' },
             {
+              label: '按问题查找', items: [
+  {
+    "label": "关于 Owen 与核验方法",
+    "slug": "about"
+  },
+  {
+    "label": "指标速查",
+    "slug": "b2b-meta-ads/glossary"
+  },
+  {
+    "label": "平台变化核对",
+    "slug": "b2b-meta-ads/updates"
+  },
+  {
+    "label": "表格下载",
+    "slug": "b2b-meta-ads/resources"
+  },
+  {
+    "label": "问题诊断中心",
+    "slug": "b2b-meta-ads/troubleshooting"
+  },
+  {
+    "label": "Facebook 广告询盘质量差，怎么筛掉个人买家？",
+    "slug": "b2b-meta-ads/troubleshooting/lead-quality"
+  },
+  {
+    "label": "Facebook 表单成本低，为什么没订单？",
+    "slug": "b2b-meta-ads/troubleshooting/low-cpl"
+  },
+  {
+    "label": "Facebook 表单客户不回复 WhatsApp 怎么办？",
+    "slug": "b2b-meta-ads/troubleshooting/no-reply"
+  }
+] },
+            {
               label: '版本更新日志（Changelog）',
               slug: 'b2b-meta-ads/changelog',
-              badge: { text: 'V0.1.7', variant: 'note' },
+              badge: { text: 'V0.2.0', variant: 'note' },
             },
             {
               label: '核心实战（7 章）',
               items: [
                 {
-                  label: '01 底层重构与算法真相',
+                  label: '01 询盘质量与获客成本',
                   slug: 'b2b-meta-ads/chapters/01-algorithm-and-mindset',
                 },
                 {
-                  label: '02 防跑偏基建与冷启动沙盒',
+                  label: '02 投放国家与冷启动',
                   slug: 'b2b-meta-ads/chapters/02-account-and-sandbox',
                 },
                 {
@@ -147,7 +170,7 @@ export default defineConfig({
                   slug: 'b2b-meta-ads/chapters/04-conditional-lead-form',
                 },
                 {
-                  label: '05 零代码闭环：秒级推送与 CAPI',
+                  label: '05 飞书通知与 CAPI 回传',
                   slug: 'b2b-meta-ads/chapters/05-nocode-capi-loop',
                 },
                 {
@@ -216,9 +239,10 @@ export default defineConfig({
               ],
             },
             {
-              label: '在线实战工具（6 款）',
+              label: '在线实战工具（7 款）',
               items: [
                 { label: '工具总览与隐私说明', slug: 'b2b-meta-ads/tools' },
+                { label: "询盘质量评分器", slug: "b2b-meta-ads/tools/lead-score" },
                 {
                   label: 'CPQL 与自动化规则计算器',
                   slug: 'b2b-meta-ads/tools/cpql-rule-calculator',
