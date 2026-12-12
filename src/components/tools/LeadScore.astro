@@ -15,27 +15,52 @@ const fields = [
     </div>)}
   </div>
   <p class="owen-code-box" role="status"></p>
-  <button class="owen-btn" type="button">清空选择</button>
+  <div class="owen-tool-actions">
+    <button class="owen-btn owen-btn-primary" type="button" data-copy>复制分级结论</button>
+    <button class="owen-btn" type="button" data-reset>清空选择</button>
+    <span class="owen-copy-status" role="status" data-copy-status></span>
+  </div>
 </div>
 <script>
-  const panel = document.querySelector('#assessment')!;
-  const fields = Array.from(panel.querySelectorAll('select'));
-  function assess() {
-    const [use, spec, qty, date, consent] = fields.map(el=>el.selectedIndex);
-    const score = Number(use === 1 || use === 2) + [spec,qty,date,consent].filter(v=>v===1).length;
-    const next = consent===2 ? '停止联系，记录拒绝状态。'
-      : use===3 ? '个人自用，移出批发队列。'
-      : consent!==1 ? '先在原记录核实授权，不主动发送消息。'
-      : !use ? '确认用途：Is this for resale, production or testing?'
-      : spec===2 ? '规格冲突，转技术复核，暂缓报价。'
-      : !spec ? '补充规格：Which specification matters most?'
-      : qty===2 ? '复核供货条件和试样例外，暂缓批量报价。'
-      : !qty ? '确认数量：How many units do you need for the first run?'
-      : date!==1 ? '确认时间：When will you review the proposal?'
-      : use===2 ? '安排试样评审，确认验证标准与批产节点。' : '交销售核实报价条件，记录负责人和下次跟进日期。';
-    panel.querySelector('p')!.textContent = '采购信息 '+score+' / 5 · '+next;
+  import {copyTextWithFeedback} from '../../scripts/clipboard';
+  function initLeadScore() {
+    document.querySelectorAll<HTMLElement>('#assessment').forEach((panel) => {
+      if (panel.getAttribute('data-bound') === 'true') return;
+      panel.setAttribute('data-bound', 'true');
+
+      const fields = Array.from(panel.querySelectorAll('select'));
+      const summaryEl = panel.querySelector('p')!;
+      const copyStatusEl = panel.querySelector<HTMLElement>('[data-copy-status]');
+
+      function assess() {
+        const [use, spec, qty, date, consent] = fields.map(el=>el.selectedIndex);
+        const score = Number(use === 1 || use === 2) + [spec,qty,date,consent].filter(v=>v===1).length;
+        const next = consent===2 ? '停止联系，记录拒绝状态。'
+          : use===3 ? '个人自用，移出批发队列。'
+          : consent!==1 ? '先在原记录核实授权，不主动发送消息。'
+          : !use ? '确认用途：Is this for resale, production or testing?'
+          : spec===2 ? '规格冲突，转技术复核，暂缓报价。'
+          : !spec ? '补充规格：Which specification matters most?'
+          : qty===2 ? '复核供货条件和试样例外，暂缓批量报价。'
+          : !qty ? '确认数量：How many units do you need for the first run?'
+          : date!==1 ? '确认时间：When will you review the proposal?'
+          : use===2 ? '安排试样评审，确认验证标准与批产节点。' : '交销售核实报价条件，记录负责人和下次跟进日期。';
+        summaryEl.textContent = '采购信息 '+score+' / 5 · '+next;
+      }
+
+      panel.addEventListener('change', assess);
+      panel.querySelector<HTMLButtonElement>('[data-reset]')!.onclick = () => {
+        fields.forEach(el => { el.selectedIndex = 0; });
+        assess();
+      };
+      panel.querySelector<HTMLButtonElement>('[data-copy]')!.onclick = () => {
+        const details = fields.map((el) => `${el.labels?.[0]?.textContent?.trim() ?? ''}：${el.value}`);
+        const text = ['=== B2B 询盘分级核验摘要 ===', summaryEl.textContent ?? '', ...details].join('\n');
+        void copyTextWithFeedback(text, copyStatusEl, '已复制分级结论');
+      };
+      assess();
+    });
   }
-  panel.addEventListener('change',assess);
-  panel.querySelector('button')!.onclick=()=>{fields.forEach(el=>el.selectedIndex=0); assess()};
-  assess();
+  initLeadScore();
+  document.addEventListener('astro:page-load', initLeadScore);
 </script>

@@ -1,6 +1,6 @@
 # OwenGo Playbook — Owen 的出海实战活文档（Living Playbook）
 
-> **当前版本：`V0.3.0`（2026-12-13）** ｜ **Owen Systems 出品 · Owen 主理**
+> **当前版本：`V0.3.1`（2026-12-13）** ｜ **Owen Systems 出品 · Owen 主理**
 >
 > **Owen 主站**：[https://owengo.space](https://owengo.space) ｜ **在线文档**：[https://playbook.owengo.space](https://playbook.owengo.space) ｜ **GitHub**：[Owen-Systems/owengo-playbook](https://github.com/Owen-Systems/owengo-playbook)
 >
@@ -17,9 +17,11 @@
 | 模块 | 仓库路径 | 在线路由 | 内容说明 |
 | :--- | :--- | :--- | :--- |
 | **第一册总览** | `src/content/docs/b2b-meta-ads/index.md` | `/b2b-meta-ads/` | 《外贸 B2B Meta 广告实战指南》总目录与阅读索引 |
-| **核心实战（7 章）** | `src/content/docs/b2b-meta-ads/chapters/` | `/b2b-meta-ads/chapters/` | 第 1 章底层重构（含适用边界与 CPQL 算账模型）→ 第 2 章国家梯队与合规防封 → 第 3 章前 3 秒防 C 端素材 → 第 4 章条件逻辑表单（样板章）→ 第 5 章 Make/飞书 + CAPI 闭环 → 第 6 章 CBO 放量与风控 → 第 7 章业务承接与 48h 分级 |
+| **问题诊断中心** | `src/content/docs/b2b-meta-ads/troubleshooting/` | `/b2b-meta-ads/troubleshooting/` | 面向“花不出钱 / 散客多 / 低成本没订单 / WA 不回复 / CAPI 断链 / 加预算成本涨”的 6 篇症状排查指南 |
+| **核心实战（7 章）** | `src/content/docs/b2b-meta-ads/chapters/` | `/b2b-meta-ads/chapters/` | 全员四段式样板结构：第 1 章底层重构与 CPQL → 第 2 章国家梯队与合规防封 → 第 3 章前 3 秒防 C 端素材 → 第 4 章条件逻辑表单 → 第 5 章 Make/飞书 + CAPI 闭环 → 第 6 章 CBO 放量与风控 → 第 7 章业务承接与 48h 分级 |
 | **配套模板库（12 份）** | `src/content/docs/b2b-meta-ads/templates/` | `/b2b-meta-ads/templates/` | 覆盖买家画像、国家黑名单、命名生成器、上线自检、中英文视频脚本、B-Roll 清单、文案库、跨品类条件表单与 WA 链接、询盘管理表、海外/国内双栈 Make/CAPI 蓝图、自动化规则、WhatsApp 破冰与分级 SLA |
-| **在线实战工具（10 款）** | `src/content/docs/b2b-meta-ads/tools/` | `/b2b-meta-ads/tools/` | 上线检查、UTM、销售漏斗、询盘质量评分器、CPQL 与规则阈值计算器、WhatsApp 预填链接生成器、三层级广告命名生成器、CAPI 与飞书/企微群卡片 JSON 生成器、国家梯队与地区排除一键复制器（`/b2b-meta-ads/tools/country-tier-builder/`）、[条件表单分支逻辑自检器](/b2b-meta-ads/tools/form-logic-checker/) |
+| **在线实战工具（10 款）** | `src/content/docs/b2b-meta-ads/tools/` | `/b2b-meta-ads/tools/` | CPQL 与规则阈值计算器、国家梯队与地区排除一键复制器、三层级广告命名生成器、上线 12 项交互检查表、UTM 链接生成器、条件表单分支逻辑自检器、WhatsApp 预填链接与二维码生成器、询盘质量评分器、CAPI 与飞书/企微群卡片 JSON 生成器、外贸销售漏斗与回报计算器 |
+| **参考与表格下载** | `src/content/docs/b2b-meta-ads/{resources,glossary,updates}/` | `/b2b-meta-ads/resources/` | 4 份 UTF-8 CSV 空白跟进/复盘表下载、指标口径速查表、Meta 平台机制核对记录与关于页面 |
 | **脱敏实战实验区** | `src/content/docs/b2b-meta-ads/experiments/` | `/b2b-meta-ads/experiments/` | 沉淀带 `[Observed]` 标签与严格脱敏处理的实盘 A/B 对照实验（已备好 `EXP` 标准实验记录模板） |
 | **版本更新日志** | `src/content/docs/b2b-meta-ads/changelog.md` | `/b2b-meta-ads/changelog/` | 追踪每次 SOP 修订、新增模板与实验结论的版本演进 |
 

@@ -67,12 +67,21 @@
 | `src/content/docs/index.mdx` | 全站首页（主推第一册《外贸 B2B Meta 广告实战指南》，明确当前版本与 `[Observed]` 承诺） |
 | `src/content/docs/b2b-meta-ads/index.md` | 第一册总览页（`/b2b-meta-ads/` 挂载入口与完整阅读地图） |
 | `src/content/docs/b2b-meta-ads/changelog.md` | 第一册版本迭代更新日志（每次实质更新必改） |
-| `src/content/docs/b2b-meta-ads/chapters/` | 第一册 7 大核心实战章节（`01`–`07`，第 4 章为全站四段式样板章） |
+| `src/content/docs/about/` | 主理人说明与资料核验方法（平台资料 / 配置建议 / 实盘观察三分法与勘误入口） |
+| `src/content/docs/b2b-meta-ads/troubleshooting/` | 问题诊断中心（总索引 + 6 篇按症状排查指南：零消耗、询盘质量、低成本无订单、WA 不回复、CAPI 断点、加预算成本） |
+| `src/content/docs/b2b-meta-ads/chapters/` | 第一册 7 大核心实战章节（`01`–`07`，第 2–7 章均按四段式样板章结构维护） |
 | `src/content/docs/b2b-meta-ads/templates/` | 第一册 12 份开箱即用 SOP 模板（`index.md` + `01`–`12`） |
-| `src/components/Head.astro` | Starlight `<head>` 覆盖组件：为文档页与在线工具页注入页面级 JSON-LD（`TechArticle` / `WebApplication`） |
-| `src/components/tools/` | 零后端纯前端交互工具 Astro 组件（Client-side 计算与链接编码） |
-| `src/content/docs/b2b-meta-ads/tools/` | 第一册在线实战工具区（`/b2b-meta-ads/tools/` 挂载入口与各工具页） |
+| `src/content/docs/b2b-meta-ads/resources/` | 表格下载中心（4 份 UTF-8 with BOM CSV 空白跟进/复盘模板说明） |
+| `src/content/docs/b2b-meta-ads/glossary/` | Facebook / Meta 广告核心指标口径速查表（CPM / CTR / CPL / CPQL / CAC / ROAS） |
+| `src/content/docs/b2b-meta-ads/updates/` | 平台机制与后台选项变化核对记录 |
+| `src/components/Head.astro` | Starlight `<head>` 覆盖组件：注入动态分享图、本地行为事件、页面级 JSON-LD（`TechArticle` / `WebApplication` / `BreadcrumbList`） |
+| `src/components/tools/` | 零后端纯前端交互工具 Astro 组件（共 10 款，Client-side 计算、自检、二维码与链接编码） |
+| `src/content/docs/b2b-meta-ads/tools/` | 第一册在线实战工具区（`/b2b-meta-ads/tools/` 挂载入口与 10 款工具页） |
 | `src/content/docs/b2b-meta-ads/experiments/` | 第一册脱敏实战实验区（规范说明 + `exp-template.md` + 后续 `[Observed]` 实验记录） |
-| `public/downloads/` | 静态可下载配套模板文件（如标准 UTF-8 CSV 询盘表头模板） |
+| `src/pages/rss.xml.ts` | 由 `changelog.md` 生成的版本订阅 RSS Feed（`/rss.xml`） |
+| `src/scripts/` | 前端共享模块（`clipboard.ts` 复制反馈、`activity.ts` 本地粗粒度事件派发） |
+| `scripts/` | 工程与发布脚本（`verify.mjs` 静态校验、`check-ui.mjs` Playwright 全站与交互测试、`check-live.mjs` 线上验收、`release.mjs` 人工审批发布、`search_review.py` GSC 复盘） |
+| `public/downloads/` | 静态可下载配套模板文件（4 份 UTF-8 with BOM CSV 空白表） |
+| `public/images/` | 架构图与分区 Open Graph 分享封面图（`b2b-meta-loop.svg`、`share-*.png`） |
 | `public/robots.txt` | 搜索引擎抓取规则与 Sitemap 指引（`https://playbook.owengo.space/sitemap-index.xml`） |
 | `public/llms.txt` | 面向 AI 搜索与大模型检索的站点结构索引 |

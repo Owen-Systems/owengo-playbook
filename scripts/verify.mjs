@@ -117,11 +117,11 @@ if (statSync(join(root, '.git'), { throwIfNoEntry: false })) {
 }
 
 const toolDir = join(docsDir, 'b2b-meta-ads/tools');
+const sidebarSlugs = [...read('astro.config.mjs').matchAll(/\bslug:\s*['"]([^'"]+)['"]/g)].map((match) => match[1]);
 for (const file of walk(toolDir)) {
   if (!file.endsWith('.mdx')) continue;
   const name = relative(toolDir, file).split(sep).join('/').replace(/\.mdx$/, '');
   const slug = 'b2b-meta-ads/tools/' + name;
-  const sidebarSlugs = [...read('astro.config.mjs').matchAll(/\bslug:\s*['"]([^'"]+)['"]/g)].map((match) => match[1]);
   if (!sidebarSlugs.includes(slug)) {
     errors.push(file + ' 未同步侧边栏 slug');
   }

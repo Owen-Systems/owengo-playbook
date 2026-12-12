@@ -111,47 +111,39 @@ export default defineConfig({
           items: [
             { label: '手册总览与阅读路径', slug: 'b2b-meta-ads' },
             {
-              label: '按问题查找', items: [
-  { label: 'Meta CAPI 回传失败，如何定位断点？', slug: 'b2b-meta-ads/troubleshooting/capi-check' },
-  { label: 'Facebook 加预算后获客成本上升怎么办？', slug: 'b2b-meta-ads/troubleshooting/budget-change' },
-  { label: 'Facebook 广告花不出去钱，先查哪一步？', slug: 'b2b-meta-ads/troubleshooting/no-delivery' },
-  {
-    "label": "关于 Owen 与核验方法",
-    "slug": "about"
-  },
-  {
-    "label": "指标速查",
-    "slug": "b2b-meta-ads/glossary"
-  },
-  {
-    "label": "平台变化核对",
-    "slug": "b2b-meta-ads/updates"
-  },
-  {
-    "label": "表格下载",
-    "slug": "b2b-meta-ads/resources"
-  },
-  {
-    "label": "问题诊断中心",
-    "slug": "b2b-meta-ads/troubleshooting"
-  },
-  {
-    "label": "Facebook 广告询盘质量差，怎么筛掉个人买家？",
-    "slug": "b2b-meta-ads/troubleshooting/lead-quality"
-  },
-  {
-    "label": "Facebook 表单成本低，为什么没订单？",
-    "slug": "b2b-meta-ads/troubleshooting/low-cpl"
-  },
-  {
-    "label": "Facebook 表单客户不回复 WhatsApp 怎么办？",
-    "slug": "b2b-meta-ads/troubleshooting/no-reply"
-  }
-] },
-            {
               label: '版本更新日志（Changelog）',
               slug: 'b2b-meta-ads/changelog',
-              badge: { text: 'V0.3.0', variant: 'note' },
+              badge: { text: 'V0.3.1', variant: 'note' },
+            },
+            {
+              label: '问题诊断中心（6 篇）',
+              items: [
+                { label: '问题诊断中心', slug: 'b2b-meta-ads/troubleshooting' },
+                {
+                  label: '广告花不出去钱，先查哪一步？',
+                  slug: 'b2b-meta-ads/troubleshooting/no-delivery',
+                },
+                {
+                  label: '询盘质量差，怎么筛掉个人买家？',
+                  slug: 'b2b-meta-ads/troubleshooting/lead-quality',
+                },
+                {
+                  label: '表单成本低，为什么没订单？',
+                  slug: 'b2b-meta-ads/troubleshooting/low-cpl',
+                },
+                {
+                  label: '表单客户不回复 WhatsApp 怎么办？',
+                  slug: 'b2b-meta-ads/troubleshooting/no-reply',
+                },
+                {
+                  label: 'Meta CAPI 回传失败，如何定位断点？',
+                  slug: 'b2b-meta-ads/troubleshooting/capi-check',
+                },
+                {
+                  label: '加预算后获客成本上升怎么办？',
+                  slug: 'b2b-meta-ads/troubleshooting/budget-change',
+                },
+              ],
             },
             {
               label: '核心实战（7 章）',
@@ -244,29 +236,27 @@ export default defineConfig({
             {
               label: '在线实战工具（10 款）',
               items: [
+                { label: '工具总览与隐私说明', slug: 'b2b-meta-ads/tools' },
+                { label: 'CPQL 与自动化规则计算器', slug: 'b2b-meta-ads/tools/cpql-rule-calculator' },
+                { label: '国家梯队与黑名单生成器', slug: 'b2b-meta-ads/tools/country-tier-builder' },
+                { label: '三层级广告命名生成器', slug: 'b2b-meta-ads/tools/naming-generator' },
                 { label: 'Facebook 广告上线检查表', slug: 'b2b-meta-ads/tools/launch-checklist' },
                 { label: 'UTM 链接生成器', slug: 'b2b-meta-ads/tools/utm-builder' },
-                { label: '外贸销售漏斗与广告回报计算器', slug: 'b2b-meta-ads/tools/funnel-review' },
-                { label: '工具总览与隐私说明', slug: 'b2b-meta-ads/tools' },
-                { label: "询盘质量评分器", slug: "b2b-meta-ads/tools/lead-score" },
-                {
-                  label: 'CPQL 与自动化规则计算器',
-                  slug: 'b2b-meta-ads/tools/cpql-rule-calculator',
-                },
-                {
-                  label: 'WhatsApp 预填链接生成器',
-                  slug: 'b2b-meta-ads/tools/wa-link-generator',
-                },
-                {
-                  label: '三层级广告命名生成器',
-                  slug: 'b2b-meta-ads/tools/naming-generator',
-                },
-                {
-                  label: 'CAPI 与群卡片 JSON 生成器',
-                  slug: 'b2b-meta-ads/tools/capi-payload-builder',
-                },
-                { label: '国家梯队与黑名单生成器', slug: 'b2b-meta-ads/tools/country-tier-builder' },
                 { label: '条件表单分支逻辑自检器', slug: 'b2b-meta-ads/tools/form-logic-checker' },
+                { label: 'WhatsApp 预填链接与二维码', slug: 'b2b-meta-ads/tools/wa-link-generator' },
+                { label: '询盘质量评分器', slug: 'b2b-meta-ads/tools/lead-score' },
+                { label: 'CAPI 与群卡片 JSON 生成器', slug: 'b2b-meta-ads/tools/capi-payload-builder' },
+                { label: '外贸销售漏斗与回报计算器', slug: 'b2b-meta-ads/tools/funnel-review' },
+              ],
+            },
+            {
+              label: '参考与资料',
+              collapsed: true,
+              items: [
+                { label: '表格下载（4 份 CSV）', slug: 'b2b-meta-ads/resources' },
+                { label: '广告指标速查', slug: 'b2b-meta-ads/glossary' },
+                { label: '平台变化核对', slug: 'b2b-meta-ads/updates' },
+                { label: '关于 Owen 与核验方法', slug: 'about' },
               ],
             },
             {

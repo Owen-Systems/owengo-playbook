@@ -57,9 +57,10 @@ try {
   const fields=page.locator('#assessment select');
   for(let i=0;i<5;i++) await fields.nth(i).selectOption({index:1});
   assert.match(await page.innerText('#assessment p'),/5 \/ 5/);
+  assert.ok(await page.isEnabled('#assessment [data-copy]'));
   await fields.nth(4).selectOption({index:2});
   assert.match(await page.innerText('#assessment p'),/停止联系/);
-  await page.click('#assessment button');
+  await page.click('#assessment [data-reset]');
   assert.match(await page.innerText('#assessment p'),/0 \/ 5/);
   await tool('utm-builder');
   await page.click('#utm [data-fill]');

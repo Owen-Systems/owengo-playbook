@@ -7,6 +7,12 @@ description: 记录《外贸 B2B Meta 广告实战指南》每个版本的章节
 
 ---
 
+## V0.3.1（2026-12-13）— 侧边栏与工具体验统一、RSS 内容补全与工程文档对齐
+
+- 重组左侧边栏与 `llms.txt` 分组：将问题诊断中心（6 篇）、参考与资料（表格下载 / 指标速查 / 平台核对 / 关于页）和 10 款实战工具按使用顺序独立成组，修复 README 工具路由写法并补齐目录地图与 `AGENTS.md` 同步。
+- 统一 4 款新增工具前端行为：为 [UTM 生成器](/b2b-meta-ads/tools/utm-builder/)、[销售漏斗](/b2b-meta-ads/tools/funnel-review/)、[上线检查表](/b2b-meta-ads/tools/launch-checklist/) 与 [询盘评分器](/b2b-meta-ads/tools/lead-score/) 补全 `astro:page-load` 幂等初始化；为上线检查表改用非阻塞双次点击清空确认，为询盘评分器增加「复制分级结论」按钮。
+- 完善 `/rss.xml` 订阅输出（补充 `Content-Type` 头与各版本更新摘要 `<description>`），优化 `scripts/verify.mjs` 侧边栏解析。本版为工程结构与交互规范整理，未新增实盘数据。
+
 ## V0.3.0（2026-12-13）— 上线前检查、来源标记与销售复盘
 
 - 新增[上线检查表](/b2b-meta-ads/tools/launch-checklist/)、[UTM 生成器](/b2b-meta-ads/tools/utm-builder/)和[销售漏斗](/b2b-meta-ads/tools/funnel-review/)，更新模板 02、04、实验记录模板与第 2 章的地区和语言判断依据。

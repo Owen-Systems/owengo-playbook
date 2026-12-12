@@ -1,6 +1,6 @@
 # OwenGo Playbook — Owen 的出海实战活文档（Living Playbook）
 
-> 当前版本：V0.3.0 | 语言：简体中文 (zh-CN) | 正式域名：https://playbook.owengo.space
+> 当前版本：V0.3.1 | 语言：简体中文 (zh-CN) | 正式域名：https://playbook.owengo.space
 > 出品：Owen Systems（Owen 主理） | 主站：https://owengo.space | 仓库：https://github.com/Owen-Systems/owengo-playbook
 > 定位：Owen 的出海实战活文档（Living Playbook）。当前第一册《外贸 B2B Meta 广告实战指南》独立挂载于 `/b2b-meta-ads/`，围绕 Meta 现行广告检索排序机制，提供“素材即定向（Broad）+ 表单加摩擦（Conditional Logic）+ 转化回传（CAPI）”全链路可执行 SOP 与可复制模板，并预留多册扩展空间。
 > 数据规范：所有真实投放实验记录均须严格脱敏并标注 `[Observed]`；SOP 默认参数与算术对照表标注为参考阈值/推演模型；未补充实测数据处标注 `[Pending]` 或 `[待补充实盘数据]`。
@@ -10,7 +10,7 @@
 - [Owen 主站 / 项目总览](https://owengo.space): Owen Systems 主理人主站与项目总索引
 - [首页 · OwenGo Playbook 总览](/): 站点定位、第一册主推入口、全链路架构图与核心三角方法论
 - [第一册总览：《外贸 B2B Meta 广告实战指南》](/b2b-meta-ads/): 第一册完整目录、核心三角与阅读路径
-- [版本更新日志（Changelog）](/b2b-meta-ads/changelog/): V0.1 / V0.1.1 / V0.1.2 / V0.1.3 / V0.1.4 / V0.1.5 / V0.1.6 / V0.1.7 / V0.2.0 / V0.3.0 更新记录与后续迭代计划
+- [版本更新日志（Changelog）](/b2b-meta-ads/changelog/): V0.1 / V0.1.1 / V0.1.2 / V0.1.3 / V0.1.4 / V0.1.5 / V0.1.6 / V0.1.7 / V0.2.0 / V0.3.0 / V0.3.1 更新记录与后续迭代计划
 
 ## 第一册核心实战（7 章）
 
@@ -24,20 +24,17 @@
 
 ## 第一册在线实战工具（零后端纯静态，共 10 款）
 
-- [外贸销售漏斗与广告回报计算器](/b2b-meta-ads/tools/funnel-review/): 核对从表单到成交的转化率、有效成本、ROAS 和扣除广告费后的毛利。
-
-- [UTM 链接生成器](/b2b-meta-ads/tools/utm-builder/): 为网站落地页设置广告来源、媒介、活动与素材，保留其他查询参数及锚点。
-
-- [Facebook 广告上线检查表](/b2b-meta-ads/tools/launch-checklist/): 逐项核对 12 个发布条件，复制通过、待核实与需整改清单。
-
 - [在线实战工具总览](/b2b-meta-ads/tools/): 纯浏览器本地运行、零数据上传的 B2B 投放小工具集合
 - [外贸广告获客成本计算器｜CPL、CPQL 与盈亏平衡](/b2b-meta-ads/tools/cpql-rule-calculator/): 输入单笔毛利与成单假设，反推预算上限，比较表单有效率变化，复核同批询盘并下载测算摘要。
-- [WhatsApp 链接与二维码生成器｜外贸英文预填话术](/b2b-meta-ads/tools/wa-link-generator/): 在本机生成 wa.me 链接和 PNG 二维码，预览展会、网站、OEM 与工业询价开场白。
-- [Facebook 广告命名生成器｜系列、广告组与素材](/b2b-meta-ads/tools/naming-generator/): 对齐模板 03 命名规范与切角/格式/载体词典，一键生成并复制 Campaign、Ad Set、Ad 标准名称与电子表格行。
-- [Meta CAPI 回传与飞书、企微通知 JSON 生成器](/b2b-meta-ads/tools/capi-payload-builder/): 本地生成 Meta Conversions API（CRM）QualifiedLead 请求体与飞书/企业微信业务群通知卡片合法 JSON，支持 Make 变量映射和浏览器本地 SHA-256 联调。
 - [Facebook 广告投放国家选择与排除名单检查](/b2b-meta-ads/tools/country-tier-builder/): 按 Tier 1、Tier 2 或 Tier 3 选择投放国家，核对排除名单、跨梯队冲突和 GCC 语言，复制 Meta 地区名单与 ISO 摘要。
-
+- [Facebook 广告命名生成器｜系列、广告组与素材](/b2b-meta-ads/tools/naming-generator/): 对齐模板 03 命名规范与切角/格式/载体词典，一键生成并复制 Campaign、Ad Set、Ad 标准名称与电子表格行。
+- [Facebook 广告上线检查表](/b2b-meta-ads/tools/launch-checklist/): 逐项核对 12 个发布条件，复制通过、待核实与需整改清单。
+- [UTM 链接生成器](/b2b-meta-ads/tools/utm-builder/): 为网站落地页设置广告来源、媒介、活动与素材，保留其他查询参数及锚点。
 - [Facebook 即时表单条件逻辑自检器](/b2b-meta-ads/tools/form-logic-checker/): 双场景检查 Higher Intent 条件逻辑、隐私政策、Q4 必填与 End Card A/B，模拟买家路径并复制分支规则摘要。
+- [WhatsApp 链接与二维码生成器｜外贸英文预填话术](/b2b-meta-ads/tools/wa-link-generator/): 在本机生成 wa.me 链接和 PNG 二维码，预览展会、网站、OEM 与工业询价开场白。
+- [B2B 询盘质量评分器｜区分批发、试样与个人自用](/b2b-meta-ads/tools/lead-score/): 本地核对采购用途、规格、数量与跟进条件，生成下一步销售问题与可复制分级结论，不需要客户身份信息。
+- [Meta CAPI 回传与飞书、企微通知 JSON 生成器](/b2b-meta-ads/tools/capi-payload-builder/): 本地生成 Meta Conversions API（CRM）QualifiedLead 请求体与飞书/企业微信业务群通知卡片合法 JSON，支持 Make 变量映射和浏览器本地 SHA-256 联调。
+- [外贸销售漏斗与广告回报计算器](/b2b-meta-ads/tools/funnel-review/): 核对从表单到成交的转化率、有效成本、ROAS 和扣除广告费后的毛利。
 
 ## 第一册配套模板库（12 份）
 
@@ -55,22 +52,21 @@
 - [11 赛马止损决策表、自动化规则与 B2B 数据列](/b2b-meta-ads/templates/11-automated-rules-and-reporting/): 对应第 6 章：48–72 小时 ABO 赛马判定、3 套 Meta Automated Rules 完整参数及 B2B 自定义审计报表列。
 - [12 WhatsApp 5 分钟破冰、7 天追单与 48h 分级标准书](/b2b-meta-ads/templates/12-whatsapp-scripts-and-sla/): 对应第 7 章：成品批发 5 分钟 WhatsApp 破冰英文模板、48 小时线索分级 SLA（对齐 CAPI）及 7 天未回复追单节奏表。
 
+## 问题诊断与参考资料
+
+- [问题诊断中心](/b2b-meta-ads/troubleshooting/): 按症状定位花不出钱、询盘质量差、低成本无订单、WhatsApp 无回复、CAPI 断点与加预算波动
+- [Facebook 广告花不出去钱，先查哪一步？](/b2b-meta-ads/troubleshooting/no-delivery/): 从投放状态、时间、范围到出价，区分没有展示和有展示却没表单。
+- [Facebook 广告询盘质量差，怎么筛掉个人买家？](/b2b-meta-ads/troubleshooting/lead-quality/): 核对素材、表单和销售定义，避免把工业试样当成零售。
+- [Facebook 表单成本低，为什么没订单？](/b2b-meta-ads/troubleshooting/low-cpl/): 用同批询盘区分筛选、报价、成交周期与毛利问题。
+- [Facebook 表单客户不回复 WhatsApp 怎么办？](/b2b-meta-ads/troubleshooting/no-reply/): 分清没有发出、无法联系与发出未回复，按客户请求准备英文首句。
+- [Meta CAPI 回传失败，如何定位断点？](/b2b-meta-ads/troubleshooting/capi-check/): 用一条模拟线索逐段检查入库、销售分级、请求和平台接收结果。
+- [Facebook 加预算后获客成本上升怎么办？](/b2b-meta-ads/troubleshooting/budget-change/): 按展示、点击、提交、合格四步拆解变化，区分销售滞后和实际成本上升。
+- [表格下载](/b2b-meta-ads/resources/): 4 份 UTF-8 CSV 空白模板（询盘入库与回传、销售跟进、批次成本复盘、素材单变量测试）
+- [指标速查](/b2b-meta-ads/glossary/): CPL、CPQL、CAC 与 ROAS 等核心指标口径对照
+- [平台变化核对](/b2b-meta-ads/updates/): 按资料发布日期与核对日期记录 Meta 机制变化
+- [关于 Owen 与核验方法](/about/): 维护说明、平台资料/配置建议/实盘观察区分与勘误方式
+
 ## 第一册脱敏实战实验区
 
 - [脱敏实战实验区总览与记录规范](/b2b-meta-ads/experiments/): `[Observed]` 数据准则、脱敏检查清单与实验编号规则
 - [标准实验记录模板（EXP）](/b2b-meta-ads/experiments/exp-template/): 可复用的单变量测试假设、观测窗口、脱敏数据表与结论回写模板
-
-## 按任务查找
-
-- [关于 Owen 与核验方法](/about/)
-- [指标速查](/b2b-meta-ads/glossary/)
-- [平台变化核对](/b2b-meta-ads/updates/)
-- [表格下载](/b2b-meta-ads/resources/)
-- [问题诊断中心](/b2b-meta-ads/troubleshooting/)
-- [Facebook 广告询盘质量差，怎么筛掉个人买家？](/b2b-meta-ads/troubleshooting/lead-quality/)
-- [Facebook 表单成本低，为什么没订单？](/b2b-meta-ads/troubleshooting/low-cpl/)
-- [Facebook 表单客户不回复 WhatsApp 怎么办？](/b2b-meta-ads/troubleshooting/no-reply/)
-- [B2B 询盘质量评分器｜区分批发、试样与个人自用](/b2b-meta-ads/tools/lead-score/): 本地核对采购用途、规格、数量与跟进条件，生成下一步销售问题，不需要客户身份信息。
-- [Facebook 广告花不出去钱，先查哪一步？](/b2b-meta-ads/troubleshooting/no-delivery/): 从投放状态、时间、范围到出价，区分没有展示和有展示却没表单。
-- [Facebook 加预算后获客成本上升怎么办？](/b2b-meta-ads/troubleshooting/budget-change/): 按展示、点击、提交、合格四步拆解变化，区分销售滞后和实际成本上升。
-- [Meta CAPI 回传失败，如何定位断点？](/b2b-meta-ads/troubleshooting/capi-check/): 用一条模拟线索逐段检查入库、销售分级、请求和平台接收结果。
