@@ -7,6 +7,12 @@ description: 记录《外贸 B2B Meta 广告实战指南》每个版本的章节
 
 ---
 
+## V0.3.2（2026-12-21）— 工具联动与本地暂存、3 张原理图解与 7 天落地排期
+
+- **工具体验与联动**：为 [销售漏斗计算器](/b2b-meta-ads/tools/funnel-review/) 增加批发/工业双演示情景与清空按钮；为 [上线检查表](/b2b-meta-ads/tools/launch-checklist/) 增加纯本地 `localStorage` 进度自动暂存（清空时同步移除）；打通 [广告命名生成器](/b2b-meta-ads/tools/naming-generator/) → [UTM 生成器](/b2b-meta-ads/tools/utm-builder/) 一键带入参数。
+- **原理图解与视觉减噪**：新增 3 张纯原理示意 SVG（前 3 秒安全区、Q1–Q4 表单分流树、ABO→CBO 流转图）嵌入第 3、4、6 章，并折叠第 1–7 章末尾的 `[Pending]` 待补截图清单（保留全部 `[Observed]` 对照表）。
+- **新手落地与团队协同**：新增 [首次上线 7 天落地排期](/b2b-meta-ads/roadmap/) 与分册总览页「老板一键复制派发清单」；扩充 [指标与实操术语速查](/b2b-meta-ads/glossary/)（新增 ABO/CBO、Broad、Post ID、CAPI、Lead ID 等 8 组术语）；为 6 篇诊断指南补充「最容易误判的坑与验收指标」。本版未新增实盘数据。
+
 ## V0.3.1（2026-12-13）— 侧边栏与工具体验统一、RSS 内容补全与工程文档对齐
 
 - 重组左侧边栏与 `llms.txt` 分组：将问题诊断中心（6 篇）、参考与资料（表格下载 / 指标速查 / 平台核对 / 关于页）和 10 款实战工具按使用顺序独立成组，修复 README 工具路由写法并补齐目录地图与 `AGENTS.md` 同步。

@@ -29,4 +29,10 @@ Hi, I’m following up on your datasheet request. Which model should I check for
 
 在[跟进记录](/b2b-meta-ads/resources/)里分开记录成功联系、首次回复与确认需求。按相同语种、时区、渠道和跟进窗口比较首句版本。更多场景见[跟进模板](/b2b-meta-ads/templates/12-whatsapp-scripts-and-sla/)。
 
+## 最容易误判的坑与验收指标
+
+- **误判 1：把“点击 End Card 跳转 WhatsApp”等同于客户已开口**。很多手机端买家打开窗口后并没有点发送，仍需业务员在 5 分钟内主动破冰。
+- **误判 2：首句就甩一长串公司历史和资格盘问**。买家刚填完表单时最关心的是刚刚承诺的目录、报价或型号参数，先交付再问一个轻问题。
+- **改后验收指标**：在相同跟进窗口分开记录「实际可触达数」「首次有效回复率」与「确认需求数」，不要用总表单数混合计算。
+
 [返回问题诊断中心](/b2b-meta-ads/troubleshooting/) · [实验记录模板](/b2b-meta-ads/experiments/exp-template/)

@@ -9,6 +9,7 @@ const fields=[
 ];
 ---
 <div class="not-content owen-tool" id="utm">
+  <div class="owen-alert" data-prefill-note hidden></div>
   <div class="owen-field-grid">
     {fields.map(([name,label,example])=>
       <label>{label}<input class="owen-input" name={name} placeholder={example} autocomplete="off" /></label>)}
@@ -30,9 +31,26 @@ const fields=[
       if (host.getAttribute('data-bound') === 'true') return;
       host.setAttribute('data-bound', 'true');
 
-      const [landing,...fields]=Array.from(host.querySelectorAll('input'));
+      const allInputs = Array.from(host.querySelectorAll('input'));
+      const [landing,...fields]=allInputs;
       const copy=host.querySelector<HTMLButtonElement>('[data-copy]')!;
       const output=host.querySelector('output')!;
+      const prefillNote=host.querySelector<HTMLElement>('[data-prefill-note]')!;
+
+      const params = new URLSearchParams(window.location.search);
+      let prefilledUtm = false;
+      allInputs.forEach((el) => {
+        const val = params.get(el.name);
+        if (val !== null && val.trim() !== '') {
+          el.value = val.trim();
+          if (el.name.startsWith('utm_')) prefilledUtm = true;
+        }
+      });
+      if (prefilledUtm) {
+        prefillNote.hidden = false;
+        prefillNote.textContent = '已从网址参数（例如广告命名工具）带入 UTM 字段，补全 HTTPS 落地页即可直接生成。';
+      }
+
       function render(){
         copy.disabled=true;
         try{
@@ -55,11 +73,13 @@ const fields=[
       }
       host.addEventListener('input',render);
       host.querySelector<HTMLButtonElement>('[data-fill]')!.onclick=()=>{
-        [landing,...fields].forEach(el=>el.value=el.placeholder);
+        prefillNote.hidden = true;
+        allInputs.forEach(el=>el.value=el.placeholder);
         render();
       };
       host.querySelector<HTMLButtonElement>('[data-reset]')!.onclick=()=>{
-        [landing,...fields].forEach(el=>el.value='');
+        prefillNote.hidden = true;
+        allInputs.forEach(el=>el.value='');
         render();
       };
       copy.onclick=()=>void copyTextWithFeedback(output.value,host.querySelector('span'),'链接已复制');

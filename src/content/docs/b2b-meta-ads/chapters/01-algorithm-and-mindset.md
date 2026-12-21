@@ -66,6 +66,11 @@ Follow-up: Which specification should we check first?
 | 时间、行业、客单与市场 | [待补充实盘数据] | [待补充实盘数据] |
 | 花费、展示、表单、合格数与初筛工时 | [待补充实盘数据] | [待补充实盘数据] |
 
+<details>
+<summary>待补充真实脱敏素材清单（[Pending]）</summary>
+
 首帧和销售核验记录：[Pending: 待补充真实脱敏素材]
+
+</details>
 
 [版本记录](/b2b-meta-ads/changelog/) · [联系 Owen](https://owengo.space) · [提交勘误](https://github.com/Owen-Systems/owengo-playbook/issues)

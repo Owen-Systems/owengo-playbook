@@ -3,7 +3,15 @@ const steps=['去重表单','合格询盘','已报价','已成交'];
 const money=['广告花费','这批订单总收入','这批订单总毛利（扣广告费前）'];
 ---
 <div class="not-content owen-tool" id="funnel">
-  <div class="owen-tool-badge">同批次 · 同币种 · 每条询盘只计一次</div>
+  <div class="owen-tool-header">
+    <span class="owen-tool-badge">同批次 · 同币种 · 每条询盘只计一次</span>
+    <div class="owen-tool-presets">
+      <span class="owen-tool-presets-label">快速填入演示情景（非实盘基准）：</span>
+      <button class="owen-btn" type="button" data-demo="wholesale">示例 A：标准批发 / OEM</button>
+      <button class="owen-btn" type="button" data-demo="machinery">示例 B：高客单工业设备</button>
+      <button class="owen-btn" type="button" data-clear>清空</button>
+    </div>
+  </div>
   <div class="owen-field-grid">
     {[...steps,...money].map((name,i)=>
       <label>{name}<input class="owen-input" type="number" min={i===6?undefined:0} step={i<4?1:'any'} /></label>)}
@@ -12,8 +20,10 @@ const money=['广告花费','这批订单总收入','这批订单总毛利（扣
   <div data-result hidden>
     {steps.map(name=><div class="stage"><span>{name}</span><progress aria-label={name} max="1" value="0"></progress><b></b></div>)}
     <div class="owen-code-box" data-cost></div>
-    <button class="owen-btn owen-btn-primary" type="button">复制复盘摘要</button>
-    <span data-status role="status"></span>
+    <div class="owen-tool-actions">
+      <button class="owen-btn owen-btn-primary" type="button" data-copy>复制复盘摘要</button>
+      <span class="owen-copy-status" data-status role="status"></span>
+    </div>
   </div>
 </div>
 <style>
@@ -24,6 +34,10 @@ const money=['广告花费','这批订单总收入','这批订单总毛利（扣
 </style>
 <script>
   import {copyTextWithFeedback} from '../../scripts/clipboard';
+  const demos: Record<string, number[]> = {
+    wholesale: [40, 14, 7, 2, 600, 9600, 3200],
+    machinery: [15, 6, 3, 1, 900, 28000, 8400],
+  };
   function initFunnelReview() {
     document.querySelectorAll<HTMLElement>('#funnel').forEach((panel) => {
       if (panel.getAttribute('data-bound') === 'true') return;
@@ -39,7 +53,7 @@ const money=['广告花费','这批订单总收入','这批订单总毛利（扣
         const values=inputs.map(el=>el.valueAsNumber);
         const [total,qualified,quotes,orders,spend,revenue,margin]=values;
         if(inputs.some((el,i)=>!el.validity.valid || !Number.isFinite(values[i]) || Math.abs(values[i])>Number.MAX_SAFE_INTEGER)){
-          msg.textContent='请补齐七项，前四项为非负整数，只有毛利可以为负。';
+          msg.textContent='请补齐七项（或点上方按钮填入演示情景），前四项为非负整数，只有毛利可以为负。';
           return;
         }
         if(qualified>total || quotes>qualified || orders>quotes){
@@ -66,7 +80,19 @@ const money=['广告花费','这批订单总收入','这批订单总毛利（扣
         result.hidden=false;
       }
       panel.addEventListener('input',update);
-      panel.querySelector('button')!.onclick=()=>{
+      panel.querySelectorAll<HTMLButtonElement>('[data-demo]').forEach((btn) => {
+        btn.onclick = () => {
+          const vals = demos[btn.dataset.demo ?? ''];
+          if (!vals) return;
+          inputs.forEach((el, i) => { el.value = String(vals[i]); });
+          update();
+        };
+      });
+      panel.querySelector<HTMLButtonElement>('[data-clear]')!.onclick = () => {
+        inputs.forEach((el) => { el.value = ''; });
+        update();
+      };
+      panel.querySelector<HTMLButtonElement>('[data-copy]')!.onclick=()=>{
         const lines=inputs.map(el=>el.labels![0].textContent?.trim()+' '+el.value);
         void copyTextWithFeedback([...lines,msg.textContent,cost.textContent].join('\n'),panel.querySelector('[data-status]'),'摘要已复制');
       };

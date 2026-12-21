@@ -25,6 +25,8 @@ description: 设置 Higher Intent 与条件逻辑，分开个人自用、批发�
 
 ## 二、投手一键复制区（双场景模板）
 
+![Higher Intent 条件逻辑表单 Q1–Q4 分流拦截架构图](/images/form-logic-tree.svg)
+
 新建 Meta Instant Form 前，所有 B2B 场景先锁定以下 **4 项通用基础参数**：
 
 ```text
@@ -182,10 +184,14 @@ Button URL:  https://你的设备官网或技术资料库地址
 | **合格 B 端数（Qualified）与有效率** | `[待补充实盘数据]` | `[待补充实盘数据]` |
 | **真实有效线索成本（CPQL）** | `[待补充实盘数据]` | `[待补充实盘数据]` |
 
-#### 必备脱敏截图槽位（`[Pending]`）
+<details>
+<summary>待补充真实脱敏素材清单（[Pending]）</summary>
+
 - `[Pending: 待补充真实脱敏素材]` Meta Instant Form 后台开启 `Conditional Logic` 与设置 `Close Form` 分支界面截图
 - `[Pending: 待补充真实脱敏素材]` End Card A（WhatsApp 跳转）与 End Card B（B2B 劝退）手机端预览截图
 - `[Pending: 待补充真实脱敏素材]` 对应实验组在 `experiments/` 中的脱敏对比报表截图
+
+</details>
 
 ---
 

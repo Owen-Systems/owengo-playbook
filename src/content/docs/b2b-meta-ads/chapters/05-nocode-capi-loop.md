@@ -197,11 +197,15 @@ Module 4: HTTP -> PUT 飞书多维表格记录接口（将对应 record_id 的�
 | **合格 B 端占比（Qualified %）与 CPQL** | `[待补充实盘数据]` | `[待补充实盘数据]` |
 | **Events Manager 匹配率 / 7 天回传覆盖率** | `[待补充实盘数据]` | `[待补充实盘数据]` |
 
-#### 必备脱敏截图清单（`[Pending]`）
+<details>
+<summary>待补充真实脱敏素材清单（[Pending]）</summary>
+
 - `[Pending: 待补充真实脱敏素材]` BM 后台分配 `Leads Access` 权限与创建 CRM `Dataset` 操作界面截图
 - `[Pending: 待补充真实脱敏素材]` Make 正向推送与反向 CAPI 模块完整连线图
 - `[Pending: 待补充真实脱敏素材]` Meta Events Manager 中显示绿色 `Server` 端 `QualifiedLead` 成功入库与匹配率截图
 - `[Pending: 待补充真实脱敏素材]` 飞书/企微群机器人推送含一键 WhatsApp 链接卡片的脱敏实拍图
+
+</details>
 
 ---
 

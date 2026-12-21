@@ -17,6 +17,8 @@ ABO 胜出后，优先把兼容的胜出 `Post ID` 放入独立 CBO 常青池，
 
 ## 二、投手一键复制区（双场景模板）
 
+![ABO 赛马测试到 CBO 常青池放量流转图](/images/abo-to-cbo-flow.svg)
+
 > 以下全部预算、年龄、观察窗口与规则参数都是**配置示例 / 参考阈值（源自初始 SOP 草稿，实盘前需按品类与目标 CPL 校准）**，不是账户实测表现。字段按账户实际界面核对。
 
 ### 场景 A：标准批发 / OEM（参考目标 CPL 换算）
@@ -163,11 +165,14 @@ CBO（Advantage+ Campaign Budget）常青池负责承接所有从 ABO 跑出来�
 | 规则触发次数 / 停投与预算变化 | `[待补充实盘数据]` | `[待补充实盘数据]` |
 | Frequency / 素材更替 | `[待补充实盘数据]` | `[待补充实盘数据]` |
 
-### 必备脱敏截图清单（`[Pending]`）
+<details>
+<summary>待补充真实脱敏素材清单（[Pending]）</summary>
 
 - `[Pending: 待补充真实脱敏素材]` `Post ID` 提取红框指引与 `Use Existing Post` 填入界面截图
 - `[Pending: 待补充真实脱敏素材]` Meta `Automated Rules` 3 套规则完整参数配置界面截图
 - `[Pending: 待补充真实脱敏素材]` B2B 自定义数据列审计视图截图
+
+</details>
 
 ---
 

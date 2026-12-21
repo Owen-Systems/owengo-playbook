@@ -19,4 +19,10 @@ description: 用一条模拟线索逐段检查入库、销售分级、请求和�
 
 [核对完整流程](/b2b-meta-ads/chapters/05-nocode-capi-loop/) · [字段清单](/b2b-meta-ads/templates/09-lead-tracker-capi-sheet/)
 
+## 最容易误判的坑与验收指标
+
+- **误判 1：群机器人收到了卡片通知，就以为 Meta 已经收到了 `QualifiedLead`**。群通知属于正向管道，CAPI 回传属于反向管道，两者必须分开验收。
+- **误判 2：用表格的“数值”列保存 15–16 位 `Meta Lead ID`**。浮点精度截断会让末尾数字变成 `000`，接口返回成功也无法匹配到原线索。
+- **改后验收指标**：确认测试请求返回 HTTP `200`（`events_received: 1`）、表格防重复状态已回写 `已回传`，且 Events Manager 测试或生产事件列表状态正常。
+
 [返回问题诊断中心](/b2b-meta-ads/troubleshooting/)

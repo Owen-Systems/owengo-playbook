@@ -107,11 +107,14 @@ Is your project at specification review, sample evaluation or purchasing approva
 | QualifiedLead 接收 / 去重 / 失败记录 | `[待补充实盘数据]` | `[待补充实盘数据]` |
 | 报价数 / 成交数及观察周期 | `[待补充实盘数据]` | `[待补充实盘数据]` |
 
-### 必备脱敏截图清单（`[Pending]`）
+<details>
+<summary>待补充真实脱敏素材清单（[Pending]）</summary>
 
 - `[Pending: 待补充真实脱敏素材]` WhatsApp 破冰与跟进对话实录（已彻底隐去客户姓名、头像、手机号与报价单明细）
 - `[Pending: 待补充真实脱敏素材]` 48h 分级表与回传结果核对截图
 - `[Pending: 待补充真实脱敏素材]` 企业域名与 LinkedIn 快速背调示范截图
+
+</details>
 
 ---
 

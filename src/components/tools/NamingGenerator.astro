@@ -178,6 +178,7 @@
     <button type="button" class="owen-btn owen-btn-primary" data-naming-copy="all">一键复制全部三层级名称</button>
     <button type="button" class="owen-btn" data-naming-copy="tsv">复制 TSV 表格行（粘贴进 Excel / Sheets）</button>
     <button type="button" class="owen-btn" data-naming-copy="tsvWithHeader">复制含表头 TSV</button>
+    <a class="owen-btn" href="/b2b-meta-ads/tools/utm-builder/" data-naming-utm>带入 UTM 生成器 ↗</a>
     <span class="owen-copy-status" data-naming-out="copyStatus" aria-live="polite"></span>
   </div>
 </div>
@@ -248,6 +249,7 @@
       const warnEl = root.querySelector('[data-naming-out="warn"]');
       const copyStatusEl = root.querySelector('[data-naming-out="copyStatus"]');
 
+      const utmLinkEl = root.querySelector('[data-naming-utm]');
       const outEls = {
         campaign: root.querySelector('[data-naming-out="campaign"]'),
         adset: root.querySelector('[data-naming-out="adset"]'),
@@ -378,6 +380,16 @@
         outEls.campaign.textContent = campaignName;
         outEls.adset.textContent = adSetName;
         outEls.ad.textContent = adName;
+
+        if (utmLinkEl) {
+          const qs = new URLSearchParams({
+            utm_source: 'facebook',
+            utm_medium: 'paid_social',
+            utm_campaign: campaignName,
+            utm_content: adName,
+          });
+          utmLinkEl.setAttribute('href', `/b2b-meta-ads/tools/utm-builder/?${qs.toString()}`);
+        }
 
         latestValues = {
           campaign: campaignName,

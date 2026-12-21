@@ -3,11 +3,11 @@ title: 第一册总览：《外贸 B2B Meta 广告实战指南》
 description: 从投放国家、视频脚本和即时表单到 WhatsApp 跟进与 CAPI 回传，按岗位查找 7 章指南、12 份模板和 10 款工具。
 ---
 
-**第一册 · V0.3.1 · 2026-12-13 更新**　[版本记录](/b2b-meta-ads/changelog/) · [作者与方法](/about/)
+**第一册 · V0.3.2 · 2026-12-21 更新**　[首次上线 7 天排期](/b2b-meta-ads/roadmap/) · [版本记录](/b2b-meta-ads/changelog/) · [作者与方法](/about/)
 
 ## 按工作任务开始
 
-- **老板**　先用[获客成本计算器](/b2b-meta-ads/tools/cpql-rule-calculator/)确定可承受成本，再看[低成本却没订单的原因](/b2b-meta-ads/troubleshooting/low-cpl/)。
+- **老板**　先看[首次上线 7 天落地排期](/b2b-meta-ads/roadmap/)，再用[获客成本计算器](/b2b-meta-ads/tools/cpql-rule-calculator/)确定可承受成本，核对[低成本却没订单的原因](/b2b-meta-ads/troubleshooting/low-cpl/)。
 - **投手**　准备[英文脚本](/b2b-meta-ads/templates/05-video-script-library/)，用[表单自检器](/b2b-meta-ads/tools/form-logic-checker/)走一遍合格与不合格路径。遇到异常，查[问题诊断中心](/b2b-meta-ads/troubleshooting/)。
 - **业务员**　用[询盘评分器](/b2b-meta-ads/tools/lead-score/)梳理缺失信息，下载[跟进表与复盘表](/b2b-meta-ads/resources/)，统一销售反馈口径。
 
@@ -31,3 +31,25 @@ description: 从投放国家、视频脚本和即时表单到 WhatsApp 跟进与
 - **直接取用可复制模板**：前往 [配套模板库总览（12 份）](/b2b-meta-ads/templates/)
 - **追踪实盘 A/B 实验**：前往 [脱敏实战实验区](/b2b-meta-ads/experiments/) 与 [标准实验记录模板（EXP）](/b2b-meta-ads/experiments/exp-template/)
 - **追踪修订进度**：查看 [版本更新日志（Changelog）](/b2b-meta-ads/changelog/)
+
+## 发给团队怎么看（一键复制派发清单）
+
+老板拍板启动后，可直接复制下方清单按岗位发给对应同事：
+
+```text
+【OwenGo Playbook · B2B Meta 广告启动必读清单】
+首次上线 7 天分工排期：https://playbook.owengo.space/b2b-meta-ads/roadmap/
+
+1. 给投手（上线前必看 3 页）
+- 国家隔离与冷启动：https://playbook.owengo.space/b2b-meta-ads/chapters/02-account-and-sandbox/
+- 条件表单防火墙与自检：https://playbook.owengo.space/b2b-meta-ads/tools/form-logic-checker/
+- 上线前 12 项检查表（可自动暂存）：https://playbook.owengo.space/b2b-meta-ads/tools/launch-checklist/
+
+2. 给业务员（接单与分级必看 2 页）
+- 5 分钟破冰、背调与 48h 分级 SOP：https://playbook.owengo.space/b2b-meta-ads/chapters/07-sales-follow-up-sop/
+- 询盘质量评分器（可复制结论）：https://playbook.owengo.space/b2b-meta-ads/tools/lead-score/
+
+3. 给技术 / 自动化负责人（打通通知与回传必看 2 页）
+- Make / 飞书 + CAPI 双栈闭环：https://playbook.owengo.space/b2b-meta-ads/chapters/05-nocode-capi-loop/
+- CAPI 与群卡片 JSON 生成器：https://playbook.owengo.space/b2b-meta-ads/tools/capi-payload-builder/
+```

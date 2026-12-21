@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="960" height="320" role="img" aria-labelledby="flt-title flt-desc">
+  <title id="flt-title">条件逻辑表单 Q1–Q4 分流拦截架构图</title>
+  <desc id="flt-desc">展示 Higher Intent 即时表单从 Q1 业务身份、Q2 起订量或应用场景到 Q3、Q4 手打官网或工作邮箱的放行路径，以及个人自用或低于起订量进入 Close Form End Card B 的硬拦截路径。</desc>
+  <defs>
+    <marker id="f-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#60A5FA"/>
+    </marker>
+    <marker id="f-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F87171"/>
+    </marker>
+    <marker id="f-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34D399"/>
+    </marker>
+    <style>
+      .t-h { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif; font-size: 13.5px; font-weight: 700; fill: #F8FAFC; }
+      .t-t { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif; font-size: 12.5px; font-weight: 700; fill: #F8FAFC; }
+      .t-s { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif; font-size: 11px; fill: #CBD5E1; }
+      .t-m { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif; font-size: 10.5px; fill: #94A3B8; }
+    </style>
+  </defs>
+  <rect width="960" height="320" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="480" y="30" text-anchor="middle" class="t-h">Higher Intent + Conditional Logic 表单分流树（原理示意）</text>
+
+  <!-- Q1 -->
+  <rect x="26" y="64" width="150" height="86" rx="8" fill="#1E293B" stroke="#3B82F6" stroke-width="1.3"/>
+  <text x="101" y="92" text-anchor="middle" class="t-t">Q1 买家身份</text>
+  <text x="101" y="114" text-anchor="middle" class="t-s">批发 / 工程 / OEM</text>
+  <text x="101" y="132" text-anchor="middle" class="t-m">vs 个人自用/学生</text>
+
+  <!-- Q2 -->
+  <rect x="212" y="64" width="158" height="86" rx="8" fill="#1E293B" stroke="#3B82F6" stroke-width="1.3"/>
+  <text x="291" y="92" text-anchor="middle" class="t-t">Q2 数量 / 项目阶段</text>
+  <text x="291" y="114" text-anchor="middle" class="t-s">整柜 / MOQ / 试样</text>
+  <text x="291" y="132" text-anchor="middle" class="t-m">vs 1–5 件个人自用</text>
+
+  <!-- Q3 -->
+  <rect x="406" y="64" width="140" height="86" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1.3"/>
+  <text x="476" y="92" text-anchor="middle" class="t-t">Q3 需求方向</text>
+  <text x="476" y="114" text-anchor="middle" class="t-s">现货 / OEM / 报价</text>
+  <text x="476" y="132" text-anchor="middle" class="t-m">全部放行至 Q4</text>
+
+  <!-- Q4 -->
+  <rect x="582" y="64" width="158" height="86" rx="8" fill="#1E293B" stroke="#3B82F6" stroke-width="1.3"/>
+  <text x="661" y="92" text-anchor="middle" class="t-t">Q4 手打防伪题</text>
+  <text x="661" y="114" text-anchor="middle" class="t-s">官网 / LinkedIn / 邮箱</text>
+  <text x="661" y="132" text-anchor="middle" class="t-m">打破陈旧自动填充</text>
+
+  <!-- End Card A -->
+  <rect x="776" y="54" width="160" height="106" rx="8" fill="#064E3B" stroke="#10B981" stroke-width="1.5"/>
+  <text x="856" y="84" text-anchor="middle" class="t-t" style="fill:#A7F3D0">End Card A（放行）</text>
+  <text x="856" y="106" text-anchor="middle" class="t-s" style="fill:#D1FAE5">Slide to Submit</text>
+  <text x="856" y="124" text-anchor="middle" class="t-m" style="fill:#A7F3D0">计入 Lead → 跳 WhatsApp</text>
+  <text x="856" y="142" text-anchor="middle" class="t-m" style="fill:#A7F3D0">同步 3 秒群通知</text>
+
+  <!-- Pass arrows -->
+  <line x1="176" y1="107" x2="207" y2="107" stroke="#60A5FA" stroke-width="2" marker-end="url(#f-b)"/>
+  <line x1="370" y1="107" x2="401" y2="107" stroke="#60A5FA" stroke-width="2" marker-end="url(#f-b)"/>
+  <line x1="546" y1="107" x2="577" y2="107" stroke="#60A5FA" stroke-width="2" marker-end="url(#f-b)"/>
+  <line x1="740" y1="107" x2="771" y2="107" stroke="#34D399" stroke-width="2" marker-end="url(#f-g)"/>
+
+  <!-- Reject paths -->
+  <path d="M 101 150 L 101 236 L 198 236" fill="none" stroke="#F87171" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#f-r)"/>
+  <line x1="291" y1="150" x2="291" y2="196" stroke="#F87171" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#f-r)"/>
+
+  <!-- End Card B -->
+  <rect x="204" y="202" width="356" height="84" rx="8" fill="#231419" stroke="#991B1B" stroke-width="1.4"/>
+  <text x="382" y="230" text-anchor="middle" class="t-t" style="fill:#FCA5A5">Close Form → End Card B（硬拦截）</text>
+  <text x="382" y="252" text-anchor="middle" class="t-s" style="fill:#FECACA">不计入像素 Lead · 严禁放业务员 WhatsApp 链接</text>
+  <text x="382" y="271" text-anchor="middle" class="t-m" style="fill:#FECACA">引导返回官网或零售渠道，避免污染账户学习</text>
+</svg>

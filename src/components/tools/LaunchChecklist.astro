@@ -9,6 +9,7 @@ if (items.length !== 12) throw new Error('模板 04 需要包含 12 条检查项
     <strong role="status">待核实 12 项</strong>
     <progress aria-label="已通过项目" max={items.length} value="0"></progress>
   </div>
+  <p class="owen-field-hint" style="margin-top: 0;">进度仅保存在当前浏览器本地（<code>localStorage</code>），刷新页面不会丢失，点击确认清空后会立即删除；不向任何服务器上传。</p>
   {items.map(([n,name,rule])=>
     <div class="launch-row">
       <label for={'item-'+n}><b>{n}　{name}</b><br/>{rule}</label>
@@ -30,6 +31,7 @@ if (items.length !== 12) throw new Error('模板 04 需要包含 12 条检查项
 </style>
 <script>
   import {copyTextWithFeedback} from '../../scripts/clipboard';
+  const STORAGE_KEY = 'owengo-launch-checklist-v1';
   function initLaunchChecklist() {
     document.querySelectorAll<HTMLElement>('#launch').forEach((panel) => {
       if (panel.getAttribute('data-bound') === 'true') return;
@@ -40,6 +42,39 @@ if (items.length !== 12) throw new Error('模板 04 需要包含 12 条检查项
       const clearBtn=panel.querySelector<HTMLButtonElement>('[data-clear]')!;
       let clearArmed = false;
       let clearTimer = 0;
+
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const saved = JSON.parse(raw);
+          if (Array.isArray(saved) && saved.length === fields.length) {
+            fields.forEach((field, idx) => {
+              const val = Number(saved[idx]);
+              if (Number.isInteger(val) && val >= 0 && val < field.options.length) {
+                field.selectedIndex = val;
+              }
+            });
+          }
+        }
+      } catch {
+        // Ignore storage errors in restricted browsing contexts.
+      }
+
+      function saveProgress() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(fields.map(field => field.selectedIndex)));
+        } catch {
+          // Ignore storage errors in restricted browsing contexts.
+        }
+      }
+
+      function clearProgress() {
+        try {
+          window.localStorage.removeItem(STORAGE_KEY);
+        } catch {
+          // Ignore storage errors in restricted browsing contexts.
+        }
+      }
 
       function resetClearArm() {
         clearArmed = false;
@@ -54,6 +89,7 @@ if (items.length !== 12) throw new Error('模板 04 需要包含 12 条检查项
       }
       panel.addEventListener('change', () => {
         resetClearArm();
+        saveProgress();
         render();
       });
       clearBtn.onclick=()=>{
@@ -67,6 +103,7 @@ if (items.length !== 12) throw new Error('模板 04 需要包含 12 条检查项
         }
         resetClearArm();
         fields.forEach(field=>field.selectedIndex=0);
+        clearProgress();
         render();
       };
       panel.querySelector<HTMLButtonElement>('[data-report]')!.onclick=()=>{

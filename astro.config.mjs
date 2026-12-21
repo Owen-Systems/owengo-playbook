@@ -110,10 +110,11 @@ export default defineConfig({
           label: '第一册：外贸 B2B Meta 广告实战指南',
           items: [
             { label: '手册总览与阅读路径', slug: 'b2b-meta-ads' },
+            { label: '首次上线 7 天落地排期', slug: 'b2b-meta-ads/roadmap' },
             {
               label: '版本更新日志（Changelog）',
               slug: 'b2b-meta-ads/changelog',
-              badge: { text: 'V0.3.1', variant: 'note' },
+              badge: { text: 'V0.3.2', variant: 'note' },
             },
             {
               label: '问题诊断中心（6 篇）',

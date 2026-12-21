@@ -472,6 +472,10 @@ img[src="/images/b2b-meta-loop.svg"] {
   font-weight: 600;
 }
 
+:root[data-theme='light'] img[src^='/images/'][src$='.svg'] {
+  border: 1px solid var(--sl-color-hairline);
+}
+
 .owen-tool [hidden] { display:none !important; }
 .owen-tool .owen-field-grid {
   display:grid;

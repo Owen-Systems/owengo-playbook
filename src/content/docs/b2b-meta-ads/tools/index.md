@@ -15,7 +15,7 @@ description: 面向外贸 B2B 投手的 10 款浏览器本地工具，涵盖询�
 - **选择接单方式**　网站用 [UTM 参数](/b2b-meta-ads/tools/utm-builder/)，即时表单用 [分支自检](/b2b-meta-ads/tools/form-logic-checker/)，会话入口用 [WhatsApp 二维码](/b2b-meta-ads/tools/wa-link-generator/)。
 - **接到询盘后**　[核对采购信息](/b2b-meta-ads/tools/lead-score/) → [检查回传结构](/b2b-meta-ads/tools/capi-payload-builder/) → [复盘成交](/b2b-meta-ads/tools/funnel-review/)
 
-## 工具清单（V0.3.1 · 共 10 款）
+## 工具清单（V0.3.2 · 共 10 款）
 
 | 工具名称 | 核心用途 | 对应章节 / 模板 |
 | :--- | :--- | :--- |
