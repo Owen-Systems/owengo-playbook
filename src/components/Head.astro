@@ -9,10 +9,10 @@ const is404 = pathname === '/404.html' || pathname === '/404/' || route?.id === 
 const isToolApp = pathname.startsWith('/b2b-meta-ads/tools/') && pathname !== '/b2b-meta-ads/tools/' && pathname !== '/b2b-meta-ads/tools';
 
 const canonicalUrl = new URL(pathname, Astro.site ?? 'https://playbook.owengo.space').toString();
-const title = entryData?.title ?? route?.siteTitle ?? 'OwenGo Playbook';
+const title = entryData?.title ?? route?.siteTitle ?? 'OWENGO. Playbook';
 const description =
   entryData?.description ??
-  'OwenGo Playbook — Owen Systems 出品的外贸 B2B Meta 广告实战活文档（Living Playbook）。';
+  'OWENGO. Playbook — Owen Systems 出品的外贸 B2B Meta 广告实战活文档（Living Playbook）。';
 
 const volumePath = '/b2b-meta-ads/';
 const volumeTitle = '第一册：《外贸 B2B Meta 广告实战指南》';
@@ -93,7 +93,7 @@ if (!isHome && !is404) {
       ...(route?.lastUpdated && { dateModified: new Date(route.lastUpdated).toISOString() }),
       isPartOf: {
         '@type': 'WebSite',
-        name: 'OwenGo Playbook',
+        name: 'OWENGO. Playbook',
         url: 'https://playbook.owengo.space',
       },
     };

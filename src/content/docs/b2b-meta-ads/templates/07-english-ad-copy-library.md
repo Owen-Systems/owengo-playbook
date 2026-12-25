@@ -29,10 +29,10 @@ Our [Core Innovation, e.g., Cordless Pneumatic] series is built for retail & B2B
 • [Advantage 2: e.g., Flat-pack dimensions available for freight estimates]
 • [Advantage 3: e.g., Ready for OEM logo & custom retail packaging]
 
-Tap "Learn More" to request our 2026 Tiered FOB Price List & Sample Evaluation Kit.
+Tap "Learn More" to request our [Year] Tiered FOB Price List & Sample Evaluation Kit.
 
 [Headline]
-2026 Wholesale Catalog & Tiered FOB Pricing
+[Year] Wholesale Catalog & Tiered FOB Pricing
 
 [Description]
 Direct Manufacturer | MOQ [50 PCS] | Global Container Shipping

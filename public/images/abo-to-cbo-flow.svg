@@ -2,66 +2,66 @@
   <title id="ac-title">ABO 赛马测试到 CBO 常青池放量流转图</title>
   <desc id="ac-desc">展示冷启动阶段通过梯队隔离的 ABO 沙盒进行 48–72 小时赛马，淘汰触发止损线的素材，提取胜出素材 Post ID 复用进 CBO 常青池并配合规则 2/3 和频次监控代谢。</desc>
   <defs>
-    <marker id="a-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#60A5FA"/>
+    <marker id="a-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7ec9ba"/>
     </marker>
     <marker id="a-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34D399"/>
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
     </marker>
     <marker id="a-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F87171"/>
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171"/>
     </marker>
     <style>
-      .t-h { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif; font-size: 13.5px; font-weight: 700; fill: #F8FAFC; }
-      .t-t { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif; font-size: 12.5px; font-weight: 700; fill: #F8FAFC; }
-      .t-s { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif; font-size: 11px; fill: #CBD5E1; }
-      .t-m { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif; font-size: 10.5px; fill: #94A3B8; }
+      .t-h { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif; font-size: 13.5px; font-weight: 700; fill: #f3f6f5; }
+      .t-t { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif; font-size: 12.5px; font-weight: 700; fill: #f3f6f5; }
+      .t-s { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif; font-size: 11px; fill: #c8d6d2; }
+      .t-m { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif; font-size: 10.5px; fill: #8fa39d; }
     </style>
   </defs>
-  <rect width="960" height="280" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <rect width="960" height="280" rx="12" fill="#162322" stroke="#31413e" stroke-width="1.5"/>
   <text x="480" y="30" text-anchor="middle" class="t-h">ABO 测试沙盒 → Post ID 复用 → CBO 常青池流转（阈值均为参考示例）</text>
 
   <!-- Step 1: ABO -->
-  <rect x="28" y="62" width="210" height="104" rx="8" fill="#1E293B" stroke="#3B82F6" stroke-width="1.4"/>
-  <rect x="28" y="62" width="210" height="4" rx="2" fill="#3B82F6"/>
+  <rect x="28" y="62" width="210" height="104" rx="8" fill="#1b2b28" stroke="#7ec9ba" stroke-width="1.4"/>
+  <rect x="28" y="62" width="210" height="4" rx="2" fill="#7ec9ba"/>
   <text x="133" y="92" text-anchor="middle" class="t-t">1. ABO 梯队隔离沙盒</text>
   <text x="133" y="114" text-anchor="middle" class="t-s">每组 3–4 条同切角微差异素材</text>
   <text x="133" y="134" text-anchor="middle" class="t-m">独立预算 · 观察 48–72 小时</text>
   <text x="133" y="152" text-anchor="middle" class="t-m">严禁在原组直接翻倍拉预算</text>
 
   <!-- Stop path -->
-  <line x1="133" y1="166" x2="133" y2="202" stroke="#F87171" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#a-r)"/>
-  <rect x="28" y="206" width="210" height="52" rx="7" fill="#231419" stroke="#991B1B" stroke-width="1.2"/>
-  <text x="133" y="229" text-anchor="middle" class="t-t" style="fill:#FCA5A5">规则 1 止损淘汰</text>
-  <text x="133" y="247" text-anchor="middle" class="t-m" style="fill:#FECACA">花费 &gt; 1.5×T 且 0 表单 → 关停</text>
+  <line x1="133" y1="166" x2="133" y2="202" stroke="#f87171" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#a-r)"/>
+  <rect x="28" y="206" width="210" height="52" rx="7" fill="#2b1819" stroke="#991b1b" stroke-width="1.2"/>
+  <text x="133" y="229" text-anchor="middle" class="t-t" style="fill:#fca5a5">规则 1 止损淘汰</text>
+  <text x="133" y="247" text-anchor="middle" class="t-m" style="fill:#fecaca">花费 &gt; 1.5×T 且 0 表单 → 关停</text>
 
   <!-- Step 2: Post ID -->
-  <line x1="238" y1="114" x2="294" y2="114" stroke="#60A5FA" stroke-width="2" marker-end="url(#a-b)"/>
-  <rect x="300" y="62" width="204" height="104" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1.3"/>
-  <rect x="300" y="62" width="204" height="4" rx="2" fill="#60A5FA"/>
+  <line x1="238" y1="114" x2="294" y2="114" stroke="#7ec9ba" stroke-width="2" marker-end="url(#a-t)"/>
+  <rect x="300" y="62" width="204" height="104" rx="8" fill="#1b2b28" stroke="#2c3d3a" stroke-width="1.3"/>
+  <rect x="300" y="62" width="204" height="4" rx="2" fill="#7ec9ba"/>
   <text x="402" y="92" text-anchor="middle" class="t-t">2. 提取胜出 Post ID</text>
   <text x="402" y="114" text-anchor="middle" class="t-s">3–5 个经核验合格 B 端线索</text>
   <text x="402" y="134" text-anchor="middle" class="t-m">Use Existing Post 复用原贴</text>
   <text x="402" y="152" text-anchor="middle" class="t-m">保留赞评互动 · 仍须核对兼容</text>
 
   <!-- Step 3: CBO -->
-  <line x1="504" y1="114" x2="558" y2="114" stroke="#34D399" stroke-width="2" marker-end="url(#a-g)"/>
-  <rect x="564" y="62" width="224" height="104" rx="8" fill="#064E3B" stroke="#10B981" stroke-width="1.5"/>
-  <rect x="564" y="62" width="224" height="4" rx="2" fill="#10B981"/>
-  <text x="676" y="92" text-anchor="middle" class="t-t" style="fill:#A7F3D0">3. CBO 常青放量池</text>
-  <text x="676" y="114" text-anchor="middle" class="t-s" style="fill:#D1FAE5">同梯队 · Spend Limits 防偏食</text>
-  <text x="676" y="134" text-anchor="middle" class="t-m" style="fill:#A7F3D0">规则 2：达标每日 +15%（含上限）</text>
-  <text x="676" y="152" text-anchor="middle" class="t-m" style="fill:#A7F3D0">规则 3：劣变每日 -15%（含下限）</text>
+  <line x1="504" y1="114" x2="558" y2="114" stroke="#34d399" stroke-width="2" marker-end="url(#a-g)"/>
+  <rect x="564" y="62" width="224" height="104" rx="8" fill="#13362f" stroke="#34d399" stroke-width="1.5"/>
+  <rect x="564" y="62" width="224" height="4" rx="2" fill="#34d399"/>
+  <text x="676" y="92" text-anchor="middle" class="t-t" style="fill:#b8ece0">3. CBO 常青放量池</text>
+  <text x="676" y="114" text-anchor="middle" class="t-s" style="fill:#dce6e3">同梯队 · Spend Limits 防偏食</text>
+  <text x="676" y="134" text-anchor="middle" class="t-m" style="fill:#b8ece0">规则 2：达标每日 +15%（含上限）</text>
+  <text x="676" y="152" text-anchor="middle" class="t-m" style="fill:#b8ece0">规则 3：劣变每日 -15%（含下限）</text>
 
   <!-- Step 4: Refresh loop -->
-  <line x1="788" y1="114" x2="824" y2="114" stroke="#60A5FA" stroke-width="2" marker-end="url(#a-b)"/>
-  <rect x="830" y="62" width="104" height="104" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1.3"/>
+  <line x1="788" y1="114" x2="824" y2="114" stroke="#7ec9ba" stroke-width="2" marker-end="url(#a-t)"/>
+  <rect x="830" y="62" width="104" height="104" rx="8" fill="#1b2b28" stroke="#2c3d3a" stroke-width="1.3"/>
   <text x="882" y="94" text-anchor="middle" class="t-t">疲劳代谢</text>
   <text x="882" y="116" text-anchor="middle" class="t-m">Freq &gt; 2.5</text>
   <text x="882" y="134" text-anchor="middle" class="t-m">且成本连涨</text>
   <text x="882" y="152" text-anchor="middle" class="t-m">换新胜出贴</text>
 
-  <path d="M 882 166 L 882 232 L 402 232 L 402 172" fill="none" stroke="#34D399" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#a-g)"/>
-  <rect x="520" y="216" width="248" height="30" rx="15" fill="#172536" stroke="#3B82F6" stroke-width="1"/>
-  <text x="644" y="236" text-anchor="middle" class="t-m" style="fill:#BFDBFE">每周由 ABO 持续补入新胜出 Post ID</text>
+  <path d="M 882 166 L 882 232 L 402 232 L 402 172" fill="none" stroke="#34d399" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#a-g)"/>
+  <rect x="520" y="216" width="248" height="30" rx="15" fill="#17332e" stroke="#7ec9ba" stroke-width="1"/>
+  <text x="644" y="236" text-anchor="middle" class="t-m" style="fill:#b8ece0">每周由 ABO 持续补入新胜出 Post ID</text>
 </svg>

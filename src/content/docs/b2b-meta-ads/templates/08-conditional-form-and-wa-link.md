@@ -35,13 +35,13 @@ description: 对应第 4 章：Higher Intent + Conditional Logic Q1–Q4 完整�
 ### End Card A（合格 B 端跳转页）
 
 - **Headline**：`Thank You! Your Wholesale Request Is Ready`
-- **Description**：`Our export specialist has received your inquiry. Tap below to get our 2026 B2B Catalog & Tiered FOB Price List directly on WhatsApp.`
+- **Description**：`Our export specialist has received your inquiry. Tap below to get our latest B2B Catalog & Tiered FOB Price List directly on WhatsApp.`
 - **Call-to-Action 按钮类型**：`View Website`（填入下方 `wa.me` 链接）
 - **CTA 按钮文字**：`Get Price List on WhatsApp Now`
 - **预填话术链接模板**（将 `你的纯数字手机号` 替换为不含 `+` 号和空格的国际区号+号码）：
 
 ```text
-https://wa.me/你的纯数字手机号?text=Hi,%20I%20just%20submitted%20the%20B2B%20form%20on%20Facebook.%20Please%20send%20me%20the%202026%20Wholesale%20Catalog%20and%20MOQ%20Price%20List.%20My%20company%20name%20is:%20
+https://wa.me/你的纯数字手机号?text=Hi,%20I%20just%20submitted%20the%20B2B%20form%20on%20Facebook.%20Please%20send%20me%20the%20latest%20Wholesale%20Catalog%20and%20MOQ%20Price%20List.%20My%20company%20name%20is:%20
 ```
 
 ### End Card B（C 端散客劝退页）

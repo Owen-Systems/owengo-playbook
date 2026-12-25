@@ -3,7 +3,7 @@ title: 第一册总览：《外贸 B2B Meta 广告实战指南》
 description: 从投放国家、视频脚本和即时表单到 WhatsApp 跟进与 CAPI 回传，按岗位查找 7 章指南、12 份模板和 10 款工具。
 ---
 
-**第一册 · V0.3.2 · 2026-12-21 更新**　[首次上线 7 天排期](/b2b-meta-ads/roadmap/) · [版本记录](/b2b-meta-ads/changelog/) · [作者与方法](/about/)
+**第一册 · V0.3.3 · 2026-12-25 更新**　[首次上线 7 天排期](/b2b-meta-ads/roadmap/) · [版本记录](/b2b-meta-ads/changelog/) · [作者与方法](/about/)
 
 ## 按工作任务开始
 
@@ -37,7 +37,7 @@ description: 从投放国家、视频脚本和即时表单到 WhatsApp 跟进与
 老板拍板启动后，可直接复制下方清单按岗位发给对应同事：
 
 ```text
-【OwenGo Playbook · B2B Meta 广告启动必读清单】
+【OWENGO. Playbook · B2B Meta 广告启动必读清单】
 首次上线 7 天分工排期：https://playbook.owengo.space/b2b-meta-ads/roadmap/
 
 1. 给投手（上线前必看 3 页）

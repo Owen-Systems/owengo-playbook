@@ -38,13 +38,6 @@
     </div>
   </div>
 
-  <div class="owen-section-title">可选 · 复核同一批次的成本</div>
-  <div class="owen-field-grid">
-    <label>广告花费（美元）<input class="owen-input" data-batch type="number" min="0" step="any" /></label>
-    <label>去重表单数<input class="owen-input" data-batch type="number" min="0" /></label>
-    <label>合格数<input class="owen-input" data-batch type="number" min="0" /></label>
-  </div>
-  <div class="owen-code-box" data-analysis role="status"></div>
   <div class="owen-kpi-grid">
     <div class="owen-kpi-card">
       <div class="owen-kpi-label">单笔最高可承受获客成本（Max CAC）</div>
@@ -66,7 +59,14 @@
   </div>
 
   <p class="owen-field-hint" data-out="inputHint" role="status" hidden>请检查数值范围。毛利 1–10000000，获客占比与有效率 1–100%，成单率 0.1–100%。</p>
-  <div class="owen-alert" data-out="guardrail" hidden></div>
+
+  <div class="owen-section-title">可选 · 复核同一批次的成本</div>
+  <div class="owen-field-grid">
+    <label>广告花费（美元）<input class="owen-input" data-batch type="number" min="0" step="any" /></label>
+    <label>去重表单数<input class="owen-input" data-batch type="number" min="0" /></label>
+    <label>合格数<input class="owen-input" data-batch type="number" min="0" /></label>
+  </div>
+  <div class="owen-code-box" data-analysis role="status"></div>
 
   <div class="owen-section-title">冷启动预算与 Meta 后台 3 套 Automated Rules 换算参考</div>
   <div class="owen-table-wrap">
@@ -148,7 +148,6 @@
         maxCac: root.querySelector('[data-out="maxCac"]'),
         targetCpql: root.querySelector('[data-out="targetCpql"]'),
         targetCpl: root.querySelector('[data-out="targetCpl"]'),
-        guardrail: root.querySelector('[data-out="guardrail"]'),
         aboBudget: root.querySelector('[data-out="aboBudget"]'),
         cboBudget: root.querySelector('[data-out="cboBudget"]'),
         rule1: root.querySelector('[data-out="rule1"]'),
@@ -175,7 +174,6 @@
         save.disabled = copyBtn.disabled = incomplete;
         root.querySelectorAll('.owen-kpi-grid,.owen-table-wrap,[data-analysis]').forEach(el=>el.hidden=incomplete);
         if (incomplete) {
-          outs.guardrail.hidden = true;
           outs.copyStatus.textContent = '';
           return;
         }
@@ -228,7 +226,7 @@
           summary.textContent,
           ...(hasBatch ? [`本批花费 ${fmtUsd(spend)} | 去重表单 ${leads} | 合格 ${qualified}`] : []),
           '参考阈值（源自初始 SOP 草稿，实盘前需按品类与目标 CPL 校准）',
-          '=== OwenGo Playbook · B2B CPQL 与自动化规则参考参数 ===',
+          '=== OWENGO. Playbook · B2B CPQL 与自动化规则参考参数 ===',
           `输入参数：单笔毛利 ${fmtUsd(margin)} | 获客占比 ${cacRatio}% | 合格成单率 ${closeRate}% | 表单有效率 ${qualRate}%`,
           `测算结果：Max CAC = ${fmtUsd(maxCac)} | Target CPQL = ${fmtUsd(targetCpql)} | Target CPL = ${fmtUsd(targetCpl)}`,
           `ABO 单组测试参考预算：$${aboLow} ~ $${aboHigh} / 组 / 天`,

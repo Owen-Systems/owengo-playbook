@@ -18,7 +18,7 @@ const jsonLd = {
     },
     {
       '@type': 'WebSite',
-      name: 'OwenGo Playbook',
+      name: 'OWENGO. Playbook',
       url: siteUrl,
       inLanguage: 'zh-CN',
       publisher: {
@@ -119,7 +119,7 @@ export default defineConfig({
             {
               label: '版本更新日志（Changelog）',
               slug: 'b2b-meta-ads/changelog',
-              badge: { text: 'V0.3.2', variant: 'note' },
+              badge: { text: 'V0.3.3', variant: 'note' },
             },
             {
               label: '问题诊断中心（6 篇）',
@@ -244,7 +244,7 @@ export default defineConfig({
               items: [
                 { label: '工具总览与隐私说明', slug: 'b2b-meta-ads/tools' },
                 { label: 'CPQL 与自动化规则计算器', slug: 'b2b-meta-ads/tools/cpql-rule-calculator' },
-                { label: '国家梯队与黑名单生成器', slug: 'b2b-meta-ads/tools/country-tier-builder' },
+                { label: '国家梯队与地区排除生成器', slug: 'b2b-meta-ads/tools/country-tier-builder' },
                 { label: '三层级广告命名生成器', slug: 'b2b-meta-ads/tools/naming-generator' },
                 { label: 'Facebook 广告上线检查表', slug: 'b2b-meta-ads/tools/launch-checklist' },
                 { label: 'UTM 链接生成器', slug: 'b2b-meta-ads/tools/utm-builder' },

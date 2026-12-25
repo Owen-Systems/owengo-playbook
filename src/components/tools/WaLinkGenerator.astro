@@ -31,12 +31,26 @@
 
   <div class="owen-field">
     <label for="wa-message">英文预填话术（点击链接后自动填入客户 WhatsApp 输入框）</label>
-    <textarea id="wa-message" class="owen-textarea" data-wa-input="message">Hi, I just submitted the B2B form on Facebook. Please send me the 2026 Wholesale Catalog and MOQ Price List. My company name is: </textarea>
-    <span class="owen-field-hint" data-wa-out="msgHint">当前字符数：143（建议控制在 220 字符以内，降低移动端截断风险）</span>
+    <textarea id="wa-message" class="owen-textarea" data-wa-input="message">Hi, I just submitted the B2B form on Facebook. Please send me the latest Wholesale Catalog and MOQ Price List. My company name is: </textarea>
+    <span class="owen-field-hint" data-wa-out="msgHint">当前字符数：131（建议控制在 220 字符以内，降低移动端截断风险）</span>
     <div data-wa-out="lineActions" hidden>
       <button type="button" class="owen-btn" data-wa-action="flattenLines">一键压成单行</button>
     </div>
   </div>
+
+  <details class="owen-group-box" data-wa-icebreaker>
+    <summary class="owen-group-title" style="cursor:pointer;margin-bottom:0;">业务员主动破冰快速填空（可选）</summary>
+    <div class="owen-field-grid" style="margin-top:0.85rem;">
+      <label>客户称呼（First Name）<input class="owen-input" type="text" placeholder="例如：David" data-wa-ib="name" /></label>
+      <label>公司名（Company）<input class="owen-input" type="text" placeholder="例如：Apex Office Ltd." data-wa-ib="company" /></label>
+      <label>产品关键词（Product）<input class="owen-input" type="text" placeholder="例如：standing desks" data-wa-ib="product" /></label>
+      <label>采购量 / 项目（Volume）<input class="owen-input" type="text" placeholder="例如：100 pcs trial order" data-wa-ib="volume" /></label>
+    </div>
+    <div class="owen-tool-actions">
+      <button type="button" class="owen-btn" data-wa-action="fillIcebreaker">填入破冰话术</button>
+      <span class="owen-field-hint">仅在本地拼接单行英文首联话术并更新链接与二维码，不会上传客户信息。</span>
+    </div>
+  </details>
 
   <div class="owen-alert" data-wa-out="warn" aria-live="polite" hidden></div>
 
@@ -77,11 +91,11 @@
         fair: 'Hi, we met at the trade fair. Could you send the product catalog?',
         site: 'Hi, I found your website. Could you quote the following model and quantity? ',
         sceneA:
-          'Hi, I just submitted the B2B form on Facebook. Please send me the 2026 Wholesale Catalog and MOQ Price List. My company name is: ',
+          'Hi, I just submitted the B2B form on Facebook. Please send me the latest Wholesale Catalog and MOQ Price List. My company name is: ',
         sceneB:
           'Hi, I just submitted an industrial inquiry on Facebook. Please share the Datasheet and technical quotation. My company name is: ',
         sales5m:
-          'Hi, thanks for your B2B inquiry on Facebook. Sharing our 2026 Catalog & FOB Price List here. Which destination port do you usually ship to?',
+          'Hi, thanks for your B2B inquiry on Facebook. Sharing our latest Catalog & FOB Price List here. Which destination port do you usually ship to?',
       };
 
       const phoneEl = root.querySelector('[data-wa-input="phone"]');
@@ -109,8 +123,10 @@
         const warnings = [];
         const isLenValid = /^[1-9]\d{7,14}$/.test(digits) && /^\+?[\d ()-]+$/.test(phoneEl.value.trim());
 
-        if (!digits) {
+        if (!phoneEl.value.trim()) {
           phoneHintEl.textContent = '请输入包含国际区号的纯数字手机号（例如中国 86138...，美国 1415...）。';
+        } else if (!digits) {
+          phoneHintEl.textContent = '未检测到数字，请输入包含国际区号的手机号。';
           warnings.push('尚未输入有效手机号码，无法生成可跳转的 wa.me 链接。');
         } else {
           phoneHintEl.textContent = `已自动清洗为纯数字：${digits}${digits === '8613800138000' ? '（当前为占位示例号码，上线前请务必替换）' : ''}`;
@@ -189,6 +205,25 @@
             update();
           }
         });
+      });
+
+      const fillIcebreakerBtn = root.querySelector('[data-wa-action="fillIcebreaker"]');
+      fillIcebreakerBtn?.addEventListener('click', () => {
+        const val = (key: string) =>
+          (root.querySelector(`[data-wa-ib="${key}"]`) as HTMLInputElement | null)?.value.replace(/[\r\n]+/g, ' ').trim() || '';
+        const name = val('name') || 'there';
+        const company = val('company');
+        const product = val('product') || 'our products';
+        const volume = val('volume');
+        const parts = [
+          `Hi ${name}, thanks for your inquiry on Facebook regarding ${product}`,
+          company ? ` for ${company}` : '',
+          volume ? ` (est. ${volume})` : '',
+          `. Sharing our latest catalog & FOB price list here. Which port do you usually ship to?`,
+        ];
+        msgEl.value = parts.join('');
+        msgEl.focus();
+        update();
       });
 
       copyUrlBtn.addEventListener('click', () => {

@@ -36,6 +36,10 @@ const countryNames = new Intl.DisplayNames('en', { type: 'region' });
 
   <fieldset class="owen-tool-fieldset">
     <legend>排除国家（可选，仅勾选无法服务的地区）</legend>
+    <div class="owen-tool-presets" style="margin-block-end:0.65rem;">
+      <button type="button" class="owen-btn" data-country-fill-exclusions>填入常见 6 国排除参考</button>
+      <button type="button" class="owen-btn" data-country-clear-exclusions>清空排除</button>
+    </div>
     <div class="owen-tool-country-exclusions">
       {exampleExclusions.map((code) => (
         <label class="owen-tool-country-option">
@@ -240,6 +244,15 @@ const countryNames = new Intl.DisplayNames('en', { type: 'region' });
           }
           render();
         });
+      });
+      tool.querySelector<HTMLButtonElement>('[data-country-fill-exclusions]')?.addEventListener('click', () => {
+        for (const input of excluded) input.checked = true;
+        render();
+      });
+      tool.querySelector<HTMLButtonElement>('[data-country-clear-exclusions]')?.addEventListener('click', () => {
+        for (const input of excluded) input.checked = false;
+        extra.value = '';
+        render();
       });
       tool.addEventListener('input', render);
       for (const button of copyButtons) {

@@ -599,10 +599,15 @@ img[src="/images/b2b-meta-loop.svg"] {
   margin-top: 0.75rem;
   padding: 0.45rem 0.85rem;
   border-radius: 0.35rem;
-  background-color: var(--sl-color-accent);
-  color: #ffffff;
+  background-color: #7ec9ba;
+  color: #162322;
   font-size: 0.8125rem;
   font-weight: 600;
+}
+
+:root[data-theme='light'] .owen-card-preview-btn {
+  background-color: #236b5e;
+  color: #ffffff;
 }
 
 :root[data-theme='light'] img[src^='/images/'][src$='.svg'] {
@@ -666,6 +671,7 @@ img[src="/images/b2b-meta-loop.svg"] {
 }
 .field-guide b,.field-guide a::after {color:var(--sl-color-text-accent)}
 .field-guide a::after {content:'→'}
+.field-guide a[target='_blank']::after {content:'↗'}
 .field-guide a:hover span {text-decoration:underline}
 @media (min-width:50rem) and (max-width:66rem) {
   .hero:has(.field-guide) {grid-template-columns: 1.25fr 1fr}

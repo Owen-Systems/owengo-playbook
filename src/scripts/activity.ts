@@ -16,6 +16,7 @@ document.addEventListener('click', e => {
   if (el.closest('a[download], a[href^="/downloads/"], [data-save]')) emit('download_click');
   if (el.closest('a[href^="/b2b-meta-ads/tools/"]')) emit('tool_link');
   if (el.closest('a[href^="https://owengo.space"]')) emit('contact_click');
+  if (el.closest('a[href^="https://audit.owengo.space"]')) emit('audit_click');
   if (el.closest('.expressive-code .copy button')) emit('code_copy_click');
 });
 document.addEventListener('playbook:copied',()=>emit('copy_success'));

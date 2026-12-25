@@ -7,6 +7,12 @@ description: 记录《外贸 B2B Meta 广告实战指南》每个版本的章节
 
 ---
 
+## V0.3.3（2026-12-25）— OWENGO 视觉全量对齐、跨年文案去硬编码与工具交互优化
+
+- **OWENGO 视觉资产与品牌统一**：重绘 `favicon.svg`、4 张原理 SVG 图解与 5 张 1200×630 社媒分享封面（`og-cover.png` 及 `share-*.png`），全面对齐深墨青 / 松石青视觉系统；修复 `.owen-card-preview-btn` 暗色模式按钮对比度；将 `jsonLd`、`<head>` 兜底、`rss.xml`、`404`、派发清单、工具摘要、`README.md` 与 `llms.txt` 统一为 `OWENGO. Playbook`；侧边栏术语同步为「国家梯队与地区排除生成器」。
+- **首页外链与跨年文案收口**：首页「按岗位开始」补齐 `audit.owengo.space` 新窗口外链属性与 `↗` 标识，并将第二行标签调整为岗位语义「主管」；本地 `activity.ts` 新增 `audit_click` 粗粒度事件；在 [工具总览](/b2b-meta-ads/tools/)、`llms.txt` 与 `README.md` 同步独立诊断工具入口；清理 [第 4 章](/b2b-meta-ads/chapters/04-conditional-lead-form/)、模板 07/08/12 与 [WhatsApp 工具](/b2b-meta-ads/tools/wa-link-generator/) 中的硬编码 `2026` 话术，改为 `latest` / `[Year]`。
+- **核心工具交互优化**：[CPQL 计算器](/b2b-meta-ads/tools/cpql-rule-calculator/) 将可选批次复核移至主 KPI 卡片下方并清理废弃 DOM；[条件表单自检器](/b2b-meta-ads/tools/form-logic-checker/) 支持 `Pass / Warn / Fail` 三级状态配色；[WhatsApp 生成器](/b2b-meta-ads/tools/wa-link-generator/) 首屏空号不再直接弹黄框并新增折叠式「业务员主动破冰快速填空」；[国家梯队工具](/b2b-meta-ads/tools/country-tier-builder/) 新增一键填入常见 6 国排除参考与清空按钮（保持默认不勾选）。本版未新增实盘数据。
+
 ## V0.3.2（2026-12-21）— 工具联动与本地暂存、3 张原理图解与 7 天落地排期
 
 - **工具体验与联动**：为 [销售漏斗计算器](/b2b-meta-ads/tools/funnel-review/) 增加批发/工业双演示情景与清空按钮；为 [上线检查表](/b2b-meta-ads/tools/launch-checklist/) 增加纯本地 `localStorage` 进度自动暂存（清空时同步移除）；打通 [广告命名生成器](/b2b-meta-ads/tools/naming-generator/) → [UTM 生成器](/b2b-meta-ads/tools/utm-builder/) 一键带入参数。

@@ -36,7 +36,7 @@ export function GET() {
   const xml =
     '<?xml version="1.0" encoding="UTF-8"?>' +
     '<rss version="2.0"><channel>' +
-    '<title>OwenGo Playbook</title>' +
+    '<title>OWENGO. Playbook</title>' +
     '<link>' + url + '</link>' +
     '<description>Owen 的出海实战活文档（外贸 B2B Meta 广告实战指南）版本更新订阅</description>' +
     items.join('') +

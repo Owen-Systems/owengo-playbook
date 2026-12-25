@@ -1,8 +1,8 @@
-# OwenGo Playbook — Owen 的出海实战活文档（Living Playbook）
+# OWENGO. Playbook — Owen 的出海实战活文档（Living Playbook）
 
-> **当前版本：`V0.3.2`（2026-12-21）** ｜ **Owen Systems 出品 · Owen 主理**
+> **当前版本：`V0.3.3`（2026-12-25）** ｜ **Owen Systems 出品 · Owen 主理**
 >
-> **Owen 主站**：[https://owengo.space](https://owengo.space) ｜ **在线文档**：[https://playbook.owengo.space](https://playbook.owengo.space) ｜ **GitHub**：[Owen-Systems/owengo-playbook](https://github.com/Owen-Systems/owengo-playbook)
+> **Owen 主站**：[https://owengo.space](https://owengo.space) ｜ **询盘漏损自测器**：[https://audit.owengo.space](https://audit.owengo.space) ｜ **在线文档**：[https://playbook.owengo.space](https://playbook.owengo.space) ｜ **GitHub**：[Owen-Systems/owengo-playbook](https://github.com/Owen-Systems/owengo-playbook)
 >
 > **定位**：Owen 的出海实战活文档（Living Playbook）——按主题分册沉淀、随一线实战实验持续迭代。**当前第一册聚焦《外贸 B2B Meta 广告实战指南》**，独立挂载于 [`/b2b-meta-ads/`](https://playbook.owengo.space/b2b-meta-ads/)，为后续同域名下拓展更多出海专题手册预留独立路由空间。
 

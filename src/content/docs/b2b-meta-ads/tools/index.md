@@ -15,7 +15,7 @@ description: 面向外贸 B2B 投手的 10 款浏览器本地工具，涵盖询�
 - **选择接单方式**　网站用 [UTM 参数](/b2b-meta-ads/tools/utm-builder/)，即时表单用 [分支自检](/b2b-meta-ads/tools/form-logic-checker/)，会话入口用 [WhatsApp 二维码](/b2b-meta-ads/tools/wa-link-generator/)。
 - **接到询盘后**　[核对采购信息](/b2b-meta-ads/tools/lead-score/) → [检查回传结构](/b2b-meta-ads/tools/capi-payload-builder/) → [复盘成交](/b2b-meta-ads/tools/funnel-review/)
 
-## 工具清单（V0.3.2 · 共 10 款）
+## 工具清单（V0.3.3 · 共 10 款）
 
 | 工具名称 | 核心用途 | 对应章节 / 模板 |
 | :--- | :--- | :--- |
@@ -29,5 +29,7 @@ description: 面向外贸 B2B 投手的 10 款浏览器本地工具，涵盖询�
 | [**B2B 询盘质量评分器**](/b2b-meta-ads/tools/lead-score/) | 按采购用途、规格、起订量、排期与联系授权核对下一步跟进动作并复制分级结论 | [第 7 章](/b2b-meta-ads/chapters/07-sales-follow-up-sop/) · [模板 12](/b2b-meta-ads/templates/12-whatsapp-scripts-and-sla/) |
 | [**CAPI QualifiedLead 与飞书/企微群卡片 JSON 生成器**](/b2b-meta-ads/tools/capi-payload-builder/) | 生成可直接粘贴进 Make HTTP 模块的 Meta CAPI CRM 请求体与飞书互动卡片 / 企微 Markdown 合法 JSON，含安全提醒、本地 SHA-256 测试与卡片预览 | [第 5 章](/b2b-meta-ads/chapters/05-nocode-capi-loop/) · [模板 10](/b2b-meta-ads/templates/10-make-capi-webhook-blueprint/) · [模板 09](/b2b-meta-ads/templates/09-lead-tracker-capi-sheet/) |
 | [**外贸销售漏斗与广告回报计算器**](/b2b-meta-ads/tools/funnel-review/) | 核对从表单到成交的转化率、有效成本、ROAS 和扣除广告费后的剩余毛利 | [第 1 章](/b2b-meta-ads/chapters/01-algorithm-and-mindset/) · [成本计算器](/b2b-meta-ads/tools/cpql-rule-calculator/) |
+
+- **独立配套诊断工具（站外链接）**：[5 层询盘漏损自测器（audit.owengo.space）↗](https://audit.owengo.space) — 面向老板 30 秒估算从广告点击到成交各层的询盘流失与预算空间。
 
 [下载团队复盘表](/b2b-meta-ads/resources/) · [按问题排查](/b2b-meta-ads/troubleshooting/)

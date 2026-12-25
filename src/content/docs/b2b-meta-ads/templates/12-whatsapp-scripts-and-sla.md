@@ -10,10 +10,10 @@ description: 对应第 7 章：成品批发 5 分钟 WhatsApp 破冰英文模板
 收到群机器人推送后 **5 分钟内** 发出以下结构消息（核对需求 + 发 PDF 图册 + 问目的港/定制需求）：
 
 ```text
-Hi [First Name], this is [Your Name] from [Brand] Factory in Foshan. I just received your wholesale inquiry from Facebook regarding our Pneumatic Mobile Standing Desks (saw your estimated volume is [Volume]). I've attached our 2026 B2B Catalog & Tiered FOB Price List (PDF) right below. Quick question to help me calculate accurate landed costs for [Company Name]: Which port or warehouse zip code do you usually ship to, and are you looking for standard stock colors or custom OEM branding?
+Hi [First Name], this is [Your Name] from [Brand] Factory in Foshan. I just received your wholesale inquiry from Facebook regarding our Pneumatic Mobile Standing Desks (saw your estimated volume is [Volume]). I've attached our latest B2B Catalog & Tiered FOB Price List (PDF) right below. Quick question to help me calculate accurate landed costs for [Company Name]: Which port or warehouse zip code do you usually ship to, and are you looking for standard stock colors or custom OEM branding?
 ```
 
-*(提示：同步抄送一封主题为 `Re: Your 2026 Wholesale Catalog & FOB Price List - [Company Name]` 的企业邮件，防止客户 WhatsApp 号码暂未登录桌面端。)*
+*(提示：同步抄送一封主题为 `Re: Your Latest Wholesale Catalog & FOB Price List - [Company Name]` 的企业邮件，防止客户 WhatsApp 号码暂未登录桌面端。)*
 
 ---
 
