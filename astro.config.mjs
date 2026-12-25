@@ -35,7 +35,7 @@ export default defineConfig({
 
   integrations: [
     starlight({
-      title: 'OwenGo Playbook',
+      title: 'OWENGO. Playbook',
       description:
         'Owen 的出海实战活文档（Living Playbook）：当前第一册聚焦《外贸 B2B Meta 广告实战指南》，提供素材即定向 + 条件逻辑表单 + CAPI 转化回传全链路 SOP 与可复制模板。',
       locales: {
@@ -95,8 +95,13 @@ export default defineConfig({
       ],
       social: [
         {
+          icon: 'rocket',
+          label: '5 层询盘漏损自测器（audit.owengo.space）',
+          href: 'https://audit.owengo.space',
+        },
+        {
           icon: 'external',
-          label: 'Owen 主站 / 项目总览',
+          label: 'OWENGO 主站 / 项目总览',
           href: 'https://owengo.space',
         },
         {

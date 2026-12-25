@@ -101,6 +101,14 @@ if (!isHome && !is404) {
 }
 ---
 
+<script is:inline>
+  try {
+    if (!localStorage.getItem('starlight-theme')) {
+      localStorage.setItem('starlight-theme', 'light');
+      document.documentElement.dataset.theme = 'light';
+    }
+  } catch {}
+</script>
 <Default />
 <meta property="og:image" content={cover.href} />
 <meta name="twitter:image" content={cover.href} />

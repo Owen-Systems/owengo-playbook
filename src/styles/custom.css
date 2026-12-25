@@ -1,19 +1,140 @@
-/* 克制专业的工业工程级中文排版样式（无浮夸动画） */
+/* OWENGO · Playbook — 与 owengo.space / audit.owengo.space 统一视觉系统
+ * 雾白宣纸底 (#f3f6f5) + 深墨青 (#162322) + 松石青 (#236b5e / #7ec9ba) + 琥珀金 (#d9a03f)
+ */
 
 :root {
   --sl-font: 'Inter', 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
   --sl-font-mono: 'JetBrains Mono', 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* 暗色主题默认稳重工业蓝灰 */
-  --sl-color-accent-low: #172536;
-  --sl-color-accent: #3b7dd8;
-  --sl-color-accent-high: #b8d4f8;
+  /* 暗色主题：OWENGO 深墨青 × 松石青 */
+  --sl-color-bg: #111c1b;
+  --sl-color-bg-nav: #162322;
+  --sl-color-bg-sidebar: #14201f;
+  --sl-color-bg-inline-code: #1b2b28;
+  --sl-color-white: #f3f6f5;
+  --sl-color-gray-1: #dce6e3;
+  --sl-color-gray-2: #b6c4bf;
+  --sl-color-gray-3: #8fa39d;
+  --sl-color-gray-4: #596b67;
+  --sl-color-gray-5: #2c3d3a;
+  --sl-color-gray-6: #1b2b28;
+  --sl-color-hairline: #283835;
+  --sl-color-hairline-light: #22322f;
+  --sl-color-hairline-shade: #283835;
+  --sl-color-accent-low: #17332e;
+  --sl-color-accent: #7ec9ba;
+  --sl-color-accent-high: #b8ece0;
+  --sl-color-text-accent: #7ec9ba;
 }
 
 :root[data-theme='light'] {
-  --sl-color-accent-low: #e6effa;
-  --sl-color-accent: #1d4ed8;
-  --sl-color-accent-high: #172c5e;
+  /* 浅色主题（默认）：OWENGO 雾白宣纸底 × 深墨青 × 深松石青 */
+  --sl-color-bg: #f3f6f5;
+  --sl-color-bg-nav: #ffffff;
+  --sl-color-bg-sidebar: #ffffff;
+  --sl-color-bg-inline-code: #e8eeec;
+  --sl-color-white: #162322;
+  --sl-color-gray-1: #1b2b28;
+  --sl-color-gray-2: #394b48;
+  --sl-color-gray-3: #596b67;
+  --sl-color-gray-4: #7b8c88;
+  --sl-color-gray-5: #d9e1dd;
+  --sl-color-gray-6: #e8eeec;
+  --sl-color-gray-7: #f3f6f5;
+  --sl-color-black: #ffffff;
+  --sl-color-hairline: #d9e1dd;
+  --sl-color-hairline-light: #e5ece9;
+  --sl-color-hairline-shade: #d9e1dd;
+  --sl-color-accent-low: #e3f2ef;
+  --sl-color-accent: #236b5e;
+  --sl-color-accent-high: #143d36;
+  --sl-color-text-accent: #236b5e;
+}
+
+/* 与 owengo.space / audit.owengo.space 统一的深墨青顶栏 */
+header.header {
+  background-color: #162322;
+  border-bottom-color: #31413e;
+  color: #f3f6f5;
+}
+
+header.header .site-title {
+  color: #f3f6f5;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+header.header .site-title:hover {
+  color: #7ec9ba;
+}
+
+header.header site-search button[data-open-modal] {
+  background-color: #1b2b28;
+  border-color: #31413e;
+  color: #c8d6d2;
+}
+
+header.header site-search button[data-open-modal]:hover {
+  border-color: #7ec9ba;
+  color: #ffffff;
+}
+
+header.header site-search kbd {
+  background-color: #162322;
+  color: #9cb2ac;
+}
+
+header.header .social-icons a,
+header.header starlight-theme-select,
+header.header starlight-theme-select label,
+header.header starlight-theme-select select {
+  color: #c8d6d2;
+}
+
+header.header .social-icons a:hover,
+header.header starlight-theme-select select:hover {
+  color: #7ec9ba;
+}
+
+header.header starlight-theme-select option {
+  background-color: #162322;
+  color: #f3f6f5;
+}
+
+header.header starlight-menu-button button {
+  background-color: #1b2b28;
+  color: #f3f6f5;
+  box-shadow: none;
+  border: 1px solid #31413e;
+}
+
+/* 按钮与卡片细节对齐 OWENGO */
+.sl-link-button.primary {
+  background-color: #7ec9ba;
+  border-color: #7ec9ba;
+  color: #162322;
+  font-weight: 700;
+}
+
+:root[data-theme='light'] .sl-link-button.primary {
+  background-color: #162322;
+  border-color: #162322;
+  color: #f3f6f5;
+}
+
+:root[data-theme='light'] .sl-link-button.primary:hover {
+  background-color: #236b5e;
+  border-color: #236b5e;
+}
+
+:root[data-theme='light'] .sl-link-card {
+  background-color: #ffffff;
+  border-color: #d9e1dd;
+}
+
+:root[data-theme='light'] .sl-link-card:hover {
+  background-color: #eef7f5;
+  border-color: #236b5e;
 }
 
 .sl-markdown-content {
@@ -111,9 +232,21 @@ img[src="/images/b2b-meta-loop.svg"] {
 }
 
 .owen-btn-primary {
-  border-color: var(--sl-color-accent);
-  background-color: var(--sl-color-accent);
-  color: #ffffff;
+  border-color: #7ec9ba;
+  background-color: #7ec9ba;
+  color: #162322;
+}
+
+:root[data-theme='light'] .owen-btn-primary {
+  border-color: #162322;
+  background-color: #162322;
+  color: #f3f6f5;
+}
+
+:root[data-theme='light'] .owen-btn-primary:hover:not(:disabled) {
+  border-color: #236b5e;
+  background-color: #236b5e;
+  opacity: 1;
 }
 
 .owen-btn-primary:hover:not(:disabled) {
@@ -431,7 +564,7 @@ img[src="/images/b2b-meta-loop.svg"] {
   font-size: 0.9rem;
   font-weight: 700;
   color: #ffffff;
-  background-color: #2563eb;
+  background-color: #236b5e;
 }
 
 .owen-card-preview-head[data-tone='green'] {
