@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" width="960" height="280" role="img" aria-labelledby="sla-title sla-desc">
+  <title id="sla-title">外贸业务 5 分钟破冰与 48 小时线索分级流转图</title>
+  <desc id="sla-desc">展示线索入库后 5 分钟首次联系、背调核验、48 小时四态分级（Qualified、Quoted、待核验、Junk）以及仅将 Qualified 信号回传至 Meta CAPI 的流程。</desc>
+  <defs>
+    <marker id="sl-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7ec9ba"/>
+    </marker>
+    <marker id="sl-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="sl-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171"/>
+    </marker>
+    <style>
+      .t-h { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif; font-size: 13.5px; font-weight: 700; fill: #f3f6f5; }
+      .t-t { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif; font-size: 12px; font-weight: 700; fill: #f3f6f5; }
+      .t-s { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif; font-size: 11px; fill: #c8d6d2; }
+      .t-m { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif; font-size: 10.5px; fill: #8fa39d; }
+    </style>
+  </defs>
+
+  <rect width="960" height="280" rx="12" fill="#162322" stroke="#31413e" stroke-width="1.5"/>
+  <text x="480" y="30" text-anchor="middle" class="t-h">业务承接 SLA：5 分钟首联 → 背调核验 → 48 小时四态分级（流程示例）</text>
+
+  <!-- Step 1 -->
+  <rect x="26" y="88" width="144" height="96" rx="8" fill="#1b2b28" stroke="#7ec9ba" stroke-width="1.3"/>
+  <rect x="26" y="88" width="144" height="4" rx="2" fill="#7ec9ba"/>
+  <text x="98" y="118" text-anchor="middle" class="t-t">1. 入表与推送</text>
+  <text x="98" y="140" text-anchor="middle" class="t-s">群通知 + Lead ID</text>
+  <text x="98" y="160" text-anchor="middle" class="t-m">指派唯一责任业务</text>
+
+  <line x1="170" y1="136" x2="196" y2="136" stroke="#7ec9ba" stroke-width="2" marker-end="url(#sl-t)"/>
+
+  <!-- Step 2 -->
+  <rect x="202" y="88" width="154" height="96" rx="8" fill="#1b2b28" stroke="#7ec9ba" stroke-width="1.3"/>
+  <rect x="202" y="88" width="154" height="4" rx="2" fill="#7ec9ba"/>
+  <text x="279" y="118" text-anchor="middle" class="t-t">2. 5 分钟首联</text>
+  <text x="279" y="140" text-anchor="middle" class="t-s">WA 破冰 + 备用邮件</text>
+  <text x="279" y="160" text-anchor="middle" class="t-m">给资料 + 1 个轻问题</text>
+
+  <line x1="356" y1="136" x2="382" y2="136" stroke="#7ec9ba" stroke-width="2" marker-end="url(#sl-t)"/>
+
+  <!-- Step 3 -->
+  <rect x="388" y="88" width="154" height="96" rx="8" fill="#1b2b28" stroke="#d9a03f" stroke-width="1.3"/>
+  <rect x="388" y="88" width="154" height="4" rx="2" fill="#d9a03f"/>
+  <text x="465" y="118" text-anchor="middle" class="t-t">3. 证据核验</text>
+  <text x="465" y="140" text-anchor="middle" class="t-s">官网 / 邮箱 / 工况</text>
+  <text x="465" y="160" text-anchor="middle" class="t-m">用询盘评分器对齐口径</text>
+
+  <!-- Branches to 4 states -->
+  <path d="M 542 114 L 586 72 L 606 72" fill="none" stroke="#34d399" stroke-width="1.8" marker-end="url(#sl-g)"/>
+  <path d="M 542 128 L 606 122" fill="none" stroke="#7ec9ba" stroke-width="1.8" marker-end="url(#sl-t)"/>
+  <path d="M 542 146 L 606 174" fill="none" stroke="#d9a03f" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <path d="M 542 162 L 586 226 L 606 226" fill="none" stroke="#f87171" stroke-width="1.8" marker-end="url(#sl-r)"/>
+
+  <!-- State 1: Qualified -->
+  <rect x="612" y="50" width="166" height="44" rx="6" fill="#13362f" stroke="#34d399" stroke-width="1.4"/>
+  <text x="695" y="70" text-anchor="middle" class="t-t" style="fill:#b8ece0">Qualified 有效 B 端</text>
+  <text x="695" y="86" text-anchor="middle" class="t-m" style="fill:#dce6e3">48h 内写证据与时间</text>
+
+  <!-- State 2: Quoted -->
+  <rect x="612" y="102" width="166" height="40" rx="6" fill="#17332e" stroke="#7ec9ba" stroke-width="1.1"/>
+  <text x="695" y="121" text-anchor="middle" class="t-t">Quoted 已发报价</text>
+  <text x="695" y="136" text-anchor="middle" class="t-m">单独留痕，勿重复回传</text>
+
+  <!-- State 3: Pending -->
+  <rect x="612" y="152" width="166" height="40" rx="6" fill="#1b2b28" stroke="#d9a03f" stroke-width="1.1"/>
+  <text x="695" y="171" text-anchor="middle" class="t-t" style="fill:#f5cd7f">待核验 / 7 天追单</text>
+  <text x="695" y="186" text-anchor="middle" class="t-m">指定复核日期，暂不回传</text>
+
+  <!-- State 4: Junk -->
+  <rect x="612" y="204" width="166" height="44" rx="6" fill="#2b1819" stroke="#991b1b" stroke-width="1.3"/>
+  <text x="695" y="224" text-anchor="middle" class="t-t" style="fill:#fca5a5">Junk 无效线索</text>
+  <text x="695" y="240" text-anchor="middle" class="t-m" style="fill:#fecaca">严禁触发正面 CAPI 事件</text>
+
+  <!-- CAPI target -->
+  <line x1="778" y1="72" x2="808" y2="72" stroke="#34d399" stroke-width="2" marker-end="url(#sl-g)"/>
+  <rect x="814" y="48" width="120" height="48" rx="8" fill="#13362f" stroke="#34d399" stroke-width="1.5"/>
+  <text x="874" y="70" text-anchor="middle" class="t-t" style="fill:#b8ece0">Meta CAPI</text>
+  <text x="874" y="86" text-anchor="middle" class="t-m" style="fill:#dce6e3">QualifiedLead</text>
+
+  <rect x="814" y="204" width="120" height="44" rx="8" fill="#1b2b28" stroke="#31413e" stroke-dasharray="4 3"/>
+  <text x="874" y="224" text-anchor="middle" class="t-s" style="fill:#fca5a5">止步于表格</text>
+  <text x="874" y="240" text-anchor="middle" class="t-m">保护算法正样本</text>
+  <line x1="778" y1="226" x2="808" y2="226" stroke="#f87171" stroke-width="1.5" stroke-dasharray="3 3"/>
+</svg>

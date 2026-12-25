@@ -1,0 +1,817 @@
+---
+import { TOOLS_CATALOG, TROUBLESHOOTING_ITEMS, type RoleKey } from '../data/relations';
+import ToolSchematic from './ToolSchematic.astro';
+
+interface RoleView {
+  key: RoleKey;
+  index: string;
+  label: string;
+  headline: string;
+  steps: { num: string; title: string; href: string; external?: boolean }[];
+  issue: { title: string; href: string };
+  toolIds: string[];
+}
+
+const roleViews: RoleView[] = [
+  {
+    key: 'boss',
+    index: '01',
+    label: '老板',
+    headline: '先算清预算底线与 5 层漏损，再决定该拍板哪一步。',
+    steps: [
+      { num: '01', title: '30 秒估算 5 层询盘真实漏损（Audit ↗）', href: 'https://audit.owengo.space', external: true },
+      { num: '02', title: '用毛利反推 Target CPQL 与盈亏平衡线', href: '/b2b-meta-ads/tools/cpql-rule-calculator/' },
+      { num: '03', title: '复制首次上线 7 天排期与团队派发清单', href: '/b2b-meta-ads/roadmap/' },
+    ],
+    issue: { title: '表单成本很低，为什么没有订单？', href: '/b2b-meta-ads/troubleshooting/low-cpl/' },
+    toolIds: ['owengo-audit', 'cpql-rule-calculator', 'funnel-review'],
+  },
+  {
+    key: 'media',
+    index: '02',
+    label: '投手',
+    headline: '按梯队隔离市场，把前 3 秒门槛、表单分支与命名一次配齐。',
+    steps: [
+      { num: '01', title: '核对投放国家梯队与地区排除名单', href: '/b2b-meta-ads/tools/country-tier-builder/' },
+      { num: '02', title: '模拟批发 / 工业 / 个人自用表单出口', href: '/b2b-meta-ads/tools/form-logic-checker/' },
+      { num: '03', title: '逐项过一遍上线前 12 项检查表', href: '/b2b-meta-ads/tools/launch-checklist/' },
+    ],
+    issue: { title: '询盘质量差，怎么筛掉个人买家？', href: '/b2b-meta-ads/troubleshooting/lead-quality/' },
+    toolIds: ['form-logic-checker', 'country-tier-builder', 'naming-generator'],
+  },
+  {
+    key: 'sales',
+    index: '03',
+    label: '业务员',
+    headline: '5 分钟内用客户听得懂的首句破冰，48 小时内按证据分级。',
+    steps: [
+      { num: '01', title: '用主动破冰填空生成单行英文 WA 链接', href: '/b2b-meta-ads/tools/wa-link-generator/' },
+      { num: '02', title: '核对采购用途与规格，判定下一步追问', href: '/b2b-meta-ads/tools/lead-score/' },
+      { num: '03', title: '按第 7 章 SLA 与模板 12 跟进 7 天', href: '/b2b-meta-ads/chapters/07-sales-follow-up-sop/' },
+    ],
+    issue: { title: '表单客户不回复 WhatsApp 怎么办？', href: '/b2b-meta-ads/troubleshooting/no-reply/' },
+    toolIds: ['wa-link-generator', 'lead-score', 'funnel-review'],
+  },
+  {
+    key: 'tech',
+    index: '04',
+    label: '技术自动化',
+    headline: '打通表单入库、3 秒群卡片推送与 QualifiedLead 反向回传。',
+    steps: [
+      { num: '01', title: '按海外/飞书双栈对照 Make 节点顺序', href: '/b2b-meta-ads/chapters/05-nocode-capi-loop/' },
+      { num: '02', title: '组装合法 CAPI CRM 请求体与群卡片 JSON', href: '/b2b-meta-ads/tools/capi-payload-builder/' },
+      { num: '03', title: '用单条测试线索核对 Events Manager 断点', href: '/b2b-meta-ads/troubleshooting/capi-check/' },
+    ],
+    issue: { title: 'Meta CAPI 回传失败，如何定位断点？', href: '/b2b-meta-ads/troubleshooting/capi-check/' },
+    toolIds: ['capi-payload-builder', 'utm-builder', 'launch-checklist'],
+  },
+];
+
+const featuredToolIds = [
+  'cpql-rule-calculator',
+  'form-logic-checker',
+  'wa-link-generator',
+  'lead-score',
+  'capi-payload-builder',
+  'funnel-review',
+];
+const featuredTools = featuredToolIds
+  .map((id) => TOOLS_CATALOG.find((t) => t.id === id)!)
+  .filter(Boolean);
+const getTool = (id: string) => TOOLS_CATALOG.find((t) => t.id === id)!;
+---
+
+<div class="owen-home not-content">
+  <!-- 1. 岗位切换工作台 -->
+  <section class="owen-section" aria-label="按岗位切换工作台" data-role-switcher>
+    <div class="owen-sec-head">
+      <span class="owen-sec-eyebrow">01 / ROLE WORKSPACE</span>
+      <h2>按你的岗位，直接进入对应步骤</h2>
+    </div>
+
+    <div class="owen-role-tabs" role="tablist" aria-label="选择团队岗位">
+      {roleViews.map((rv, idx) => (
+        <button
+          type="button"
+          role="tab"
+          id={`role-tab-${rv.key}`}
+          class="owen-role-tab"
+          data-role-tab={rv.key}
+          aria-controls={`role-panel-${rv.key}`}
+          aria-selected={idx === 0 ? 'true' : 'false'}
+        >
+          <span class="owen-role-tab-num">{rv.index}</span>
+          <span class="owen-role-tab-label">{rv.label}</span>
+        </button>
+      ))}
+    </div>
+
+    {roleViews.map((rv, idx) => (
+      <div
+        role="tabpanel"
+        id={`role-panel-${rv.key}`}
+        aria-labelledby={`role-tab-${rv.key}`}
+        class="owen-role-panel"
+        data-role-panel={rv.key}
+        hidden={idx !== 0}
+      >
+        <div class="owen-role-layout">
+          <div class="owen-role-steps-col">
+            <p class="owen-role-headline">{rv.headline}</p>
+            <ol class="owen-role-steps">
+              {rv.steps.map((s) => (
+                <li>
+                  <a
+                    href={s.href}
+                    target={s.external ? '_blank' : undefined}
+                    rel={s.external ? 'noopener noreferrer' : undefined}
+                  >
+                    <span class="owen-step-chip">{s.num}</span>
+                    <span>{s.title}</span>
+                    <span class="owen-step-arrow">{s.external ? '↗' : '→'}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+            <a class="owen-role-issue" href={rv.issue.href}>
+              <span class="owen-issue-tag">高频排查</span>
+              <span>{rv.issue.title}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="owen-role-tools-col">
+            {rv.toolIds.map((id) => {
+              const t = getTool(id);
+              return (
+                <a
+                  class:list={['owen-mini-tool', t.external && 'owen-mini-tool-audit']}
+                  href={t.href}
+                  target={t.external ? '_blank' : undefined}
+                  rel={t.external ? 'noopener noreferrer' : undefined}
+                >
+                  <div class="owen-mini-top">
+                    <span class="owen-mini-code">{t.code}</span>
+                    <span class="owen-mini-badge">{t.badge}</span>
+                  </div>
+                  <strong>{t.title}</strong>
+                  <span class="owen-mini-desc">{t.shortDesc}</span>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <!-- 2. 问题诊断矩阵（6 篇） -->
+  <section class="owen-section" aria-label="按投放症状排查问题">
+    <div class="owen-sec-head">
+      <span class="owen-sec-eyebrow">02 / DIAGNOSIS MATRIX</span>
+      <h2>遇到异常？按症状定位原因</h2>
+    </div>
+    <div class="owen-diag-grid">
+      {TROUBLESHOOTING_ITEMS.map((item) => (
+        <a class="owen-diag-card" href={item.href}>
+          <div class="owen-diag-top">
+            <span class="owen-step-chip">{item.code}</span>
+            <span class="owen-diag-role">{item.role}</span>
+            <span class="owen-diag-arrow" aria-hidden="true">→</span>
+          </div>
+          <h3>{item.title}</h3>
+          <p>{item.desc}</p>
+          <span class="owen-diag-tool">配套：{item.tool}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- 3. 免费工具库精选 + 全库入口 -->
+  <section class="owen-section" aria-label="免费工具库精选">
+    <div class="owen-sec-head owen-sec-head-split">
+      <div>
+        <span class="owen-sec-eyebrow">03 / FREE TOOLS</span>
+        <h2>10 款纯本地工具，加 1 个独立自测站</h2>
+      </div>
+      <div class="owen-sec-actions">
+        <a class="owen-btn owen-btn-primary" href="/b2b-meta-ads/tools/">浏览全部 10 款工具 →</a>
+        <a class="owen-btn" href="https://audit.owengo.space" target="_blank" rel="noopener noreferrer">
+          OWENGO. Audit ↗
+        </a>
+      </div>
+    </div>
+
+    <div class="owen-featured-grid">
+      {featuredTools.map((tool) => (
+        <a class="owen-ftool-card" href={tool.href}>
+          <div class="owen-ftool-top">
+            <span class="owen-mini-code">{tool.code}</span>
+            <span class="owen-ftool-arrow" aria-hidden="true">→</span>
+          </div>
+          <h3>{tool.title}</h3>
+          <p>{tool.shortDesc}</p>
+          <ToolSchematic kind={tool.schematic} />
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- 4. OWENGO 三站协作与主理人说明 -->
+  <section class="owen-section" aria-label="OWENGO 三站协作与主理人">
+    <div class="owen-sec-head">
+      <span class="owen-sec-eyebrow">04 / OWENGO FAMILY</span>
+      <h2>三站各司其职，用完即走、持续迭代</h2>
+    </div>
+
+    <div class="owen-family-grid">
+      <a class="owen-fam-card" href="https://owengo.space" target="_blank" rel="noopener noreferrer">
+        <span class="owen-fam-tag">OWENGO. SPACE ↗</span>
+        <h3>主站与方法论</h3>
+        <p>Owen 的个人站点、可复用工作流总览与项目协作入口。</p>
+      </a>
+      <a class="owen-fam-card owen-fam-card-accent" href="https://audit.owengo.space" target="_blank" rel="noopener noreferrer">
+        <span class="owen-fam-tag">OWENGO. AUDIT ↗</span>
+        <h3>5 层询盘漏损自测器</h3>
+        <p>面向老板 30 秒估算从展示点击到成交各层的预算漏损账。</p>
+      </a>
+      <a class="owen-fam-card" href="/b2b-meta-ads/">
+        <span class="owen-fam-tag">OWENGO. PLAYBOOK</span>
+        <h3>外贸 Meta 实战活文档</h3>
+        <p>7 章 SOP、12 份可复制模板、10 款纯本地工具与 6 篇诊断指南。</p>
+      </a>
+    </div>
+
+    <div class="owen-author-strip">
+      <div class="owen-author-info">
+        <strong>Owen · 公众号「跨境欧文」</strong>
+        <p>
+          只沉淀经核验的平台资料、可校准的配置建议与标注样本窗口的 <code>[Observed]</code> 实盘观察。不编造账户表现，不收集表单隐私数据。
+        </p>
+      </div>
+      <div class="owen-author-links">
+        <a href="/about/">作者与核验方法 →</a>
+        <a href="/b2b-meta-ads/experiments/">脱敏实验区 →</a>
+        <a href="/b2b-meta-ads/changelog/">版本记录 →</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  .owen-home {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    margin-block: 1.5rem 2.5rem;
+  }
+
+  .owen-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .owen-sec-head h2 {
+    margin: 0.35rem 0 0;
+    padding-inline-start: 0;
+    font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+    line-height: 1.25;
+    font-weight: 700;
+    color: var(--sl-color-white);
+    letter-spacing: -0.02em;
+  }
+
+  .owen-sec-head h2::before {
+    content: none;
+  }
+
+  .owen-sec-head-split {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.85rem;
+  }
+
+  .owen-sec-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .owen-sec-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--sl-font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--sl-color-text-accent);
+  }
+
+  .owen-sec-eyebrow::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background-color: var(--sl-color-accent);
+  }
+
+  /* 岗位切换 Tabs（参考 oiloil.org 大号清晰层级，克制工业色系） */
+  .owen-role-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 1.35rem;
+    border-bottom: 1px solid var(--sl-color-hairline);
+    padding-bottom: 0.35rem;
+  }
+
+  .owen-role-tab {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    padding: 0.45rem 0.15rem 0.6rem;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--sl-color-gray-4);
+    transition: color 0.15s ease;
+  }
+
+  .owen-role-tab-num {
+    font-family: var(--sl-font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: inherit;
+    opacity: 0.8;
+  }
+
+  .owen-role-tab-label {
+    font-size: clamp(1.15rem, 2vw, 1.5rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .owen-role-tab:hover {
+    color: var(--sl-color-white);
+  }
+
+  .owen-role-tab[aria-selected='true'] {
+    color: var(--sl-color-white);
+  }
+
+  .owen-role-tab[aria-selected='true'] .owen-role-tab-num {
+    color: var(--sl-color-text-accent);
+    opacity: 1;
+  }
+
+  .owen-role-tab[aria-selected='true']::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.4rem;
+    height: 3px;
+    border-radius: 2px;
+    background-color: var(--sl-color-accent);
+  }
+
+  .owen-role-panel[hidden] {
+    display: none !important;
+  }
+
+  .owen-role-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 1.25rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--sl-color-hairline);
+    background-color: var(--sl-color-bg-nav);
+  }
+
+  .owen-role-headline {
+    margin: 0 0 0.85rem;
+    font-size: 1rem;
+    line-height: 1.55;
+    font-weight: 600;
+    color: var(--sl-color-white);
+  }
+
+  .owen-role-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .owen-role-steps a {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.65rem 0.8rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--sl-color-hairline);
+    background-color: var(--sl-color-bg);
+    color: var(--sl-color-white);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .owen-role-steps a:hover {
+    border-color: var(--sl-color-accent);
+    background-color: var(--sl-color-accent-low);
+  }
+
+  .owen-step-chip {
+    font-family: var(--sl-font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.14rem 0.42rem;
+    border-radius: 4px;
+    border: 1px solid var(--sl-color-hairline);
+    background-color: var(--sl-color-bg-inline-code);
+    color: var(--sl-color-text-accent);
+  }
+
+  .owen-step-arrow {
+    color: var(--sl-color-text-accent);
+    font-size: 0.9rem;
+  }
+
+  .owen-role-issue {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.95rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--sl-color-text-accent);
+    text-decoration: none;
+  }
+
+  .owen-role-issue:hover {
+    text-decoration: underline;
+  }
+
+  .owen-issue-tag {
+    font-size: 0.7rem;
+    padding: 0.12rem 0.42rem;
+    border-radius: 3px;
+    border: 1px solid #d9a03f;
+    color: #b47817;
+    background-color: rgba(217, 160, 63, 0.12);
+  }
+
+  :global(:root[data-theme='dark']) .owen-issue-tag {
+    color: #f5cd7f;
+  }
+
+  .owen-role-tools-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .owen-mini-tool {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.8rem 0.95rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--sl-color-hairline);
+    background-color: var(--sl-color-bg);
+    text-decoration: none;
+    color: var(--sl-color-white);
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .owen-mini-tool:hover {
+    border-color: var(--sl-color-accent);
+    background-color: var(--sl-color-accent-low);
+  }
+
+  .owen-mini-tool-audit {
+    border-color: var(--sl-color-accent);
+  }
+
+  .owen-mini-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .owen-mini-code {
+    font-family: var(--sl-font-mono);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: var(--sl-color-text-accent);
+  }
+
+  .owen-mini-badge {
+    font-family: var(--sl-font-mono);
+    font-size: 0.6875rem;
+    color: var(--sl-color-gray-3);
+  }
+
+  .owen-mini-tool strong {
+    font-size: 0.9375rem;
+    line-height: 1.3;
+  }
+
+  .owen-mini-desc {
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: var(--sl-color-gray-3);
+  }
+
+  /* 问题诊断 6 宫格 */
+  .owen-diag-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .owen-diag-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1rem 1.1rem;
+    border-radius: 0.6rem;
+    border: 1px solid var(--sl-color-hairline);
+    background-color: var(--sl-color-bg-nav);
+    color: var(--sl-color-white);
+    text-decoration: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .owen-diag-card:hover {
+    border-color: var(--sl-color-accent);
+    background-color: var(--sl-color-accent-low);
+  }
+
+  .owen-diag-top {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .owen-diag-role {
+    font-size: 0.72rem;
+    color: var(--sl-color-gray-3);
+  }
+
+  .owen-diag-arrow {
+    margin-inline-start: auto;
+    color: var(--sl-color-text-accent);
+  }
+
+  .owen-diag-card h3 {
+    margin: 0.15rem 0 0;
+    font-size: 1rem;
+    line-height: 1.35;
+    color: var(--sl-color-white);
+  }
+
+  .owen-diag-card p {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--sl-color-gray-3);
+  }
+
+  .owen-diag-tool {
+    margin-top: auto;
+    padding-top: 0.35rem;
+    font-family: var(--sl-font-mono);
+    font-size: 0.72rem;
+    color: var(--sl-color-text-accent);
+  }
+
+  /* 免费工具精选 3 列 */
+  .owen-featured-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+
+  .owen-ftool-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 0.95rem 1rem;
+    border-radius: 0.6rem;
+    border: 1px solid var(--sl-color-hairline);
+    background-color: var(--sl-color-bg-nav);
+    color: var(--sl-color-white);
+    text-decoration: none;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .owen-ftool-card:hover {
+    border-color: var(--sl-color-accent);
+    transform: translateY(-1px);
+  }
+
+  .owen-ftool-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .owen-ftool-arrow {
+    color: var(--sl-color-text-accent);
+  }
+
+  .owen-ftool-card h3 {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.35;
+    color: var(--sl-color-white);
+  }
+
+  .owen-ftool-card p {
+    margin: 0 0 0.25rem;
+    font-size: 0.8rem;
+    line-height: 1.48;
+    color: var(--sl-color-gray-3);
+    flex-grow: 1;
+  }
+
+  /* 三站协作 & 主理人条 */
+  .owen-family-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .owen-fam-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.05rem 1.1rem;
+    border-radius: 0.6rem;
+    border: 1px solid var(--sl-color-hairline);
+    background-color: var(--sl-color-bg-nav);
+    text-decoration: none;
+    color: var(--sl-color-white);
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .owen-fam-card:hover {
+    border-color: var(--sl-color-accent);
+    background-color: var(--sl-color-accent-low);
+  }
+
+  .owen-fam-card-accent {
+    border-width: 1.5px;
+    border-color: var(--sl-color-accent);
+  }
+
+  .owen-fam-tag {
+    font-family: var(--sl-font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--sl-color-text-accent);
+  }
+
+  .owen-fam-card h3 {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--sl-color-white);
+  }
+
+  .owen-fam-card p {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--sl-color-gray-3);
+  }
+
+  .owen-author-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    padding: 1rem 1.15rem;
+    border-radius: 0.6rem;
+    border: 1px solid var(--sl-color-hairline);
+    background-color: var(--sl-color-bg-inline-code);
+  }
+
+  .owen-author-info {
+    max-width: 44rem;
+  }
+
+  .owen-author-info strong {
+    font-size: 0.9375rem;
+    color: var(--sl-color-white);
+  }
+
+  .owen-author-info p {
+    margin: 0.25rem 0 0;
+    font-size: 0.82rem;
+    line-height: 1.55;
+    color: var(--sl-color-gray-2);
+  }
+
+  .owen-author-info code {
+    font-size: 0.78rem;
+  }
+
+  .owen-author-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.1rem;
+  }
+
+  .owen-author-links a {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--sl-color-text-accent);
+    text-decoration: none;
+  }
+
+  .owen-author-links a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 58rem) {
+    .owen-role-layout {
+      grid-template-columns: 1fr;
+    }
+    .owen-featured-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .owen-family-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 44rem) {
+    .owen-diag-grid,
+    .owen-featured-grid {
+      grid-template-columns: 1fr;
+    }
+    .owen-role-tab {
+      min-height: 44px;
+      align-items: center;
+    }
+    .owen-role-steps a {
+      min-height: 44px;
+    }
+  }
+</style>
+
+<script>
+  function initRoleSwitchers() {
+    document.querySelectorAll<HTMLElement>('[data-role-switcher]').forEach((root) => {
+      if (root.dataset.bound === 'true') return;
+      root.dataset.bound = 'true';
+
+      const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-role-tab]')];
+      const panels = [...root.querySelectorAll<HTMLElement>('[data-role-panel]')];
+
+      const activate = (key: string) => {
+        tabs.forEach((tab) => {
+          const active = tab.dataset.roleTab === key;
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.dataset.rolePanel !== key;
+        });
+      };
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => {
+          if (tab.dataset.roleTab) activate(tab.dataset.roleTab);
+        });
+        tab.addEventListener('keydown', (e) => {
+          if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+          e.preventDefault();
+          const next = e.key === 'ArrowRight' ? (index + 1) % tabs.length : (index - 1 + tabs.length) % tabs.length;
+          const nextTab = tabs[next];
+          if (nextTab?.dataset.roleTab) {
+            activate(nextTab.dataset.roleTab);
+            nextTab.focus();
+          }
+        });
+      });
+    });
+  }
+
+  initRoleSwitchers();
+  document.addEventListener('astro:page-load', initRoleSwitchers);
+</script>

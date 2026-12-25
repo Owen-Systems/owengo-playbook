@@ -137,17 +137,58 @@ header.header starlight-menu-button button {
   border-color: #236b5e;
 }
 
-.sl-markdown-content {
-  line-height: 1.75;
+/* 与 owengo.space / oiloil.org 克制编辑排版对齐 */
+:root[data-theme='light'] .main-frame:has(.hero) {
+  background-image:
+    linear-gradient(to right, rgba(35, 107, 94, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(35, 107, 94, 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
 }
 
-img[src="/images/b2b-meta-loop.svg"] {
+:root[data-theme='light'] .content-panel:not(:has(.hero)) {
+  background-color: var(--sl-color-bg);
+}
+
+.sl-markdown-content {
+  line-height: 1.78;
+}
+
+.sl-markdown-content h2 {
+  position: relative;
+  padding-inline-start: 1.35rem;
+  letter-spacing: -0.015em;
+  margin-top: 2.25rem;
+  overflow-wrap: anywhere;
+}
+
+.sl-markdown-content h2::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 0.9rem;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--sl-color-accent);
+}
+
+.sl-markdown-content img[src^='/images/'] {
+  border-radius: 0.65rem;
   border: 1px solid var(--sl-color-hairline);
 }
 
+.sl-markdown-content .starlight-aside {
+  border-radius: 0.5rem;
+}
+
 .sl-markdown-content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   font-variant-numeric: tabular-nums;
   font-size: 0.9375rem;
+  border-radius: 0.5rem;
 }
 
 .sl-markdown-content th,
@@ -676,10 +717,19 @@ img[src="/images/b2b-meta-loop.svg"] {
 @media (min-width:50rem) and (max-width:66rem) {
   .hero:has(.field-guide) {grid-template-columns: 1.25fr 1fr}
 }
-@media (max-width:49.99rem) {
+@media (max-width: 49.99rem) {
   .hero:has(.field-guide) {gap:1.35rem}
   .hero:has(.field-guide) .stack {gap:1.25rem}
   .hero:has(.field-guide) .actions {gap:.6rem;font-size:.92rem}
   .field-guide {padding:.8rem 1rem .2rem}
-  .field-guide a {padding-block:.7rem}
+  .field-guide a {padding-block:.7rem;min-height:44px}
+}
+
+/* 移动端标题与工具区域细节保护 */
+@media (max-width: 48rem) {
+  .sl-markdown-content table th,
+  .sl-markdown-content table td {
+    padding: 0.5rem 0.6rem;
+    font-size: 0.875rem;
+  }
 }

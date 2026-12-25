@@ -15,9 +15,11 @@ description: 按采购身份、需求与销售反馈定位低质量询盘，区�
 
 ### 有效询盘要花多少钱？
 
+![CPL 与 CPQL 成本核算机制对比示意图](/images/cpql-funnel-economics.svg)
+
 CPL = 花费 ÷ 提交数。CPQL = 花费 ÷ 合格询盘数。两者分母都按同一批次、同一去重规则统计。只有有效率的相对增幅大于 CPL 的相对增幅时，CPQL 才会下降（原值均为正）。没有合格询盘时，CPQL 留空。
 
-用[获客成本计算器](/b2b-meta-ads/tools/cpql-rule-calculator/)检查目标能否覆盖毛利。先确认工厂能稳定交付、素材有真实证据、业务员有能力接单，再确定测试投入。
+用[获客成本计算器](/b2b-meta-ads/tools/cpql-rule-calculator/)检查目标能否覆盖毛利；跑出批次后用[销售漏斗与回报计算器](/b2b-meta-ads/tools/funnel-review/)核对实际成交与毛利，或直接去独立诊断站 [OWENGO. Audit（5 层询盘漏损自测器）↗](https://audit.owengo.space) 用 30 秒看清预算在哪个环节漏损最多。先确认工厂能稳定交付、素材有真实证据、业务员有能力接单，再确定测试投入。
 
 ## 二、投手一键复制区
 

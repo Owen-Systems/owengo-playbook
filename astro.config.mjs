@@ -49,6 +49,10 @@ export default defineConfig({
       editLink: { baseUrl: 'https://github.com/Owen-Systems/owengo-playbook/edit/main/' },
       components: {
         Head: './src/components/Head.astro',
+        SiteTitle: './src/components/SiteTitle.astro',
+        Header: './src/components/Header.astro',
+        PageTitle: './src/components/PageTitle.astro',
+        Footer: './src/components/Footer.astro',
       },
       favicon: '/favicon.svg',
       head: [
@@ -119,7 +123,7 @@ export default defineConfig({
             {
               label: '版本更新日志（Changelog）',
               slug: 'b2b-meta-ads/changelog',
-              badge: { text: 'V0.3.3', variant: 'note' },
+              badge: { text: 'V0.4.0', variant: 'note' },
             },
             {
               label: '问题诊断中心（6 篇）',

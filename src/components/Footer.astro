@@ -1,0 +1,249 @@
+---
+import DefaultFooter from '@astrojs/starlight/components/Footer.astro';
+import { PAGE_RELATIONS } from '../data/relations';
+
+const rawPath = Astro.url.pathname;
+const normalizedPath = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
+const relation = PAGE_RELATIONS[normalizedPath];
+---
+
+{relation && relation.nextSteps.length > 0 && (
+  <section class="owen-next-steps not-content print:hidden" aria-label="下一步实操与配套工具">
+    <div class="owen-next-head">
+      <span class="owen-next-eyebrow">下一步实操与配套工具</span>
+    </div>
+    <div class="owen-next-grid">
+      {relation.nextSteps.map((step) => (
+        <a
+          class="owen-next-card"
+          href={step.href}
+          target={step.external ? '_blank' : undefined}
+          rel={step.external ? 'noopener noreferrer' : undefined}
+        >
+          <span class="owen-next-tag">{step.tag}</span>
+          <strong class="owen-next-title">{step.title}</strong>
+          <span class="owen-next-desc">{step.desc}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+)}
+
+<DefaultFooter />
+
+<div class="owen-family-footer not-content print:hidden">
+  <div class="owen-family-footer-inner">
+    <div class="owen-ff-brand">
+      <div class="owen-ff-logo">
+        <span class="owen-ff-wordmark" translate="no">OWENGO<span class="owen-ff-dot">.</span></span>
+        <span class="owen-ff-pill" translate="no">PLAYBOOK</span>
+      </div>
+      <p class="owen-ff-bio">
+        Owen 主理（Owen Systems / 公众号「跨境欧文」）。工具全部在浏览器本地计算，不上传经营或客户隐私；真实实盘结论仅在标注样本与周期后以 <code>[Observed]</code> 入库。
+      </p>
+    </div>
+
+    <div class="owen-ff-links">
+      <div class="owen-ff-col">
+        <strong>OWENGO 家族</strong>
+        <a href="https://owengo.space" target="_blank" rel="noopener noreferrer">OWENGO 主站 ↗</a>
+        <a href="https://audit.owengo.space" target="_blank" rel="noopener noreferrer">5 层询盘漏损自测 Audit ↗</a>
+        <a href="https://github.com/Owen-Systems/owengo-playbook" target="_blank" rel="noopener noreferrer">GitHub 开源仓库 ↗</a>
+      </div>
+      <div class="owen-ff-col">
+        <strong>手册导航</strong>
+        <a href="/b2b-meta-ads/">7 章实战指南</a>
+        <a href="/b2b-meta-ads/tools/">10 款免费工具</a>
+        <a href="/b2b-meta-ads/troubleshooting/">6 篇问题诊断</a>
+        <a href="/about/">关于与核验方法</a>
+      </div>
+      <div class="owen-ff-col">
+        <strong>更新与订阅</strong>
+        <a href="/b2b-meta-ads/changelog/">版本更新日志</a>
+        <a href="/b2b-meta-ads/experiments/">脱敏实战实验区</a>
+        <a href="/rss.xml">订阅 RSS</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .owen-next-steps {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--sl-color-hairline);
+  }
+
+  .owen-next-head {
+    margin-bottom: 0.9rem;
+  }
+
+  .owen-next-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--sl-font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--sl-color-text-accent);
+  }
+
+  .owen-next-eyebrow::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background-color: var(--sl-color-accent);
+  }
+
+  .owen-next-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 0.85rem;
+  }
+
+  .owen-next-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.95rem 1.05rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--sl-color-hairline);
+    background-color: var(--sl-color-bg-nav);
+    color: var(--sl-color-white);
+    text-decoration: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .owen-next-card:hover {
+    border-color: var(--sl-color-accent);
+    background-color: var(--sl-color-accent-low);
+  }
+
+  .owen-next-tag {
+    font-family: var(--sl-font-mono);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: var(--sl-color-text-accent);
+  }
+
+  .owen-next-title {
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    color: var(--sl-color-white);
+  }
+
+  .owen-next-desc {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--sl-color-gray-3);
+  }
+
+  .owen-family-footer {
+    margin-top: 2.5rem;
+    border-radius: 0.625rem;
+    border: 1px solid #31413e;
+    background-color: #162322;
+    color: #c8d6d2;
+    padding: 1.5rem;
+  }
+
+  .owen-family-footer-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.85fr);
+    gap: 1.5rem 2rem;
+    align-items: start;
+  }
+
+  .owen-ff-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .owen-ff-wordmark {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    color: #f3f6f5;
+  }
+
+  .owen-ff-dot {
+    color: #7ec9ba;
+  }
+
+  .owen-ff-pill {
+    font-family: var(--sl-font-mono);
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #7ec9ba;
+    background: rgba(126, 201, 186, 0.12);
+    border: 1px solid rgba(126, 201, 186, 0.35);
+    border-radius: 4px;
+    padding: 0.12rem 0.4rem;
+  }
+
+  .owen-ff-bio {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.65;
+    color: #9cb2ac;
+  }
+
+  .owen-ff-bio code {
+    color: #b8ece0;
+    background: rgba(126, 201, 186, 0.12);
+    padding: 0.05rem 0.3rem;
+    border-radius: 3px;
+    font-size: 0.78rem;
+  }
+
+  .owen-ff-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem 1.25rem;
+  }
+
+  .owen-ff-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+  }
+
+  .owen-ff-col strong {
+    font-family: var(--sl-font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #f3f6f5;
+    margin-bottom: 0.15rem;
+  }
+
+  .owen-ff-col a {
+    font-size: 0.8125rem;
+    color: #b6c4bf;
+    text-decoration: none;
+    line-height: 1.4;
+  }
+
+  .owen-ff-col a:hover {
+    color: #7ec9ba;
+    text-decoration: underline;
+  }
+
+  @media (max-width: 56rem) {
+    .owen-family-footer-inner {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 34rem) {
+    .owen-family-footer {
+      padding: 1.2rem;
+    }
+    .owen-ff-links {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

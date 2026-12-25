@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="960" height="320" role="img" aria-labelledby="cpql-title cpql-desc">
+  <title id="cpql-title">CPL 与 CPQL 成本核算机制对比示意图</title>
+  <desc id="cpql-desc">展示只看表观低 CPL 的宽泛表单路径与经有效率核算后的 CPQL 及盈亏平衡路径对比，说明为何不能脱离销售分级评价广告成本。</desc>
+  <defs>
+    <marker id="cp-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7ec9ba"/>
+    </marker>
+    <marker id="cp-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171"/>
+    </marker>
+    <marker id="cp-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <style>
+      .t-h { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif; font-size: 13.5px; font-weight: 700; fill: #f3f6f5; }
+      .t-t { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif; font-size: 12.5px; font-weight: 700; fill: #f3f6f5; }
+      .t-s { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif; font-size: 11px; fill: #c8d6d2; }
+      .t-m { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif; font-size: 10.5px; fill: #8fa39d; }
+    </style>
+  </defs>
+
+  <rect width="960" height="320" rx="12" fill="#162322" stroke="#31413e" stroke-width="1.5"/>
+  <text x="480" y="30" text-anchor="middle" class="t-h">单看表观 CPL vs 核算有效询盘 CPQL（原理对比，非实盘数据）</text>
+
+  <!-- Row A: Low CPL trap -->
+  <rect x="28" y="58" width="904" height="106" rx="10" fill="#1b2b28" stroke="#31413e" stroke-width="1.2"/>
+  <rect x="28" y="58" width="6" height="106" rx="2" fill="#f87171"/>
+  <text x="52" y="84" class="t-t" style="fill:#fca5a5">误区 A：只追低表观 CPL</text>
+  <rect x="52" y="98" width="164" height="48" rx="6" fill="#162322" stroke="#2c3d3a"/>
+  <text x="134" y="119" text-anchor="middle" class="t-s">宽泛素材 + 低摩擦表单</text>
+  <text x="134" y="136" text-anchor="middle" class="t-m">混入个人自用 / 误触</text>
+  <line x1="216" y1="122" x2="256" y2="122" stroke="#f87171" stroke-width="1.8" marker-end="url(#cp-r)"/>
+
+  <rect x="262" y="98" width="164" height="48" rx="6" fill="#162322" stroke="#2c3d3a"/>
+  <text x="344" y="119" text-anchor="middle" class="t-s">表单单价看似便宜</text>
+  <text x="344" y="136" text-anchor="middle" class="t-m">CPL = 花费 ÷ 全部提交</text>
+  <line x1="426" y1="122" x2="466" y2="122" stroke="#f87171" stroke-width="1.8" marker-end="url(#cp-r)"/>
+
+  <rect x="472" y="98" width="194" height="48" rx="6" fill="#2b1819" stroke="#991b1b"/>
+  <text x="569" y="119" text-anchor="middle" class="t-s" style="fill:#fecaca">有效率偏低 · 销售耗时长</text>
+  <text x="569" y="136" text-anchor="middle" class="t-m" style="fill:#fca5a5">大量跟进落在非目标买家</text>
+  <line x1="666" y1="122" x2="706" y2="122" stroke="#f87171" stroke-width="1.8" marker-end="url(#cp-r)"/>
+
+  <rect x="712" y="98" width="198" height="48" rx="6" fill="#2b1819" stroke="#991b1b"/>
+  <text x="811" y="119" text-anchor="middle" class="t-s" style="fill:#fecaca">真实 CPQL 飙升</text>
+  <text x="811" y="136" text-anchor="middle" class="t-m" style="fill:#fca5a5">难覆盖毛利与人工成本</text>
+
+  <!-- Row B: CPQL discipline -->
+  <rect x="28" y="182" width="904" height="106" rx="10" fill="#1b2b28" stroke="#2c3d3a" stroke-width="1.2"/>
+  <rect x="28" y="182" width="6" height="106" rx="2" fill="#34d399"/>
+  <text x="52" y="208" class="t-t" style="fill:#b8ece0">路径 B：以 CPQL 与盈亏平衡为考核</text>
+  <rect x="52" y="222" width="164" height="48" rx="6" fill="#162322" stroke="#7ec9ba"/>
+  <text x="134" y="243" text-anchor="middle" class="t-s">门槛明示 + 条件拦截</text>
+  <text x="134" y="260" text-anchor="middle" class="t-m">保留试样与工程评估分支</text>
+  <line x1="216" y1="246" x2="256" y2="246" stroke="#7ec9ba" stroke-width="1.8" marker-end="url(#cp-t)"/>
+
+  <rect x="262" y="222" width="164" height="48" rx="6" fill="#162322" stroke="#7ec9ba"/>
+  <text x="344" y="243" text-anchor="middle" class="t-s">同一批次去重核验</text>
+  <text x="344" y="260" text-anchor="middle" class="t-m">区分待确认、试样与无效</text>
+  <line x1="426" y1="246" x2="466" y2="246" stroke="#7ec9ba" stroke-width="1.8" marker-end="url(#cp-t)"/>
+
+  <rect x="472" y="222" width="194" height="48" rx="6" fill="#13362f" stroke="#34d399"/>
+  <text x="569" y="243" text-anchor="middle" class="t-s" style="fill:#dce6e3">CPQL = 花费 ÷ 合格数</text>
+  <text x="569" y="260" text-anchor="middle" class="t-m" style="fill:#b8ece0">无合格数时留空，不硬算</text>
+  <line x1="666" y1="246" x2="706" y2="246" stroke="#34d399" stroke-width="1.8" marker-end="url(#cp-g)"/>
+
+  <rect x="712" y="222" width="198" height="48" rx="6" fill="#13362f" stroke="#34d399"/>
+  <text x="811" y="243" text-anchor="middle" class="t-s" style="fill:#b8ece0">对齐 Max CAC 上限</text>
+  <text x="811" y="260" text-anchor="middle" class="t-m" style="fill:#b8ece0">毛利 × 获客占比 × 成单率</text>
+</svg>

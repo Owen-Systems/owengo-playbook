@@ -7,6 +7,14 @@ description: 记录《外贸 B2B Meta 广告实战指南》每个版本的章节
 
 ---
 
+## V0.4.0（2026-12-25）— 产品化工具矩阵、首页岗位工作台、文章↔工具联动与 OWENGO 家族统一
+
+- **OWENGO 产品家族统一顶栏 / 底栏**：覆写 Starlight `SiteTitle`、`Header` 与 `Footer` 组件，采用 `OWENGO.` + `PLAYBOOK` 胶囊标识，桌面端内置 `OWENGO 主站` 与 `漏损自测 Audit ↗` 直达入口；底栏统一为深墨青三站互联结构并署名 Owen / 公众号「跨境欧文」，关于页补充三站协作表。
+- **首页岗位切换与问题导航**：上线 [HomeWorkspace](/) 四大岗位水平切换工作台（老板 / 投手 / 业务员 / 技术自动化），老板视角首位对接 `OWENGO. Audit`；整理 01–06 投放症状诊断矩阵、6 款精选工具示意图卡片与三站协作/主理人说明。
+- **免费工具库产品化展示**：[工具总览](/b2b-meta-ads/tools/) 升级为 `index.mdx`，上线 5 类阶段筛选（全部 11 / 投放前 4 / 接单与筛选 3 / 承接与复盘 3 / 老板独立自测 1）与岗位组合筛选，并为 10 款站内工具 + `OWENGO. Audit` 绘制专属原创内联 SVG 迷你示意图；保留底部完整速查表与全部原有计算逻辑。
+- **教程↔工具自然联动与文章视觉**：建立全站 `src/data/relations.ts` 数据关联层，为 7 章、10 款工具与 6 篇诊断指南自动注入 `PageTitle` 眉标/岗位胶囊/配套直达 pill、章节顶部 2px 阅读进度条及文末「下一步实操」卡片；新增 2 张原创原理 SVG（[CPL 与 CPQL 成本核算对比](/images/cpql-funnel-economics.svg)、[业务 5 分钟破冰与 48h 分级流转](/images/sales-48h-sla-flow.svg)）并补齐第 1/3/7 章正文工具链接；增强 H2 松石青导引条、首页微网格底纹与移动端表格横向滚动/44px 触控区。
+- **工程验收修复**：`scripts/verify.mjs` 适配 `tools/index.mdx`；`scripts/check-ui.mjs` 改为 `port: 0` 自动分配空闲端口（避免 Windows 保留端口冲突），并新增首页岗位切换与工具库分类筛选回归断言。本版未新增实盘数据。
+
 ## V0.3.3（2026-12-25）— OWENGO 视觉全量对齐、跨年文案去硬编码与工具交互优化
 
 - **OWENGO 视觉资产与品牌统一**：重绘 `favicon.svg`、4 张原理 SVG 图解与 5 张 1200×630 社媒分享封面（`og-cover.png` 及 `share-*.png`），全面对齐深墨青 / 松石青视觉系统；修复 `.owen-card-preview-btn` 暗色模式按钮对比度；将 `jsonLd`、`<head>` 兜底、`rss.xml`、`404`、派发清单、工具摘要、`README.md` 与 `llms.txt` 统一为 `OWENGO. Playbook`；侧边栏术语同步为「国家梯队与地区排除生成器」。

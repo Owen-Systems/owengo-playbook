@@ -1,0 +1,464 @@
+---
+import { TOOLS_CATALOG, TOOL_CATEGORIES, ROLE_LABELS, type RoleKey } from '../data/relations';
+import ToolSchematic from './ToolSchematic.astro';
+
+const countByCat = (key: string) =>
+  key === 'all' ? TOOLS_CATALOG.length : TOOLS_CATALOG.filter((item) => item.category === key).length;
+const roleKeys: (RoleKey | 'all')[] = ['all', 'boss', 'media', 'sales', 'tech'];
+---
+
+<section class="owen-catalog not-content" data-tool-catalog aria-label="免费工具库分类与矩阵">
+  <div class="owen-cat-bar" role="tablist" aria-label="按投放阶段筛选">
+    {TOOL_CATEGORIES.map((cat, idx) => (
+      <button
+        type="button"
+        role="tab"
+        class="owen-cat-tab"
+        data-tool-cat={cat.key}
+        aria-selected={idx === 0 ? 'true' : 'false'}
+      >
+        <span>{cat.label}</span>
+        <span class="owen-cat-count">{countByCat(cat.key)}</span>
+      </button>
+    ))}
+  </div>
+
+  <div class="owen-role-filter-row" role="group" aria-label="按岗位筛选">
+    <span class="owen-rf-label">按岗位：</span>
+    {roleKeys.map((r, idx) => (
+      <button
+        type="button"
+        class="owen-rf-pill"
+        data-tool-role={r}
+        aria-pressed={idx === 0 ? 'true' : 'false'}
+      >
+        {r === 'all' ? '全部岗位' : ROLE_LABELS[r]}
+      </button>
+    ))}
+    <span class="owen-rf-summary" data-tool-count aria-live="polite">
+      显示 {TOOLS_CATALOG.length} / {TOOLS_CATALOG.length} 款工具
+    </span>
+  </div>
+
+  <div class="owen-tool-matrix" data-tool-grid>
+    {TOOLS_CATALOG.map((tool) => (
+      <article
+        class:list={['owen-tcard', tool.external && 'owen-tcard-audit']}
+        data-tool-card
+        data-cat={tool.category}
+        data-roles={tool.roles.join(',')}
+      >
+        <div class="owen-tcard-top">
+          <div class="owen-tcard-meta">
+            <span class="owen-tcard-code">{tool.code}</span>
+            {tool.roles.map((r) => (
+              <span class="owen-tcard-role">{ROLE_LABELS[r]}</span>
+            ))}
+          </div>
+          <a
+            class="owen-tcard-arrow"
+            href={tool.href}
+            target={tool.external ? '_blank' : undefined}
+            rel={tool.external ? 'noopener noreferrer' : undefined}
+            aria-label={`打开${tool.title}`}
+            tabindex="-1"
+          >
+            {tool.external ? '↗' : '→'}
+          </a>
+        </div>
+
+        <h3 class="owen-tcard-title">
+          <a
+            href={tool.href}
+            target={tool.external ? '_blank' : undefined}
+            rel={tool.external ? 'noopener noreferrer' : undefined}
+          >
+            <span>{tool.title}</span>
+          </a>
+        </h3>
+        <p class="owen-tcard-desc">{tool.shortDesc}</p>
+
+        <div class="owen-tcard-visual">
+          <ToolSchematic kind={tool.schematic} />
+        </div>
+
+        <div class="owen-tcard-foot">
+          <span class:list={['owen-tcard-badge', tool.external && 'owen-tcard-badge-audit']}>
+            {tool.badge}
+          </span>
+          <a
+            class="owen-tcard-doclink"
+            href={tool.chapterHref}
+            target={tool.external ? '_blank' : undefined}
+            rel={tool.external ? 'noopener noreferrer' : undefined}
+          >
+            {tool.chapterLabel} {tool.external ? '↗' : '→'}
+          </a>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <div class="owen-tool-empty" data-tool-empty hidden>
+    <p>当前分类与岗位组合下暂无工具。</p>
+    <button type="button" class="owen-btn" data-tool-reset>重置筛选条件</button>
+  </div>
+</section>
+
+<style>
+  .owen-catalog {
+    margin-block: 1.5rem 2rem;
+  }
+
+  .owen-cat-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--sl-color-hairline);
+  }
+
+  .owen-cat-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: 0.48rem 0.85rem;
+    border-radius: 6px;
+    border: 1px solid var(--sl-color-hairline);
+    background-color: var(--sl-color-bg-nav);
+    color: var(--sl-color-gray-2);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .owen-cat-tab:hover {
+    border-color: var(--sl-color-accent);
+    color: var(--sl-color-white);
+  }
+
+  .owen-cat-tab[aria-selected='true'] {
+    border-color: var(--sl-color-accent);
+    background-color: var(--sl-color-accent-low);
+    color: var(--sl-color-accent-high);
+  }
+
+  .owen-cat-count {
+    font-family: var(--sl-font-mono);
+    font-size: 0.72rem;
+    padding: 0.08rem 0.36rem;
+    border-radius: 999px;
+    background-color: var(--sl-color-bg-inline-code);
+    color: var(--sl-color-gray-3);
+  }
+
+  .owen-cat-tab[aria-selected='true'] .owen-cat-count {
+    background-color: var(--sl-color-accent);
+    color: #162322;
+  }
+
+  :global(:root[data-theme='light']) .owen-cat-tab[aria-selected='true'] .owen-cat-count {
+    color: #ffffff;
+  }
+
+  .owen-role-filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin-block: 0.9rem 1.25rem;
+  }
+
+  .owen-rf-label {
+    font-size: 0.78125rem;
+    color: var(--sl-color-gray-3);
+  }
+
+  .owen-rf-pill {
+    font-family: inherit;
+    font-size: 0.78125rem;
+    font-weight: 600;
+    padding: 0.28rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid var(--sl-color-hairline);
+    background-color: transparent;
+    color: var(--sl-color-gray-2);
+    cursor: pointer;
+  }
+
+  .owen-rf-pill[aria-pressed='true'] {
+    border-color: var(--sl-color-white);
+    background-color: var(--sl-color-white);
+    color: var(--sl-color-bg);
+  }
+
+  .owen-rf-summary {
+    margin-inline-start: auto;
+    font-family: var(--sl-font-mono);
+    font-size: 0.75rem;
+    color: var(--sl-color-gray-3);
+  }
+
+  .owen-tool-matrix {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .owen-tcard {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.05rem 1.15rem;
+    border-radius: 0.65rem;
+    border: 1px solid var(--sl-color-hairline);
+    background-color: var(--sl-color-bg-nav);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+  }
+
+  .owen-tcard:hover {
+    border-color: var(--sl-color-accent);
+    box-shadow: 0 8px 24px rgba(22, 35, 34, 0.08);
+    transform: translateY(-1px);
+  }
+
+  .owen-tcard-audit {
+    border-width: 1.5px;
+    border-color: var(--sl-color-accent);
+  }
+
+  @media (min-width: 48.01rem) {
+    .owen-tcard-audit {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .owen-tcard-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .owen-tcard-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .owen-tcard-code {
+    font-family: var(--sl-font-mono);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    padding: 0.12rem 0.42rem;
+    border-radius: 4px;
+    border: 1px solid var(--sl-color-hairline);
+    background-color: var(--sl-color-bg-inline-code);
+    color: var(--sl-color-text-accent);
+  }
+
+  .owen-tcard-role {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.1rem 0.4rem;
+    border-radius: 3px;
+    color: var(--sl-color-gray-3);
+    background-color: var(--sl-color-bg);
+    border: 1px solid var(--sl-color-hairline);
+  }
+
+  .owen-tcard-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--sl-color-hairline);
+    color: var(--sl-color-gray-2);
+    text-decoration: none;
+    font-size: 0.875rem;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .owen-tcard:hover .owen-tcard-arrow {
+    background-color: var(--sl-color-accent);
+    border-color: var(--sl-color-accent);
+    color: #162322;
+  }
+
+  :global(:root[data-theme='light']) .owen-tcard:hover .owen-tcard-arrow {
+    color: #ffffff;
+  }
+
+  .owen-tcard-title {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.35;
+    font-weight: 700;
+  }
+
+  .owen-tcard-title a {
+    color: var(--sl-color-white);
+    text-decoration: none;
+  }
+
+  .owen-tcard-title a span {
+    background-image: linear-gradient(transparent 72%, var(--sl-color-accent-low) 72%);
+    background-repeat: no-repeat;
+    background-size: 0% 100%;
+    transition: background-size 0.2s ease;
+  }
+
+  .owen-tcard:hover .owen-tcard-title a span {
+    background-size: 100% 100%;
+  }
+
+  .owen-tcard-desc {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--sl-color-gray-3);
+  }
+
+  .owen-tcard-visual {
+    margin-top: auto;
+    padding-top: 0.25rem;
+  }
+
+  .owen-tcard-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 0.45rem;
+    border-top: 1px dashed var(--sl-color-hairline);
+    font-size: 0.75rem;
+  }
+
+  .owen-tcard-badge {
+    font-family: var(--sl-font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: var(--sl-color-text-accent);
+  }
+
+  .owen-tcard-badge-audit {
+    color: #d9a03f;
+  }
+
+  .owen-tcard-doclink {
+    color: var(--sl-color-gray-2);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .owen-tcard-doclink:hover {
+    color: var(--sl-color-text-accent);
+    text-decoration: underline;
+  }
+
+  .owen-tool-empty {
+    margin-top: 1rem;
+    padding: 1.5rem;
+    text-align: center;
+    border-radius: 0.5rem;
+    border: 1px dashed var(--sl-color-hairline);
+    color: var(--sl-color-gray-3);
+  }
+
+  .owen-tool-empty[hidden],
+  .owen-tcard[hidden] {
+    display: none !important;
+  }
+
+  @media (max-width: 48rem) {
+    .owen-tool-matrix {
+      grid-template-columns: 1fr;
+    }
+    .owen-rf-summary {
+      margin-inline-start: 0;
+      width: 100%;
+    }
+    .owen-cat-tab,
+    .owen-rf-pill {
+      min-height: 44px;
+    }
+  }
+</style>
+
+<script>
+  function initToolCatalog() {
+    document.querySelectorAll<HTMLElement>('[data-tool-catalog]').forEach((root) => {
+      if (root.dataset.bound === 'true') return;
+      root.dataset.bound = 'true';
+
+      let activeCat = 'all';
+      let activeRole = 'all';
+
+      const catTabs = [...root.querySelectorAll<HTMLButtonElement>('[data-tool-cat]')];
+      const roleBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-tool-role]')];
+      const cards = [...root.querySelectorAll<HTMLElement>('[data-tool-card]')];
+      const countEl = root.querySelector<HTMLElement>('[data-tool-count]');
+      const emptyEl = root.querySelector<HTMLElement>('[data-tool-empty]');
+      const resetBtn = root.querySelector<HTMLButtonElement>('[data-tool-reset]');
+
+      const apply = () => {
+        catTabs.forEach((btn) => {
+          btn.setAttribute('aria-selected', btn.dataset.toolCat === activeCat ? 'true' : 'false');
+        });
+        roleBtns.forEach((btn) => {
+          btn.setAttribute('aria-pressed', btn.dataset.toolRole === activeRole ? 'true' : 'false');
+        });
+
+        let visible = 0;
+        cards.forEach((card) => {
+          const catMatch = activeCat === 'all' || card.dataset.cat === activeCat;
+          const roles = (card.dataset.roles || '').split(',');
+          const roleMatch = activeRole === 'all' || roles.includes(activeRole);
+          const show = catMatch && roleMatch;
+          card.hidden = !show;
+          if (show) visible += 1;
+        });
+
+        if (countEl) {
+          countEl.textContent = `显示 ${visible} / ${cards.length} 款工具`;
+        }
+        if (emptyEl) {
+          emptyEl.hidden = visible > 0;
+        }
+      };
+
+      catTabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.toolCat || 'all';
+          apply();
+        });
+      });
+
+      roleBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeRole = btn.dataset.toolRole || 'all';
+          apply();
+        });
+      });
+
+      resetBtn?.addEventListener('click', () => {
+        activeCat = 'all';
+        activeRole = 'all';
+        apply();
+      });
+
+      apply();
+    });
+  }
+
+  initToolCatalog();
+  document.addEventListener('astro:page-load', initToolCatalog);
+</script>

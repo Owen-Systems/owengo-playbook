@@ -7,48 +7,31 @@ hero:
   tagline: 从预算、素材和表单，到 WhatsApp 跟进与成交复盘。为外贸团队整理的 7 章指南、12 份模板和 10 款免费工具。
   image:
     html: |
-      <nav class="field-guide" aria-label="按岗位开始">
-        <strong>按岗位开始</strong>
-        <a href="https://audit.owengo.space" target="_blank" rel="noopener noreferrer"><b>老板</b><span>30 秒算清 5 层询盘真实漏损账</span></a>
-        <a href="/b2b-meta-ads/tools/cpql-rule-calculator/"><b>主管</b><span>反推一条有效询盘能花多少钱</span></a>
-        <a href="/b2b-meta-ads/tools/launch-checklist/"><b>投手</b><span>发布前核对 12 项设置</span></a>
-        <a href="/b2b-meta-ads/tools/lead-score/"><b>业务员</b><span>判断下一步该问什么</span></a>
+      <nav class="field-guide" aria-label="OWENGO 三站速查入口">
+        <strong>OWENGO. 三站速查入口</strong>
+        <a href="https://audit.owengo.space" target="_blank" rel="noopener noreferrer"><b>自测</b><span>30 秒算清 5 层询盘真实漏损账</span></a>
+        <a href="/b2b-meta-ads/tools/"><b>工具</b><span>10 款纯本地投放与跟进工具</span></a>
+        <a href="/b2b-meta-ads/roadmap/"><b>排期</b><span>7 章指南与首次上线 7 天分工</span></a>
+        <a href="/b2b-meta-ads/troubleshooting/"><b>排查</b><span>6 类高频投放异常定位</span></a>
       </nav>
   actions:
-    - text: 诊断投放问题
-      link: /b2b-meta-ads/troubleshooting/
-      icon: right-arrow
     - text: 使用 10 款免费工具
       link: /b2b-meta-ads/tools/
-      variant: secondary
+      icon: right-arrow
     - text: 系统学习 7 章
       link: /b2b-meta-ads/
+      variant: secondary
+    - text: 漏损自测 Audit ↗
+      link: https://audit.owengo.space
       variant: minimal
+      attrs:
+        target: _blank
+        rel: noopener noreferrer
 ---
 
-import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+import HomeWorkspace from '../../components/HomeWorkspace.astro';
 
-## 你现在遇到了什么问题？
-
-<CardGrid>
-  <LinkCard title="表单很便宜，为什么没订单？" description="老板 · 对照毛利、有效率和成交周期，判断预算能否回收。" href="/b2b-meta-ads/troubleshooting/low-cpl/" />
-  <LinkCard title="来询价的都是个人买家？" description="投手 · 分清素材承诺、表单分支和销售判定的问题。" href="/b2b-meta-ads/troubleshooting/lead-quality/" />
-  <LinkCard title="客户在 WhatsApp 上不回复？" description="业务员 · 排查联系路径，按客户要的资料写第一句。" href="/b2b-meta-ads/troubleshooting/no-reply/" />
-  <LinkCard title="第一次上线广告？" description="投手 · 检查市场、素材、表单、通知和回传设置。" href="/b2b-meta-ads/tools/launch-checklist/" />
-</CardGrid>
-
-## 从预算到成交，用哪款工具？
-
-<CardGrid>
-  <LinkCard title="算一条询盘能花多少钱" description="反推 CPL、CPQL 和盈亏平衡线，下载测算摘要。" href="/b2b-meta-ads/tools/cpql-rule-calculator/" />
-  <LinkCard title="模拟买家填写表单" description="分别测试批发采购、工程询价和个人自用的出口。" href="/b2b-meta-ads/tools/form-logic-checker/" />
-  <LinkCard title="给网站广告标记来源" description="把渠道、活动和素材代号写进 UTM 链接。" href="/b2b-meta-ads/tools/utm-builder/" />
-  <LinkCard title="复盘报价和成交" description="定位漏斗差额，比较收入回报和扣除广告费后的毛利。" href="/b2b-meta-ads/tools/funnel-review/" />
-  <LinkCard title="给询盘分级" description="核对采购用途与规格，找出下一句该问什么。" href="/b2b-meta-ads/tools/lead-score/" />
-  <LinkCard title="生成 WhatsApp 二维码" description="预填英文询价话术，下载用于展会和产品目录的二维码。" href="/b2b-meta-ads/tools/wa-link-generator/" />
-</CardGrid>
-
-[查看全部 10 款工具](/b2b-meta-ads/tools/) · [5 层询盘漏损自测器（独立工具）](https://audit.owengo.space) · [查广告不消耗](/b2b-meta-ads/troubleshooting/no-delivery/) · [查预算变化](/b2b-meta-ads/troubleshooting/budget-change/) · [查回传失败](/b2b-meta-ads/troubleshooting/capi-check/)
+<HomeWorkspace />
 
 ## 团队资料架
 
@@ -56,6 +39,4 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
 ## 本版更新
 
-**V0.3.3 · 2026-12-25**　完成 OWENGO 视觉资产与品牌全量统一（Favicon / 4 张原理 SVG / 5 张分享封面）、跨年话术去硬编码与首页/索引同步；优化 CPQL、表单自检、WhatsApp 与国家梯队 4 款工具交互。[版本记录](/b2b-meta-ads/changelog/) · [订阅 RSS](/rss.xml)
-
-Owen 主理。工具按输入做情景测算，真实投放记录须标注 [Observed] 并交代样本与适用范围。[作者与取证方法](/about/) · [实验区](/b2b-meta-ads/experiments/)
+**V0.4.0 · 2026-12-25**　参考 `oiloil.org` 产品矩阵与文章排版并全面对齐 OWENGO 家族视觉：新增统一顶栏/底栏、首页岗位切换工作台、工具库分类筛选与原创 SVG 示意图、章节↔工具上下文联动、阅读进度条，新增 2 张原理图解并修复 `check-ui.mjs` 端口分配。[版本记录](/b2b-meta-ads/changelog/) · [订阅 RSS](/rss.xml)

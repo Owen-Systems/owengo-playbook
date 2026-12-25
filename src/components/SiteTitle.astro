@@ -1,0 +1,85 @@
+---
+const { siteTitleHref } = Astro.locals.starlightRoute;
+---
+
+<a href={siteTitleHref} class="site-title owen-brand-link" aria-label="OWENGO. Playbook 首页">
+  <span class="owen-wordmark" translate="no">OWENGO<span class="owen-dot">.</span></span>
+  <span class="owen-product-pill" translate="no">PLAYBOOK</span>
+  <span class="owen-brand-divider" aria-hidden="true"></span>
+  <span class="owen-brand-desc">外贸 B2B 实战手册</span>
+</a>
+
+<style>
+  .owen-brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    white-space: nowrap;
+    min-width: 0;
+    color: #f3f6f5;
+  }
+
+  .owen-wordmark {
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    color: #f3f6f5;
+  }
+
+  .owen-dot {
+    color: #7ec9ba;
+  }
+
+  .owen-product-pill {
+    font-family: var(--sl-font-mono);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    color: #7ec9ba;
+    background: rgba(126, 201, 186, 0.12);
+    border: 1px solid rgba(126, 201, 186, 0.35);
+    border-radius: 4px;
+    padding: 0.15rem 0.42rem;
+    flex-shrink: 0;
+  }
+
+  .owen-brand-divider {
+    display: none;
+    width: 1px;
+    height: 1rem;
+    background-color: #31413e;
+    margin-inline: 0.15rem;
+  }
+
+  .owen-brand-desc {
+    display: none;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #9cb2ac;
+    letter-spacing: 0.01em;
+  }
+
+  .owen-brand-link:hover .owen-wordmark {
+    color: #ffffff;
+  }
+
+  @media (min-width: 72rem) {
+    .owen-brand-divider,
+    .owen-brand-desc {
+      display: inline-block;
+    }
+  }
+
+  @media (max-width: 26rem) {
+    .owen-wordmark {
+      font-size: 1rem;
+    }
+    .owen-product-pill {
+      font-size: 0.625rem;
+      padding: 0.12rem 0.32rem;
+    }
+  }
+</style>

@@ -3,7 +3,7 @@ title: 第一册总览：《外贸 B2B Meta 广告实战指南》
 description: 从投放国家、视频脚本和即时表单到 WhatsApp 跟进与 CAPI 回传，按岗位查找 7 章指南、12 份模板和 10 款工具。
 ---
 
-**第一册 · V0.3.3 · 2026-12-25 更新**　[首次上线 7 天排期](/b2b-meta-ads/roadmap/) · [版本记录](/b2b-meta-ads/changelog/) · [作者与方法](/about/)
+**第一册 · V0.4.0 · 2026-12-25 更新**　[首次上线 7 天排期](/b2b-meta-ads/roadmap/) · [版本记录](/b2b-meta-ads/changelog/) · [作者与方法](/about/)
 
 ## 按工作任务开始
 

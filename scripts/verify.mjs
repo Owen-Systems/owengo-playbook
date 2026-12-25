@@ -118,21 +118,22 @@ if (statSync(join(root, '.git'), { throwIfNoEntry: false })) {
 
 const toolDir = join(docsDir, 'b2b-meta-ads/tools');
 const sidebarSlugs = [...read('astro.config.mjs').matchAll(/\bslug:\s*['"]([^'"]+)['"]/g)].map((match) => match[1]);
+const toolIndexFile = join(toolDir, 'index.mdx');
 for (const file of walk(toolDir)) {
-  if (!file.endsWith('.mdx')) continue;
+  if (!file.endsWith('.mdx') || relative(toolDir, file) === 'index.mdx') continue;
   const name = relative(toolDir, file).split(sep).join('/').replace(/\.mdx$/, '');
   const slug = 'b2b-meta-ads/tools/' + name;
   if (!sidebarSlugs.includes(slug)) {
     errors.push(file + ' 未同步侧边栏 slug');
   }
-  for (const index of ['public/llms.txt', join(toolDir, 'index.md')]) {
+  for (const index of ['public/llms.txt', toolIndexFile]) {
     const routes = [...internalLinks(read(index))].map(({ href }) => href);
     if (!routes.includes('/' + slug + '/')) errors.push(file + ' 未同步工具索引 ' + index);
   }
 }
 
-const toolCount = [...walk(toolDir)].filter(name=>name.endsWith('.mdx')).length;
-for (const file of ['astro.config.mjs','README.md','public/llms.txt',join(docsDir,'index.mdx'),join(docsDir,'b2b-meta-ads/index.md'),join(toolDir,'index.md')]) {
+const toolCount = [...walk(toolDir)].filter((name) => name.endsWith('.mdx') && relative(toolDir, name) !== 'index.mdx').length;
+for (const file of ['astro.config.mjs','README.md','public/llms.txt',join(docsDir,'index.mdx'),join(docsDir,'b2b-meta-ads/index.md'),toolIndexFile]) {
   if (!read(file).includes(toolCount+' 款')) errors.push(file+' 工具数量未同步');
 }
 const changelog = read(join(docsDir, 'b2b-meta-ads/changelog.md'));
@@ -147,7 +148,7 @@ if (!version) {
     'public/llms.txt',
     join(docsDir, 'index.mdx'),
     join(docsDir, 'b2b-meta-ads/index.md'),
-    join(docsDir, 'b2b-meta-ads/tools/index.md'),
+    toolIndexFile,
   ]) {
     if (!versionPattern.test(read(file))) errors.push(file + ' 缺少当前发布版本 ' + version);
   }

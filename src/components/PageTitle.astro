@@ -1,0 +1,198 @@
+---
+import DefaultPageTitle from '@astrojs/starlight/components/PageTitle.astro';
+import { PAGE_RELATIONS } from '../data/relations';
+
+const rawPath = Astro.url.pathname;
+const normalizedPath = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
+const relation = PAGE_RELATIONS[normalizedPath];
+---
+
+{relation?.isArticle && (
+  <div class="owen-read-progress" aria-hidden="true">
+    <span class="owen-read-progress-bar" data-read-progress-bar></span>
+  </div>
+)}
+
+<div class="owen-page-head">
+  {relation && (
+    <div class="owen-page-meta">
+      <span class="owen-page-eyebrow">{relation.eyebrow}</span>
+      <div class="owen-page-roles">
+        {relation.roles.map((role) => (
+          <span class="owen-role-chip">{role}</span>
+        ))}
+      </div>
+    </div>
+  )}
+
+  <DefaultPageTitle />
+
+  {relation && relation.quickLinks.length > 0 && (
+    <nav class="owen-quick-links" aria-label="配套直达">
+      <span class="owen-quick-label">配套直达：</span>
+      {relation.quickLinks.map((item) => (
+        <a
+          class:list={['owen-quick-pill', item.kind === 'audit' && 'owen-quick-pill-audit']}
+          href={item.href}
+          target={item.external ? '_blank' : undefined}
+          rel={item.external ? 'noopener noreferrer' : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+  )}
+</div>
+
+<style>
+  .owen-read-progress {
+    position: fixed;
+    top: var(--sl-nav-height, 3.5rem);
+    left: 0;
+    width: 100%;
+    height: 2px;
+    z-index: 9;
+    pointer-events: none;
+    background: transparent;
+  }
+
+  .owen-read-progress-bar {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--sl-color-accent);
+    transform-origin: left center;
+    transform: scaleX(0);
+    will-change: transform;
+  }
+
+  .owen-page-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .owen-page-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem 0.9rem;
+    margin-bottom: -0.25rem;
+  }
+
+  .owen-page-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--sl-font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--sl-color-text-accent);
+  }
+
+  .owen-page-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background-color: var(--sl-color-accent);
+    flex-shrink: 0;
+  }
+
+  .owen-page-roles {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .owen-role-chip {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.12rem 0.48rem;
+    border-radius: 3px;
+    border: 1px solid var(--sl-color-hairline);
+    background-color: var(--sl-color-bg-inline-code);
+    color: var(--sl-color-gray-2);
+  }
+
+  .owen-quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.35rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--sl-color-hairline);
+  }
+
+  .owen-quick-label {
+    font-size: 0.75rem;
+    color: var(--sl-color-gray-3);
+    margin-right: 0.1rem;
+  }
+
+  .owen-quick-pill {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.78125rem;
+    font-weight: 600;
+    line-height: 1.2;
+    padding: 0.32rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid var(--sl-color-hairline);
+    background-color: var(--sl-color-bg-nav);
+    color: var(--sl-color-white);
+    text-decoration: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .owen-quick-pill:hover {
+    border-color: var(--sl-color-accent);
+    background-color: var(--sl-color-accent-low);
+    color: var(--sl-color-accent-high);
+  }
+
+  .owen-quick-pill-audit {
+    border-color: var(--sl-color-accent);
+    color: var(--sl-color-text-accent);
+  }
+
+  @media (max-width: 40rem) {
+    .owen-quick-pill {
+      min-height: 36px;
+      padding: 0.38rem 0.75rem;
+    }
+  }
+</style>
+
+<script>
+  function initReadProgress() {
+    const bar = document.querySelector<HTMLElement>('[data-read-progress-bar]');
+    if (!bar || bar.dataset.bound === 'true') return;
+    bar.dataset.bound = 'true';
+
+    let ticking = false;
+    const update = () => {
+      const el = document.documentElement;
+      const max = Math.max(1, el.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, window.scrollY / max));
+      bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      ticking = false;
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    update();
+  }
+
+  initReadProgress();
+  document.addEventListener('astro:page-load', initReadProgress);
+</script>

@@ -1,6 +1,6 @@
 # OWENGO. Playbook — Owen 的出海实战活文档（Living Playbook）
 
-> **当前版本：`V0.3.3`（2026-12-25）** ｜ **Owen Systems 出品 · Owen 主理**
+> **当前版本：`V0.4.0`（2026-12-25）** ｜ **Owen Systems 出品 · Owen 主理**
 >
 > **Owen 主站**：[https://owengo.space](https://owengo.space) ｜ **询盘漏损自测器**：[https://audit.owengo.space](https://audit.owengo.space) ｜ **在线文档**：[https://playbook.owengo.space](https://playbook.owengo.space) ｜ **GitHub**：[Owen-Systems/owengo-playbook](https://github.com/Owen-Systems/owengo-playbook)
 >

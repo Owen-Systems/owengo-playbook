@@ -2,7 +2,7 @@ import { chromium } from '@playwright/test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { preview } from 'astro';
-const server = await preview({server:{host:'127.0.0.1',port:4383}});
+const server = await preview({server:{host:'127.0.0.1',port:0}});
 let browser;
 try {
   try {
@@ -28,6 +28,15 @@ try {
       if(await page.locator('img:not([alt])').count()) errors.push(url+' missing alt');
     }
   }
+  await go('/');
+  await page.click('[data-role-tab="sales"]');
+  assert.equal(await page.getAttribute('[data-role-tab="sales"]','aria-selected'),'true');
+  assert.ok(!(await page.isHidden('[data-role-panel="sales"]')));
+  await go('/b2b-meta-ads/tools/');
+  await page.click('[data-tool-cat="pre"]');
+  assert.equal(await page.locator('[data-tool-card]:visible').count(),4);
+  await page.click('[data-tool-cat="all"]');
+  assert.equal(await page.locator('[data-tool-card]:visible').count(),11);
   const tool=slug=>go('/b2b-meta-ads/tools/'+slug+'/');
   await tool('cpql-rule-calculator');
   await page.fill('#cpql-margin','1000');
