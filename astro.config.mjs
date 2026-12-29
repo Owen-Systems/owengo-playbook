@@ -105,6 +105,11 @@ export default defineConfig({
         },
         {
           icon: 'external',
+          label: '外贸防丢单实战室（speak.owengo.space）',
+          href: 'https://speak.owengo.space',
+        },
+        {
+          icon: 'external',
           label: 'OWENGO 主站 / 项目总览',
           href: 'https://owengo.space',
         },

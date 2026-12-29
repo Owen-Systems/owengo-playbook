@@ -11,6 +11,7 @@ Owen 主理这套面向外贸老板、投手和业务员的中文手册，Owen S
 | :--- | :--- | :--- |
 | [**OWENGO. 主站** ↗](https://owengo.space) | 个人站点、可复用工作流总览与项目协作 | 了解 Owen 背景、其他系统与联络入口 |
 | [**OWENGO. Audit** ↗](https://audit.owengo.space) | 外贸广告 5 层询盘漏损自测器（独立应用） | 老板 30 秒估算从展示点击到成交各层的预算漏损 |
+| [**OWENGO. Speak** ↗](https://speak.owengo.space) | 外贸防丢单实战室（独立应用） | 10 场景 7 国买手口音盲听核对、意群跟读与 4 轮实景接话 |
 | [**OWENGO. Playbook**](/b2b-meta-ads/) | 外贸 B2B Meta 广告实战活文档（本站） | 7 章 SOP、12 份模板、10 款纯本地工具与 6 篇问题诊断 |
 
 ## 读到一个结论，如何判断能否照用？

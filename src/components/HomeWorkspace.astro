@@ -217,11 +217,11 @@ const getTool = (id: string) => TOOLS_CATALOG.find((t) => t.id === id)!;
     </div>
   </section>
 
-  <!-- 4. OWENGO 三站协作与主理人说明 -->
-  <section class="owen-section" aria-label="OWENGO 三站协作与主理人">
+  <!-- 4. OWENGO 四站协作与主理人说明 -->
+  <section class="owen-section" aria-label="OWENGO 四站协作与主理人">
     <div class="owen-sec-head">
       <span class="owen-sec-eyebrow">04 / OWENGO FAMILY</span>
-      <h2>三站各司其职，用完即走、持续迭代</h2>
+      <h2>四站各司其职，用完即走、持续迭代</h2>
     </div>
 
     <div class="owen-family-grid">
@@ -239,6 +239,11 @@ const getTool = (id: string) => TOOLS_CATALOG.find((t) => t.id === id)!;
         <span class="owen-fam-tag">OWENGO. PLAYBOOK</span>
         <h3>外贸 Meta 实战活文档</h3>
         <p>7 章 SOP、12 份可复制模板、10 款纯本地工具与 6 篇诊断指南。</p>
+      </a>
+      <a class="owen-fam-card" href="https://speak.owengo.space" target="_blank" rel="noopener noreferrer">
+        <span class="owen-fam-tag">OWENGO. SPEAK ↗</span>
+        <h3>外贸防丢单实战室</h3>
+        <p>10 场景 7 国买手口音盲听核对、商务词卡、意群跟读与 4 轮撤稿接话。</p>
       </a>
     </div>
 
@@ -652,7 +657,7 @@ const getTool = (id: string) => TOOLS_CATALOG.find((t) => t.id === id)!;
   /* 三站协作 & 主理人条 */
   .owen-family-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.85rem;
   }
 
