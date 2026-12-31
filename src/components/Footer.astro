@@ -5,10 +5,11 @@ import { PAGE_RELATIONS } from '../data/relations';
 const rawPath = Astro.url.pathname;
 const normalizedPath = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
 const relation = PAGE_RELATIONS[normalizedPath];
+const isToolApp = normalizedPath.startsWith('/b2b-meta-ads/tools/') && normalizedPath !== '/b2b-meta-ads/tools/';
 ---
 
 {relation && relation.nextSteps.length > 0 && (
-  <section class="owen-next-steps not-content print:hidden" aria-label="下一步实操与配套工具">
+  <section class="owen-next-steps not-content print:hidden" aria-label="下一步实操与配套工具" data-pagefind-ignore>
     <div class="owen-next-head">
       <span class="owen-next-eyebrow">下一步实操与配套工具</span>
     </div>
@@ -29,9 +30,11 @@ const relation = PAGE_RELATIONS[normalizedPath];
   </section>
 )}
 
-<DefaultFooter />
+<div class:list={[isToolApp && 'owen-hide-pagination']}>
+  <DefaultFooter />
+</div>
 
-<div class="owen-family-footer not-content print:hidden">
+<div class="owen-family-footer not-content print:hidden" data-pagefind-ignore>
   <div class="owen-family-footer-inner">
     <div class="owen-ff-brand">
       <div class="owen-ff-logo">
@@ -40,6 +43,9 @@ const relation = PAGE_RELATIONS[normalizedPath];
       </div>
       <p class="owen-ff-bio">
         Owen 主理（Owen Systems / 公众号「跨境欧文」）。工具全部在浏览器本地计算，不上传经营或客户隐私；真实实盘结论仅在标注样本与周期后以 <code>[Observed]</code> 入库。
+      </p>
+      <p class="owen-ff-license">
+        代码与工具采用 <a href="https://github.com/Owen-Systems/owengo-playbook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a> 许可；文档与模板采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a> 非商业署名共享。
       </p>
     </div>
 
@@ -233,18 +239,59 @@ const relation = PAGE_RELATIONS[normalizedPath];
     text-decoration: underline;
   }
 
+  .owen-hide-pagination :global(.pagination-links) {
+    display: none;
+  }
+
+  .owen-ff-license {
+    margin: 0.5rem 0 0;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: #8fa39d;
+  }
+
+  .owen-ff-license a {
+    color: #7ec9ba;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .owen-ff-license a:hover {
+    color: #b8ece0;
+  }
+
   @media (max-width: 56rem) {
     .owen-family-footer-inner {
       grid-template-columns: 1fr;
     }
   }
 
-  @media (max-width: 34rem) {
+  @media (max-width: 40rem) {
     .owen-family-footer {
-      padding: 1.2rem;
+      padding: 1rem;
+      margin-top: 1.75rem;
+    }
+    .owen-family-footer-inner {
+      gap: 0.9rem;
     }
     .owen-ff-links {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 0.9rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid #31413e;
+    }
+    .owen-ff-col {
+      display: contents;
+    }
+    .owen-ff-col strong {
+      display: none;
+    }
+    .owen-ff-col a {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.78125rem;
+      white-space: nowrap;
     }
   }
 </style>

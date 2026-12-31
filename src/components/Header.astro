@@ -11,7 +11,18 @@ const shouldRenderSearch =
 
 <div class="owen-header">
   <div class="owen-title-wrap sl-flex"><SiteTitle /></div>
-  <div class="owen-search-wrap sl-flex print:hidden">{shouldRenderSearch && <Search />}</div>
+  <div class="owen-search-wrap sl-flex print:hidden">
+    <a
+      class="owen-mobile-audit md:sl-hidden print:hidden"
+      href="https://audit.owengo.space"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="5 层询盘漏损自测 Audit"
+    >
+      自测 ↗
+    </a>
+    {shouldRenderSearch && <Search />}
+  </div>
   <div class="sl-hidden md:sl-flex print:hidden owen-right-group">
     <nav class="owen-family-nav" aria-label="OWENGO 产品家族">
       <a class="owen-family-link" href="https://owengo.space" target="_blank" rel="noopener noreferrer">
@@ -65,6 +76,29 @@ const shouldRenderSearch =
   .owen-search-wrap {
     min-width: 0;
     justify-content: flex-end;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .owen-mobile-audit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #7ec9ba;
+    color: #162322;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1;
+    padding: 0.34rem 0.52rem;
+    border-radius: 5px;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .owen-mobile-audit:hover {
+    background-color: #a5e0d1;
+    color: #162322;
   }
 
   .owen-right-group {

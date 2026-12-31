@@ -20,6 +20,10 @@ Owen 主理这套面向外贸老板、投手和业务员的中文手册，Owen S
 - **配置建议**　参考阈值（源自初始 SOP 草稿，实盘前需按品类与目标 CPL 校准）。脚本、评分和测算都需要替换为自身条件。
 - **实盘观察**　仅在明确时间、行业、客单、市场、花费、展示与表单样本后进入[实验区](/b2b-meta-ads/experiments/)。单次前后对照不能排除季节和销售团队的影响。
 
+## 开源与内容许可
+
+本仓库采用双许可协议（详见 [LICENSE](https://github.com/Owen-Systems/owengo-playbook/blob/main/LICENSE)）：代码、脚本、配置与在线工具采用 **MIT License**；正文指南、SOP、模板与 CSV 下载文件采用 **CC BY-NC-SA 4.0**（非商业用途可共享与改编，须署名 `Owen Systems (https://playbook.owengo.space)` 并以相同方式共享）。
+
 ## 纠错与隐私
 
 通过 [Issues](https://github.com/Owen-Systems/owengo-playbook/issues) 提供页面路径、复现步骤与公开来源。请勿提交客户对话、真实报价、账号标识或令牌。修订记录可通过 [RSS](/rss.xml) 订阅。

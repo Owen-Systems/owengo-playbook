@@ -7,6 +7,13 @@ description: 记录《外贸 B2B Meta 广告实战指南》每个版本的章节
 
 ---
 
+## V0.4.1（2026-12-31）— 搜索降噪、模板上下文联动、移动端收紧与四站/双许可同步
+
+- **站内搜索降噪与 SEO 修复**：在 [PageTitle](/) 的眉标/「配套直达」及 [Footer](/) 的「下一步实操」与家族底栏补充 `data-pagefind-ignore`，避免 48 页重复命中高频词；在 [Head.astro](/) 将首页 `og:type` 修正为 `website`，并为 `404.html` 补充 `<meta name="robots" content="noindex" />`。
+- **12 份模板与常用参考页接入联动**：在 `src/data/relations.ts` 新增 12 份 SOP 模板及 [7 天排期](/b2b-meta-ads/roadmap/)、[指标速查](/b2b-meta-ads/glossary/)、[表格下载](/b2b-meta-ads/resources/) 的眉标、岗位胶囊、配套直达 pill 与文末「下一步实操」卡片；其中 [模板 12](/b2b-meta-ads/templates/12-whatsapp-scripts-and-sla/) 自然衔接 `speak.owengo.space`。
+- **移动端顶底栏收紧**：手机端顶栏 `<Search />` 左侧新增紧凑的 `自测 ↗`（`audit.owengo.space`）直达按钮；10 款工具页隐藏冗余的上一页/下一页框；移动端家族底栏压缩为紧凑换行链接流。
+- **补记近期四站互链与双许可提交**：同步记录此前已合入 `main` 的 `speak.owengo.space`（OWENGO. Speak 外贸防丢单实战室）四站互链（`2f833ae` / `282f759`）与 `MIT` + `CC BY-NC-SA 4.0` 双许可 `LICENSE`（`06c7883`），并在家族底栏与 [关于页](/about/) 显式说明使用边界。本版未新增实盘数据。
+
 ## V0.4.0（2026-12-25）— 产品化工具矩阵、首页岗位工作台、文章↔工具联动与 OWENGO 家族统一
 
 - **OWENGO 产品家族统一顶栏 / 底栏**：覆写 Starlight `SiteTitle`、`Header` 与 `Footer` 组件，采用 `OWENGO.` + `PLAYBOOK` 胶囊标识，桌面端内置 `OWENGO 主站` 与 `漏损自测 Audit ↗` 直达入口；底栏统一为深墨青三站互联结构并署名 Owen / 公众号「跨境欧文」，关于页补充三站协作表。

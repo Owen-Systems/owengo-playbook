@@ -576,4 +576,206 @@ export const PAGE_RELATIONS: Record<string, PageRelation> = {
       { tag: 'TOOL 01', title: '重新校准止损与降级阈值', desc: '核对花费上限是否与最新 Target CPL 匹配。', href: '/b2b-meta-ads/tools/cpql-rule-calculator/' },
     ],
   },
+
+  // === 12 份配套 SOP 模板 ===
+  '/b2b-meta-ads/templates/01-buyer-persona-matrix/': {
+    eyebrow: 'TEMPLATE 01 · 买家画像与卖点映射',
+    roles: ['老板', '投手'],
+    quickLinks: [
+      { label: '← 返回全部模板', href: '/b2b-meta-ads/templates/', kind: 'doc' },
+      { label: '第 1 章：询盘质量', href: '/b2b-meta-ads/chapters/01-algorithm-and-mindset/', kind: 'doc' },
+      { label: 'CPQL 计算器', href: '/b2b-meta-ads/tools/cpql-rule-calculator/', kind: 'tool' },
+    ],
+    nextSteps: [
+      { tag: 'TEMPLATE 05', title: '把买家痛点写入短视频脚本', desc: '按三类核心人群改写前 3 秒钩子与采购门槛。', href: '/b2b-meta-ads/templates/05-video-script-library/' },
+      { tag: 'TOOL 01', title: '核对目标 CPQL 与毛利上限', desc: '确认不同买家客单能否支撑测试与放量成本。', href: '/b2b-meta-ads/tools/cpql-rule-calculator/' },
+    ],
+  },
+  '/b2b-meta-ads/templates/02-country-tiers-blacklist/': {
+    eyebrow: 'TEMPLATE 02 · 国家梯队与地区排除',
+    roles: ['投手'],
+    quickLinks: [
+      { label: '← 返回全部模板', href: '/b2b-meta-ads/templates/', kind: 'doc' },
+      { label: '国家梯队生成器', href: '/b2b-meta-ads/tools/country-tier-builder/', kind: 'tool' },
+      { label: '第 2 章：冷启动', href: '/b2b-meta-ads/chapters/02-account-and-sandbox/', kind: 'doc' },
+    ],
+    nextSteps: [
+      { tag: 'TOOL 02', title: '一键复制 Meta 地区名单', desc: '核对跨梯队混选、排除冲突与 GCC 语言选项。', href: '/b2b-meta-ads/tools/country-tier-builder/' },
+      { tag: 'TEMPLATE 03', title: '同步制定三层级广告命名', desc: '把国家梯队写入 Campaign 与 Ad Set 规范名。', href: '/b2b-meta-ads/templates/03-naming-convention-generator/' },
+    ],
+  },
+  '/b2b-meta-ads/templates/03-naming-convention-generator/': {
+    eyebrow: 'TEMPLATE 03 · 广告命名规范与字典',
+    roles: ['投手'],
+    quickLinks: [
+      { label: '← 返回全部模板', href: '/b2b-meta-ads/templates/', kind: 'doc' },
+      { label: '广告命名生成器', href: '/b2b-meta-ads/tools/naming-generator/', kind: 'tool' },
+      { label: 'UTM 生成器', href: '/b2b-meta-ads/tools/utm-builder/', kind: 'tool' },
+    ],
+    nextSteps: [
+      { tag: 'TOOL 03', title: '直接在线拼接三层级名称', desc: '自动转驼峰 Hook 并清洗下划线，可一键带入 UTM。', href: '/b2b-meta-ads/tools/naming-generator/' },
+      { tag: 'TOOL 04', title: '上线前过一遍 12 项检查表', desc: '核对命名、国家、预算、表单和回传是否齐全。', href: '/b2b-meta-ads/tools/launch-checklist/' },
+    ],
+  },
+  '/b2b-meta-ads/templates/04-launch-preflight-checklist/': {
+    eyebrow: 'TEMPLATE 04 · 冷启动上线 12 项自检',
+    roles: ['老板', '投手'],
+    quickLinks: [
+      { label: '← 返回全部模板', href: '/b2b-meta-ads/templates/', kind: 'doc' },
+      { label: '上线 12 项检查表', href: '/b2b-meta-ads/tools/launch-checklist/', kind: 'tool' },
+      { label: '表单分支自检器', href: '/b2b-meta-ads/tools/form-logic-checker/', kind: 'tool' },
+    ],
+    nextSteps: [
+      { tag: 'TOOL 04', title: '使用可暂存的交互检查表', desc: '勾选进度自动存在浏览器本地，便于跨角色交接。', href: '/b2b-meta-ads/tools/launch-checklist/' },
+      { tag: 'DIAGNOSIS', title: '上线后花不出钱怎么查？', desc: '按状态、排期、地区范围与出价逐级排除。', href: '/b2b-meta-ads/troubleshooting/no-delivery/' },
+    ],
+  },
+  '/b2b-meta-ads/templates/05-video-script-library/': {
+    eyebrow: 'TEMPLATE 05 · 4 大切角短视频脚本库',
+    roles: ['投手', '内容制作'],
+    quickLinks: [
+      { label: '← 返回全部模板', href: '/b2b-meta-ads/templates/', kind: 'doc' },
+      { label: '第 3 章：素材即定向', href: '/b2b-meta-ads/chapters/03-creative-as-targeting/', kind: 'doc' },
+      { label: '广告命名生成器', href: '/b2b-meta-ads/tools/naming-generator/', kind: 'tool' },
+    ],
+    nextSteps: [
+      { tag: 'TEMPLATE 06', title: '对照车间 B-Roll 10 镜清单补拍', desc: '一次采齐真实产线与品控镜头，低成本剪辑对照版本。', href: '/b2b-meta-ads/templates/06-factory-broll-shotlist/' },
+      { tag: 'TEMPLATE 07', title: '配套英文正文与标题文案', desc: '直接取用去营销感的 B2B 广告正文结构。', href: '/b2b-meta-ads/templates/07-english-ad-copy-library/' },
+    ],
+  },
+  '/b2b-meta-ads/templates/06-factory-broll-shotlist/': {
+    eyebrow: 'TEMPLATE 06 · 工厂 B-Roll 10 镜清单',
+    roles: ['投手', '内容制作'],
+    quickLinks: [
+      { label: '← 返回全部模板', href: '/b2b-meta-ads/templates/', kind: 'doc' },
+      { label: '第 3 章：素材即定向', href: '/b2b-meta-ads/chapters/03-creative-as-targeting/', kind: 'doc' },
+      { label: '脚本库模板 05', href: '/b2b-meta-ads/templates/05-video-script-library/', kind: 'doc' },
+    ],
+    nextSteps: [
+      { tag: 'TEMPLATE 05', title: '套用中英文分镜脚本剪辑', desc: '按 0–3s / 3–12s / 12–20s 节奏拼装测试视频。', href: '/b2b-meta-ads/templates/05-video-script-library/' },
+      { tag: 'TOOL 03', title: '为素材版本统一命名编码', desc: '方便赛马期对比不同镜头和首句钩子表现。', href: '/b2b-meta-ads/tools/naming-generator/' },
+    ],
+  },
+  '/b2b-meta-ads/templates/07-english-ad-copy-library/': {
+    eyebrow: 'TEMPLATE 07 · B2B 英文广告文案库',
+    roles: ['投手'],
+    quickLinks: [
+      { label: '← 返回全部模板', href: '/b2b-meta-ads/templates/', kind: 'doc' },
+      { label: '第 3 章：素材即定向', href: '/b2b-meta-ads/chapters/03-creative-as-targeting/', kind: 'doc' },
+      { label: '广告命名生成器', href: '/b2b-meta-ads/tools/naming-generator/', kind: 'tool' },
+    ],
+    nextSteps: [
+      { tag: 'TEMPLATE 08', title: '对齐条件表单英文题目与分支', desc: '保持广告承诺的 MOQ 与表单筛选门槛一致。', href: '/b2b-meta-ads/templates/08-conditional-form-and-wa-link/' },
+      { tag: 'TOOL 06', title: '自检表单逻辑是否漏放散客', desc: '模拟买家作答，确认个人自用被导向 End Card B。', href: '/b2b-meta-ads/tools/form-logic-checker/' },
+    ],
+  },
+  '/b2b-meta-ads/templates/08-conditional-form-and-wa-link/': {
+    eyebrow: 'TEMPLATE 08 · 条件表单与 WA 链接模板',
+    roles: ['投手'],
+    quickLinks: [
+      { label: '← 返回全部模板', href: '/b2b-meta-ads/templates/', kind: 'doc' },
+      { label: '表单分支自检器', href: '/b2b-meta-ads/tools/form-logic-checker/', kind: 'tool' },
+      { label: 'WhatsApp 链接生成器', href: '/b2b-meta-ads/tools/wa-link-generator/', kind: 'tool' },
+    ],
+    nextSteps: [
+      { tag: 'TOOL 06', title: '模拟测试 Q1–Q4 分流出口', desc: '导出规则自检摘要，发布前对照 Meta 后台逐条核验。', href: '/b2b-meta-ads/tools/form-logic-checker/' },
+      { tag: 'TOOL 07', title: '编码生成 End Card A 跳转链接', desc: '自动剥离号码符号，同时下载真机测试二维码。', href: '/b2b-meta-ads/tools/wa-link-generator/' },
+    ],
+  },
+  '/b2b-meta-ads/templates/09-lead-tracker-capi-sheet/': {
+    eyebrow: 'TEMPLATE 09 · 询盘管理与 CAPI 状态表',
+    roles: ['技术', '业务员'],
+    quickLinks: [
+      { label: '← 返回全部模板', href: '/b2b-meta-ads/templates/', kind: 'doc' },
+      { label: '表格下载（4 份 CSV）', href: '/b2b-meta-ads/resources/', kind: 'doc' },
+      { label: 'CAPI JSON 生成器', href: '/b2b-meta-ads/tools/capi-payload-builder/', kind: 'tool' },
+    ],
+    nextSteps: [
+      { tag: 'TEMPLATE 10', title: '对接 Make + CAPI 与群机器人', desc: '按节点顺序配置正向 3 秒通知与反向回传锁。', href: '/b2b-meta-ads/templates/10-make-capi-webhook-blueprint/' },
+      { tag: 'TOOL 09', title: '生成与表头变量对应的 JSON', desc: '直接复制到 Make HTTP 模块联调测试事件。', href: '/b2b-meta-ads/tools/capi-payload-builder/' },
+    ],
+  },
+  '/b2b-meta-ads/templates/10-make-capi-webhook-blueprint/': {
+    eyebrow: 'TEMPLATE 10 · Make + CAPI 与群通知蓝图',
+    roles: ['技术', '投手'],
+    quickLinks: [
+      { label: '← 返回全部模板', href: '/b2b-meta-ads/templates/', kind: 'doc' },
+      { label: 'CAPI JSON 生成器', href: '/b2b-meta-ads/tools/capi-payload-builder/', kind: 'tool' },
+      { label: '排查 CAPI 断点', href: '/b2b-meta-ads/troubleshooting/capi-check/', kind: 'doc' },
+    ],
+    nextSteps: [
+      { tag: 'TOOL 09', title: '组装合法 CAPI 请求体与卡片', desc: '内置 Unix 秒时间戳、防重字段与本地 SHA-256。', href: '/b2b-meta-ads/tools/capi-payload-builder/' },
+      { tag: 'DIAGNOSIS', title: '回传失败？分段定位断点', desc: '从入库、状态过滤到 Events Manager 逐项核对。', href: '/b2b-meta-ads/troubleshooting/capi-check/' },
+    ],
+  },
+  '/b2b-meta-ads/templates/11-automated-rules-and-reporting/': {
+    eyebrow: 'TEMPLATE 11 · 自动化规则与审计报表列',
+    roles: ['老板', '投手'],
+    quickLinks: [
+      { label: '← 返回全部模板', href: '/b2b-meta-ads/templates/', kind: 'doc' },
+      { label: 'CPQL 规则阈值计算器', href: '/b2b-meta-ads/tools/cpql-rule-calculator/', kind: 'tool' },
+      { label: '第 6 章：科学放量', href: '/b2b-meta-ads/chapters/06-scaling-and-risk-rules/', kind: 'doc' },
+    ],
+    nextSteps: [
+      { tag: 'TOOL 01', title: '按自家 Target CPL 换算规则', desc: '得出规则 1 止损、规则 2 加预算与规则 3 降级阈值。', href: '/b2b-meta-ads/tools/cpql-rule-calculator/' },
+      { tag: 'TOOL 10', title: '复盘批次转化与扣除广告后毛利', desc: '放量前后配合同口径漏斗复盘，避免误扩亏损。', href: '/b2b-meta-ads/tools/funnel-review/' },
+    ],
+  },
+  '/b2b-meta-ads/templates/12-whatsapp-scripts-and-sla/': {
+    eyebrow: 'TEMPLATE 12 · WA 破冰话术与 48h 分级 SLA',
+    roles: ['业务员', '主管'],
+    quickLinks: [
+      { label: '← 返回全部模板', href: '/b2b-meta-ads/templates/', kind: 'doc' },
+      { label: 'WhatsApp 链接生成器', href: '/b2b-meta-ads/tools/wa-link-generator/', kind: 'tool' },
+      { label: '外贸防丢单 Speak ↗', href: 'https://speak.owengo.space', external: true, kind: 'audit' },
+    ],
+    nextSteps: [
+      { tag: 'TOOL 07', title: '快速拼出单行英文破冰链接', desc: '填入客户称呼、公司、产品与数量即可复制 wa.me。', href: '/b2b-meta-ads/tools/wa-link-generator/' },
+      { tag: 'TOOL 08', title: '用询盘质量评分器对齐分级', desc: '核实采购证据后再标记 Qualified 触发回传。', href: '/b2b-meta-ads/tools/lead-score/' },
+      { tag: 'SPEAK ↗', title: '练习外贸买手口音与接话', desc: '打开 OWENGO. Speak 演练 10 大报价与防丢单对话场景。', href: 'https://speak.owengo.space', external: true },
+    ],
+  },
+
+  // === 3 篇常用排期与参考页 ===
+  '/b2b-meta-ads/roadmap/': {
+    eyebrow: 'ROADMAP · 首次上线 7 天落地排期',
+    roles: ['老板', '投手', '业务员', '技术'],
+    isArticle: true,
+    quickLinks: [
+      { label: '上线 12 项检查表', href: '/b2b-meta-ads/tools/launch-checklist/', kind: 'tool' },
+      { label: 'CPQL 计算器', href: '/b2b-meta-ads/tools/cpql-rule-calculator/', kind: 'tool' },
+      { label: '5 层漏损自测 ↗', href: 'https://audit.owengo.space', external: true, kind: 'audit' },
+    ],
+    nextSteps: [
+      { tag: 'TOOL 01', title: 'Day 1：先算清可承受成本上限', desc: '用毛利与成单假设反推 Target CPQL 与冷启动预算。', href: '/b2b-meta-ads/tools/cpql-rule-calculator/' },
+      { tag: 'TOOL 04', title: 'Day 6–7：逐项验收上线检查表', desc: '确认市场、素材、表单、群通知与回传全部联测通过。', href: '/b2b-meta-ads/tools/launch-checklist/' },
+      { tag: 'OVERVIEW', title: '复制老板一键团队派发清单', desc: '按投手、业务员、技术三组直接发出必读页面链接。', href: '/b2b-meta-ads/' },
+    ],
+  },
+  '/b2b-meta-ads/glossary/': {
+    eyebrow: 'REFERENCE · 广告指标与实操术语速查',
+    roles: ['老板', '投手', '业务员'],
+    quickLinks: [
+      { label: 'CPQL 计算器', href: '/b2b-meta-ads/tools/cpql-rule-calculator/', kind: 'tool' },
+      { label: '销售漏斗复盘', href: '/b2b-meta-ads/tools/funnel-review/', kind: 'tool' },
+      { label: '第 1 章：询盘质量', href: '/b2b-meta-ads/chapters/01-algorithm-and-mindset/', kind: 'doc' },
+    ],
+    nextSteps: [
+      { tag: 'TOOL 01', title: '把术语代入 CPQL 计算器实算', desc: '用自己的真实毛利和转化率直观对比 CPL / CPQL / Max CAC。', href: '/b2b-meta-ads/tools/cpql-rule-calculator/' },
+      { tag: 'DIAGNOSIS', title: '按症状定位指标异常原因', desc: '覆盖零消耗、低质询盘、低价无订单与加预算涨价。', href: '/b2b-meta-ads/troubleshooting/' },
+    ],
+  },
+  '/b2b-meta-ads/resources/': {
+    eyebrow: 'DOWNLOADS · 4 份空白复盘与跟进 CSV',
+    roles: ['老板', '业务员', '技术'],
+    quickLinks: [
+      { label: '询盘质量评分器', href: '/b2b-meta-ads/tools/lead-score/', kind: 'tool' },
+      { label: '销售漏斗复盘', href: '/b2b-meta-ads/tools/funnel-review/', kind: 'tool' },
+      { label: '模板 09 字段说明', href: '/b2b-meta-ads/templates/09-lead-tracker-capi-sheet/', kind: 'doc' },
+    ],
+    nextSteps: [
+      { tag: 'TEMPLATE 09', title: '核对 Lead ID 纯文本防错规范', desc: '导入 Excel、Sheets 或飞书前避免 16 位 ID 末尾变 0。', href: '/b2b-meta-ads/templates/09-lead-tracker-capi-sheet/' },
+      { tag: 'TOOL 10', title: '直接在线核算批次转化与毛利', desc: '快速检查同批询盘的 CPL、CPQL、ROAS 与剩余毛利。', href: '/b2b-meta-ads/tools/funnel-review/' },
+    ],
+  },
 };

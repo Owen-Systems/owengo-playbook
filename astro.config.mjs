@@ -128,7 +128,7 @@ export default defineConfig({
             {
               label: '版本更新日志（Changelog）',
               slug: 'b2b-meta-ads/changelog',
-              badge: { text: 'V0.4.0', variant: 'note' },
+              badge: { text: 'V0.4.1', variant: 'note' },
             },
             {
               label: '问题诊断中心（6 篇）',

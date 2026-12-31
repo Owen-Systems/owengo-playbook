@@ -15,7 +15,7 @@ const relation = PAGE_RELATIONS[normalizedPath];
 
 <div class="owen-page-head">
   {relation && (
-    <div class="owen-page-meta">
+    <div class="owen-page-meta" data-pagefind-ignore>
       <span class="owen-page-eyebrow">{relation.eyebrow}</span>
       <div class="owen-page-roles">
         {relation.roles.map((role) => (
@@ -28,7 +28,7 @@ const relation = PAGE_RELATIONS[normalizedPath];
   <DefaultPageTitle />
 
   {relation && relation.quickLinks.length > 0 && (
-    <nav class="owen-quick-links" aria-label="配套直达">
+    <nav class="owen-quick-links" aria-label="配套直达" data-pagefind-ignore>
       <span class="owen-quick-label">配套直达：</span>
       {relation.quickLinks.map((item) => (
         <a
