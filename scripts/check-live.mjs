@@ -22,7 +22,7 @@ await Promise.all(Array.from({length:4},async()=>{
     const url=queue.shift();
     const path=new URL(url).pathname;
     const html=await get(path);
-    assert.ok(!/name="robots"[^>]*noindex/i.test(html),path+' 意外禁止索引');
+    assert.ok(!/<meta\b[^>]*name=["']robots["'][^>]*noindex/i.test(html),path+' 意外禁止索引');
     assert.ok(html.includes(release),path+' 未同步版本');
     assert.ok(html.includes('rel="canonical" href="'+url+'"'),path+' canonical');
     assert.ok(html.includes(file(path.slice(1)+'index.html').match(/<title>.*?<\/title>/)[0]),path+' title');
